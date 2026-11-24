@@ -3,6 +3,12 @@
    Single stylesheet. No utility classes, no CSS-in-JS, no build-time purge.
    Tokens are the single source of truth (mirrors 10-visual-language §1.7).
    ========================================================================== */
+
+/* Type scale — meta 11 / ui 13 / small 14 / body 16 / lede 19 = h3 19 /
+   h2 22 / h1 30, each with a fixed line-height (16/18/20/26/27/24/28/36).
+   One exception: page headings drop to 24/29 under 767px. A `font-size` in px
+   that is neither the scale nor a graphic glyph (.tile--mono, .dock .monogram)
+   is a bug. */
 /* ============================================================
    TOKENS — single source of truth (mirrors W1 §1.7)
    ============================================================ */
@@ -35,12 +41,22 @@
   --aq-radius:4px;
   --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI",sans-serif;
 
+  /* captions, counts, fine print               11 / 16 */
   --aq-t-meta:11px;
+  /* controls, navigation, chrome               13 / 18 */
   --aq-t-ui:13px;
+  /* secondary prose in cards, epitaphs         14 / 20 */
+  --aq-t-small:14px;
+  /* body prose                                    16 / 26 */
   --aq-t-body:16px;
+  /* taglines, ledes, the slogan                   19 / 27 */
+  --aq-t-lede:19px;
+  /* component headings                            19 / 24 */
   --aq-t-h3:19px;
+  /* section headings                              22 / 28 */
   --aq-t-h2:22px;
-  --aq-t-h1:32px;
+  /* page headings                                 30 / 36 */
+  --aq-t-h1:30px;
 }
 
 /* ============================================================
@@ -64,7 +80,7 @@ body{
 }
 a{color:var(--aq-accent-link);text-decoration:none}
 a:hover{color:var(--aq-accent-hover);text-decoration:underline;text-underline-offset:2px}
-p{margin:0 0 14px}
+p{margin:0 0 16px}
 p:last-child{margin-bottom:0}
 
 :focus-visible{
@@ -181,7 +197,8 @@ p:last-child{margin-bottom:0}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
 .brand img{width:26px;height:26px;display:block}
 .brand span{
-  font-size:15px;font-weight:700;color:var(--aq-text-primary);letter-spacing:-.2px;
+  font-size:var(--aq-t-body);line-height:26px;font-weight:700;
+  color:var(--aq-text-primary);letter-spacing:-.2px;
 }
 .brand:hover{text-decoration:none}
 .brand:hover span{color:var(--aq-accent-hover)}
@@ -218,7 +235,7 @@ p:last-child{margin-bottom:0}
 .ribbon{
   margin:16px 0 0;
   display:flex;align-items:center;gap:8px;
-  font-size:12px;color:var(--aq-text-secondary);
+  font-size:var(--aq-t-ui);line-height:18px;color:var(--aq-text-secondary);
 }
 .ribbon .dot{
   width:6px;height:6px;border-radius:50%;background:var(--aq-brand);flex:0 0 auto;
@@ -239,7 +256,7 @@ section{margin:0 0 30px}
 }
 .identity h1{
   margin:0 0 10px;
-  font-size:var(--aq-t-h1);line-height:38px;font-weight:700;letter-spacing:-.7px;
+  font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.7px;
   color:var(--aq-text-primary);
 }
 .identity .lede{
@@ -250,7 +267,7 @@ section{margin:0 0 30px}
 .identity .facts{
   font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);margin:0 0 16px;
 }
-.identity .actions .aq-btn{height:28px;line-height:28px;padding:0 20px;font-size:12px;border-radius:14px}
+.identity .actions .aq-btn{height:28px;line-height:28px;padding:0 20px;font-size:var(--aq-t-ui);border-radius:14px}
 .identity .actions .aq-btn::before{border-radius:14px 14px 34px 34px}
 
 /* App-icon presentation of the mark: the one place coral is allowed. */
@@ -296,7 +313,7 @@ section{margin:0 0 30px}
   background:linear-gradient(to bottom,#ffffff,#e9edf2);
   border:1px solid #bcc4cd;
   box-shadow:inset 0 1px 0 #fff, 0 1px 1px rgba(24,36,54,.14);
-  display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1;
+  display:flex;align-items:center;justify-content:center;line-height:1;
 }
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
 
@@ -326,7 +343,7 @@ section{margin:0 0 30px}
 
 .card .desc{
   font-size:var(--aq-t-body);line-height:24px;color:var(--aq-text-secondary);
-  margin:0 0 12px;
+  margin:0 0 16px;
 }
 .card .go{
   margin-top:auto;font-size:var(--aq-t-meta);font-weight:700;
@@ -337,10 +354,13 @@ section{margin:0 0 30px}
 /* --- craft --- */
 .craft .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .craft h3{
-  margin:0 0 6px;font-size:15px;line-height:20px;font-weight:700;color:var(--aq-text-primary);
-  letter-spacing:-.1px;
+  margin:0 0 6px;font-size:var(--aq-t-h3);line-height:24px;font-weight:700;
+  color:var(--aq-text-primary);letter-spacing:-.1px;
 }
-.craft p{font-size:14px;line-height:22px;color:var(--aq-text-secondary);margin:0}
+.craft p{
+  font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
+  margin:0 0 16px;
+}
 
 /* --- graveyard --- */
 .graves{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grave{
@@ -348,18 +368,24 @@ section{margin:0 0 30px}
   border:1px solid var(--aq-border);border-radius:var(--aq-radius);
   padding:14px;text-align:center;
 }
-.grave .name{font-size:14px;font-weight:700;color:var(--aq-text-primary);margin:0 0 6px}
-.grave .what{font-size:14px;line-height:20px;color:var(--aq-text-tertiary);margin:0 0 8px}
+.grave .name{
+  font-size:var(--aq-t-body);line-height:26px;font-weight:700;
+  color:var(--aq-text-primary);margin:0 0 6px;
+}
+.grave .what{font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-tertiary);margin:0 0 8px}
 .grave .epi{
-  font-size:12px;line-height:18px;color:var(--aq-text-secondary);font-style:italic;margin:0;
+  font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-secondary);font-style:italic;margin:0;
 }
 .more{margin:16px 0 0;font-size:var(--aq-t-ui);font-weight:700}
 
 /* --- writing / contact --- */
 .narrow{max-width:60ch}
-.note{font-size:15px;line-height:23px;color:var(--aq-text-secondary);margin:0 0 14px}
+.note{
+  font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
+  margin:0 0 16px;
+}
 .mail{
-  font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.3px;
+  font-size:var(--aq-t-lede);line-height:27px;font-weight:700;letter-spacing:-.3px;
 }
 .mail a{color:var(--aq-accent-link)}
 .contact .aq-body{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
@@ -376,8 +402,8 @@ footer{
   margin:0 0 6px;font-size:var(--aq-t-meta);font-weight:700;
   color:var(--aq-text-secondary);text-transform:uppercase;letter-spacing:.5px;
 }
-.foot-grid a{display:block;font-size:12px;line-height:20px;color:var(--aq-accent-link)}
-.foot-grid p{font-size:12px;line-height:20px;margin:0;color:var(--aq-text-tertiary)}
+.foot-grid a{display:block;font-size:var(--aq-t-ui);line-height:18px;color:var(--aq-accent-link)}
+.foot-grid p{font-size:var(--aq-t-ui);line-height:18px;margin:0;color:var(--aq-text-tertiary)}
 .foot-legal{
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   padding-top:14px;border-top:1px solid var(--aq-hairline);
@@ -394,12 +420,12 @@ footer{
 @media (max-width:767px){
   .head-row{flex-wrap:wrap;gap:12px}
   .tabs{order:3;flex-basis:100%}
-  .tabs a{padding:6px 4px;font-size:12px}
+  .tabs a{padding:6px 4px;font-size:var(--aq-t-ui)}
   .head-cta{margin-left:auto}
   .grid,.craft .cols,.graves{grid-template-columns:1fr}
   .identity .aq-body{padding:24px 18px}
   .appicon{display:none}  /* the header mark already carries the logo on a phone */
-  .identity h1{font-size:27px;line-height:32px}
+  .identity h1{font-size:24px;line-height:29px}
   .aq-body{padding:18px}
   .foot-grid{grid-template-columns:1fr;gap:16px}
   .identity .actions{flex-direction:column;align-items:stretch}
@@ -428,7 +454,7 @@ footer{
 /* --- page head (h1 + lede, outside a window) ---------------------------- */
 .page-head{margin:0 0 18px;max-width:70ch}
 .page-head h1{
-  margin:0 0 8px;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.6px;
+  margin:0 0 8px;font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.6px;
 }
 .page-head .lede{
   margin:0;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
@@ -437,14 +463,14 @@ footer{
 /* --- prose (legal pages, long-form) ------------------------------------ */
 .prose{max-width:68ch}
 .prose h2{
-  margin:26px 0 8px;font-size:17px;line-height:23px;font-weight:700;
+  margin:26px 0 8px;font-size:var(--aq-t-h2);line-height:28px;font-weight:700;
   color:var(--aq-text-primary);letter-spacing:-.1px;
 }
 .prose h2:first-child{margin-top:0}
 .prose h3{
-  margin:18px 0 6px;font-size:15px;line-height:21px;font-weight:700;
+  margin:18px 0 6px;font-size:var(--aq-t-h3);line-height:24px;font-weight:700;
 }
-.prose p{margin:0 0 14px;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
+.prose p{margin:0 0 16px;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
 .prose ul,.prose ol{margin:0 0 14px;padding-left:22px}
 .prose li{font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);margin-bottom:6px}
 .prose a{color:var(--aq-accent-link)}
@@ -458,9 +484,9 @@ footer{
 /* --- two-column detail ------------------------------------------------- */
 .detail{display:grid;grid-template-columns:1fr 262px;gap:22px;align-items:start}
 .detail__aside{display:flex;flex-direction:column;gap:14px}
-.detail h1{margin:0 0 6px;font-size:26px;line-height:32px;font-weight:700;letter-spacing:-.5px}
+.detail h1{margin:0 0 6px;font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.5px}
 .detail .tagline{
-  margin:0 0 16px;font-size:17px;line-height:25px;color:var(--aq-text-secondary);
+  margin:0 0 16px;font-size:var(--aq-t-lede);line-height:27px;color:var(--aq-text-secondary);
 }
 .detail .feature-list{list-style:none;margin:0 0 18px;padding:0}
 .detail .feature-list li{
@@ -474,7 +500,7 @@ footer{
 .detail .feature-list strong{color:var(--aq-text-primary)}
 
 /* spec table (sidebar) */
-.spec{width:100%;border-collapse:collapse;font-size:12px;line-height:18px}
+.spec{width:100%;border-collapse:collapse;font-size:var(--aq-t-ui);line-height:18px}
 .spec th,.spec td{padding:6px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--aq-border-soft)}
 .spec th{color:var(--aq-text-tertiary);font-weight:400;width:44%}
 .spec td{color:var(--aq-text-primary);font-weight:700}
@@ -491,7 +517,7 @@ footer{
 .entry__top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .entry h2{margin:0;font-size:var(--aq-t-h3);line-height:23px;font-weight:700;letter-spacing:-.2px}
 .entry h2 a{color:var(--aq-accent-link-lg)}
-.entry p{margin:0 0 10px;font-size:15px;line-height:23px;color:var(--aq-text-secondary)}
+.entry p{margin:0 0 16px;font-size:var(--aq-t-body);line-height:24px;color:var(--aq-text-secondary)}
 .entry .go{margin-top:auto}
 
 /* --- filter bar (the only JS on the site) ------------------------------ */
@@ -543,11 +569,12 @@ footer{
   border:1px solid var(--aq-border);border-radius:var(--aq-radius);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
 }
-.grave-row h2{margin:0 0 4px;font-size:16px;line-height:22px;font-weight:700}
+.grave-row h2{margin:0 0 4px;font-size:var(--aq-t-body);line-height:26px;font-weight:700}
 .grave-row .dates{font-size:var(--aq-t-meta);color:var(--aq-text-tertiary)}
-.grave-row p{margin:0 0 8px;font-size:var(--aq-t-body);line-height:25px;color:var(--aq-text-secondary)}
+.grave-row p{margin:0 0 16px;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
 .grave-row .epitaph{
-  margin:0;font-style:italic;font-size:14px;line-height:21px;color:var(--aq-text-secondary);
+  margin:0;font-style:italic;font-size:var(--aq-t-small);line-height:20px;
+  color:var(--aq-text-secondary);
 }
 .grave-row .archive{margin:8px 0 0;font-size:var(--aq-t-meta);font-weight:700}
 
@@ -558,8 +585,8 @@ footer{
   color:var(--aq-text-tertiary);font-size:var(--aq-t-ui);
 }
 .notfound{padding:34px 22px;text-align:center}
-.notfound h1{margin:0 0 8px;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.6px}
-.notfound p{margin:0 0 18px;color:var(--aq-text-secondary)}
+.notfound h1{margin:0 0 8px;font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.6px}
+.notfound p{margin:0 0 16px;color:var(--aq-text-secondary)}
 .notfound .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:var(--aq-t-ui);font-weight:700}
 
 /* --- responsive ------------------------------------------------------- */
@@ -585,10 +612,9 @@ footer{
 .contact__row .narrow{flex:1 1 320px}
 .detail__body{display:grid;grid-template-columns:1fr 262px;gap:26px;align-items:start}
 
-.aq-btn--lg{height:28px;line-height:28px;padding:0 20px;font-size:12px;border-radius:14px}
+.aq-btn--lg{height:28px;line-height:28px;padding:0 20px;font-size:var(--aq-t-ui);border-radius:14px}
 .aq-btn--lg::before{border-radius:14px 14px 34px 34px}
 
-.card__name.long-title{font-size:16px;line-height:21px}
 
 [hidden]{display:none !important}
 

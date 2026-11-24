@@ -14,7 +14,7 @@
 /* The summary is the <meta description> and the JSON-LD description. It is
    printed once, here, so the three copies are the same sentence. */
 .detail__summary{
-  margin:0 0 20px;
+  margin:0 0 16px;
   font-size:var(--aq-t-body);line-height:26px;
   color:var(--aq-text-secondary);
 }
@@ -39,9 +39,40 @@
   clip:rect(0 0 0 0);clip-path:inset(50%);
 }
 
+/* --- spec table: the external-link marker ------------------------------- */
+/* The host may be long and must break, but the arrow is a marker on the link,
+   not a word: it stays glued to the host's last line and never ends up alone.
+   `overflow-wrap:anywhere` is not enough on its own: when the host fits the
+   cell but host + arrow does not (www.raycast.com in a 121px cell), the
+   browser breaks before the arrow instead of inside the host. Allowing a
+   break between any two characters keeps the arrow attached at every length. */
+/* A hostname breaks after its dots (see the <wbr> in the markup) and nowhere
+   else, so a long domain never splits mid-word and the arrow never ends up
+   stranded on a line of its own. */
+.spec__host{overflow-wrap:normal;word-break:normal}
+.spec__tail{white-space:nowrap}
+.spec__ext{white-space:nowrap}
+
+/* --- aside ------------------------------------------------------------- */
+/* The spec window is roughly half the height of the main column. Sticking it
+   keeps it beside the text the reader is looking at instead of leaving a hole
+   under it. align-self:start is what gives it room to travel. */
+.detail__aside{align-self:start;position:sticky;top:16px}
+
 /* --- dock -------------------------------------------------------------- */
 /* .dock is the panel, .dock__list the row. The anchors keep the shared
    .dock a rules, so the focus ring and the 1.18x current state still apply. */
+
+/* The caption gives the row of squares a name on the page. It carries the
+   space above the dock, so the dock itself starts flush and the footer's own
+   margin owns the space below. */
+.dock__caption{
+  margin:18px 0 8px;
+  font-size:var(--aq-t-meta);line-height:15px;
+  color:var(--aq-text-tertiary);text-align:center;
+}
+.dock{margin:0 auto 8px}
+
 .dock__list{
   display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;
   gap:6px;margin:0;padding:0;list-style:none;

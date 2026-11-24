@@ -9,7 +9,7 @@
 /* --- graveyard: the closing lesson block -------------------------------- */
 .learned{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--aq-hairline)}
 .learned h2{
-  margin:0 0 10px;font-size:17px;line-height:23px;font-weight:700;
+  margin:0 0 10px;font-size:var(--aq-t-h2);line-height:28px;font-weight:700;
   color:var(--aq-text-primary);letter-spacing:-.1px;
 }
 .learned ul{margin:0;padding-left:22px}
@@ -18,12 +18,27 @@
 }
 .learned li:last-child{margin-bottom:0}
 
+/* --- epitaph mark ------------------------------------------------------- */
+/* The sunflower the author put in front of every epitaph, restored as text
+   decoration. It is aria-hidden at the markup, so it is never read aloud. */
+.epitaph-mark{margin-right:4px;filter:saturate(.9)}
+
+/* --- home: the philosophy intro ----------------------------------------- */
+/* The intro paragraph and the three principle columns are two different
+   things. The rule separates them without a heading between them.
+   The selector carries `p` on purpose: .craft p { margin:0 } outranks a class
+   of the same weight on its own. */
+.craft p.craft__intro{
+  margin:0 0 16px;padding-bottom:16px;
+  border-bottom:1px solid var(--aq-hairline);
+}
+
 /* --- studio ------------------------------------------------------------- */
 .studio-facts{
   margin:0 0 14px;font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
 }
 .studio-address{
-  margin:0 0 10px;font-size:15px;line-height:23px;color:var(--aq-text-secondary);
+  margin:0 0 10px;font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-secondary);
 }
 .studio-links{margin:0;font-size:var(--aq-t-meta);font-weight:700}
 .studio-links a{margin-right:14px}
@@ -63,11 +78,11 @@
 
 .slogan{
   margin:0 0 14px;
-  font-size:19px;line-height:26px;
+  font-size:var(--aq-t-lede);line-height:27px;
   color:var(--aq-text-secondary);
   letter-spacing:-.2px;
 }
-.identity .slogan{font-size:20px;line-height:27px}
+.identity .slogan{font-size:var(--aq-t-lede);line-height:27px}
 
 .mail .invitation{
   display:block;
