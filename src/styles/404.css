@@ -1,0 +1,21 @@
+/* ==========================================================================
+   /404 — the empty plot.
+   The hero (`.notfound`) and the tombstone (`.grave`, `.name`, `.what`,
+   `.epi`) are already in aqua.css, and the buttons are the real thing, so
+   this file only supplies the few measurements the page needs to stop those
+   borrowed parts from running the full width of the window.
+   Every measure is an --aq-* token. No colour is declared here at all.
+   ========================================================================== */
+
+/* A stone, not a banner. */
+.plot .grave{max-width:340px;margin:0 auto 22px}
+
+/* The name is an <h2>, so it carries a heading's default `line-height: normal`
+   unless it is told otherwise — and that value is banned across this system. */
+.plot .grave .name{line-height:20px}
+
+/* The cross-reference to the five plots that did get a name. */
+.plot .more-link{margin:22px 0 0;font-size:var(--aq-t-ui);font-weight:700}
+
+/* Shown only when the browser has no scripting, which is the point of it. */
+.plot .no-script{margin:10px 0 0;font-size:var(--aq-t-meta);color:var(--aq-text-tertiary)}

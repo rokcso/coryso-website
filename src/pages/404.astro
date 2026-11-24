@@ -1,47 +1,58 @@
 ---
 /**
- * /404 — wrong window, right exit.
+ * /404 — an empty plot in the graveyard.
  *
- * noindex, and deliberately no JSON-LD: an error page is not an entity. The
- * product list below is what turns the wrong turn back into a real page, so
- * "everything we ship is listed below" is true rather than decorative.
+ * Every project the studio retires gets a stone with a name on it. This is the
+ * one entry nobody named, so the stone reads Unknown. The error is not the
+ * subject: the record is. Nothing here apologises, and no count sits in the
+ * title bar, because there is nothing here to count.
  *
- * The requested URL is never printed: that would need JS reading location, and
- * the address bar already shows it.
+ * noindex, and deliberately no JSON-LD: an error page is not an entity.
+ *
+ * The tombstone is the graveyard's own `.grave` card, reused rather than
+ * re-drawn, so the sixth entry cannot drift from the other five. Its name is
+ * an <h2> for the same reason the other five are headings in /graveyard/: an
+ * entry in the record gets a title, even when the title is "Unknown".
+ *
+ * The ledger note is emitted with `set:html` because `compressHTML`, on by
+ * default, strips ordinary comments out of the build. Verified against this
+ * page: a plain `<!-- -->` here does not reach dist/, a raw one does.
  */
 import Base from '../layouts/Base.astro';
 import Window from '../components/Window.astro';
 import GelButton from '../components/GelButton.astro';
-import ProductIcon from '../components/ProductIcon.astro';
-import { liveProducts } from '../lib/catalog';
-import '../styles/pages.css';
+import '../styles/404.css';
 
-const title = 'Wrong window — Coryso Studio';
-const description = 'The page moved or never existed. Every live product is listed here.';
+const title = 'Page not found — Coryso Studio';
+const description = 'No page was ever written at this address. The plot is marked and the record is kept.';
 ---
 
 <Base title={title} description={description} path="/404/" noindex>
+  {/* Raw markup, because the build strips ordinary comments: this one ships. */}
+  <Fragment set:html="<!-- Plot 404. Reserved, never filled. -->" />
   <Window title="Page not found">
-    <div class="notfound">
-      <h1>Wrong window.</h1>
-      <p>The page moved, or it never existed. Everything we ship is listed below.</p>
+    <div class="notfound plot">
+      <h1>An empty plot.</h1>
+      <p>No page was ever written here. The record is kept anyway.</p>
+
+      <div class="grave">
+        <h2 class="name">Unknown</h2>
+        <p class="what">Requested once. Nothing followed.</p>
+        <p class="epi">It was never built, so it never broke.</p>
+      </div>
+
       <div class="links">
-        <GelButton href="/products/">Browse all products &rarr;</GelButton>
+        <GelButton href="/products/">Browse all products</GelButton>
         <GelButton href="/" variant="secondary">Go home</GelButton>
       </div>
-    </div>
-  </Window>
 
-  <Window title="Everything we ship" count={`${liveProducts.length} live`}>
-    <div class="ships">
-      {
-        liveProducts.map((product) => (
-          <a href={`/products/${product.slug}/`}>
-            <ProductIcon product={product} />
-            <span>{product.name}</span>
-          </a>
-        ))
-      }
+      <p class="more-link">
+        <a href="/graveyard/">The graveyard keeps the ones with names &rarr;</a>
+      </p>
+
+      <noscript>
+        <p class="no-script">No script was needed to confirm this page is empty.</p>
+      </noscript>
     </div>
   </Window>
 </Base>
