@@ -1,0 +1,24 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  :root {
+    --logo-ink: #202020;
+    --logo-accent: #c9785f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --logo-ink: #f5f3f2;
+      --logo-accent: #d38a72;
+    }
+  }
+</style>
+<g clip-path="url(#clip0_26_27)">
+<rect x="100" y="740" width="800" height="160" rx="80" fill="var(--logo-ink)"/>
+<rect x="227.438" y="521.28" width="640" height="160" rx="80" transform="rotate(-12 227.438 521.28)" fill="var(--logo-ink)"/>
+<rect x="334.345" y="270.234" width="480" height="160" rx="80" transform="rotate(-24 334.345 270.234)" fill="var(--logo-accent)"/>
+</g>
+<defs>
+<clipPath id="clip0_26_27">
+<rect width="800" height="800" fill="white" transform="translate(100 100)"/>
+</clipPath>
+</defs>
+</svg>
