@@ -1,0 +1,30 @@
+{
+  "graves": [
+    {
+      "name": "Oregex",
+      "what": "An online toolkit for regular expressions.",
+      "epitaph": "Patterns tested, lessons learned."
+    },
+    {
+      "name": "Oh My Nav",
+      "what": "A navigation directory for navigation sites.",
+      "epitaph": "Too many layers. Time to simplify."
+    },
+    {
+      "name": "Z-lib One",
+      "what": "A directory tracking the latest accessible URLs.",
+      "epitaph": "Grateful for every reader served."
+    },
+    {
+      "name": "Skillix",
+      "what": "A curated gateway to Xiaobot columns.",
+      "epitaph": "Curating knowledge, one column at a time."
+    },
+    {
+      "name": "URLxcode",
+      "what": "A collection of URL tools: encoding, decoding, parameter parsing.",
+      "epitaph": "Built as a learning exercise. Discontinued, yet a private version survives.",
+      "archive": "https://github.com/rokcso/NextURLxcode"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "products": [
+    {
+      "slug": "outlast-ing",
+      "name": "outlast.ing",
+      "tagline": "A leaderboard game where the clock eliminates you.",
+      "summary": "A real-money leaderboard game. Buy time, compete to stay on top, and watch the clock decide who outlasts everyone. Simple rules; a very public scoreboard.",
+      "features": [
+        "Time is the resource. You buy it, and the purchase is what keeps you listed.",
+        "The board is public. Everyone's remaining time is on the same leaderboard, so position is never private.",
+        "The clock decides. Nobody wins on a decision. When your time runs out, the outcome was already settled."
+      ],
+      "metaTitle": "outlast.ing \u2014 real-money leaderboard game",
+      "kind": "webapp",
+      "status": "live",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web",
+      "url": "https://outlast.ing/",
+      "cta": "Visit outlast.ing",
+      "icon": "outlasting.svg",
+      "launched": "2026-06"
+    },
+    {
+      "slug": "bluenoise",
+      "name": "BlueNoise",
+      "tagline": "A noise filter for X, running on your machine.",
+      "summary": "A browser extension for X that filters noisy replies, posts, and ads. The matching runs locally, so the timeline gets quieter and nothing is reported back.",
+      "features": [
+        "Runs locally. The filtering happens in the browser, not on a server.",
+        "Filters replies, posts, and ads. Three separate switches, so you can keep the timeline you want.",
+        "Nothing is reported back. No account, no telemetry, no server to leak from."
+      ],
+      "metaTitle": "BlueNoise \u2014 a noise filter for X",
+      "kind": "extension",
+      "status": "live",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome, Firefox, Edge",
+      "url": "https://github.com/rokcso/bluenoise",
+      "cta": "View on GitHub",
+      "icon": "bluenoise.png",
+      "launched": "2026-08"
+    },
+    {
+      "slug": "foldlink",
+      "name": "FoldLink",
+      "tagline": "Clean links, copied properly, from many tabs.",
+      "summary": "A Chromium extension that strips tracking parameters, then copies the result as a plain URL, Markdown link, short link, or QR code, from one tab or many.",
+      "features": [
+        "Four output formats. Plain URL, Markdown link, short link, or a QR code.",
+        "Works across tabs. Select a window's worth of tabs and copy them in one pass.",
+        "Strips the tracking. UTM parameters and click IDs do not make it into the clipboard."
+      ],
+      "metaTitle": "FoldLink \u2014 clean links from any tab",
+      "kind": "extension",
+      "status": "live",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chromium",
+      "url": "https://foldlink.app/",
+      "cta": "Visit foldlink.app",
+      "icon": "foldlink.svg",
+      "launched": "2026-05"
+    },
+    {
+      "slug": "shipstry",
+      "name": "Shipstry",
+      "tagline": "A ship registry for makers and early adopters.",
+      "summary": "A ship registry. Makers post what they built, early adopters find it before the crowd, and the order comes from the community rather than a desk.",
+      "features": [
+        "Makers post what they shipped. One entry per product, with the date it went live.",
+        "Early adopters browse before the crowd. The list is ordered by the community, not by an editorial desk.",
+        "Open to anyone. Submitting a product does not require an invitation."
+      ],
+      "metaTitle": "Shipstry \u2014 a ship registry for makers",
+      "kind": "webapp",
+      "status": "live",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://shipstry.com/",
+      "cta": "Visit shipstry.com",
+      "icon": "shipstry.svg",
+      "launched": "2026-08"
+    },
+    {
+      "slug": "arclet-copier",
+      "name": "Arclet Copier",
+      "tagline": "Copies the current URL, minus the tracking.",
+      "summary": "A Chrome extension that copies the address of the page you are on, with the parameters you do not want stripped out, as a plain link or as Markdown.",
+      "features": [
+        "One keystroke. The current page address goes to the clipboard.",
+        "Parameter rules you set. The parameters you keep are the ones you chose.",
+        "Plain link or Markdown. The format is a setting, not a second command."
+      ],
+      "metaTitle": "Arclet Copier \u2014 copy URLs without tracking",
+      "kind": "extension",
+      "status": "live",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome",
+      "url": "https://arcletcopier.com/",
+      "cta": "Visit arcletcopier.com",
+      "icon": "arclet-copier.png",
+      "launched": "2025-11"
+    },
+    {
+      "slug": "nookmark",
+      "name": "Nookmark",
+      "tagline": "Bookmarks that stay on your device, sorted by AI.",
+      "summary": "A Chrome extension for bookmarks. They stay in your browser, the AI writes each description, and nothing leaves the machine unless you export it yourself.",
+      "features": [
+        "Bookmarks stay in the browser. There is no account and no sync server.",
+        "Descriptions are written for you. The AI reads the page and produces the summary line.",
+        "Export is manual. Nothing leaves the machine unless you ask it to."
+      ],
+      "metaTitle": "Nookmark \u2014 private AI bookmarks for Chrome",
+      "kind": "extension",
+      "status": "live",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome",
+      "url": "https://chromewebstore.google.com/detail/glenhnhphcnjcbifcfhphbiijipclgma",
+      "cta": "Add to Chrome",
+      "icon": "nookmark.png",
+      "launched": "2025-09"
+    },
+    {
+      "slug": "feishu-document-creator",
+      "name": "Feishu Document Creator",
+      "tagline": "Documents from Feishu URLs, without the tab.",
+      "summary": "A Raycast extension for Feishu and Lark. Paste a document URL and get the document, without leaving the keyboard for a browser tab. Free on Raycast.",
+      "features": [
+        "Paste a Feishu or Lark URL. The document opens from the keyboard.",
+        "No browser tab. The point is not losing your place in whatever you were doing.",
+        "Free on Raycast. Install it from the Raycast store."
+      ],
+      "metaTitle": "Feishu Document Creator \u2014 Raycast extension",
+      "kind": "raycast",
+      "status": "live",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS",
+      "url": "https://www.raycast.com/rokcso/feishu-document-creator",
+      "cta": "Open in Raycast",
+      "icon": null,
+      "launched": "2024-03"
+    },
+    {
+      "slug": "hugo-bear-neo",
+      "name": "Hugo Bear Neo",
+      "tagline": "A Bear Blog theme, ported to Hugo.",
+      "summary": "A Hugo theme ported from Hugo Bear Blog, itself from Bear Blog. Upvote buttons, a generated table of contents, and type that stays out of the way.",
+      "features": [
+        "Ported from Bear Blog, by way of Hugo Bear Blog. The reading experience is the original.",
+        "Upvote buttons. A theme-level feature that does not need a third-party widget.",
+        "A generated table of contents. Built from the headings, not maintained by hand."
+      ],
+      "metaTitle": "Hugo Bear Neo \u2014 a Hugo theme for writers",
+      "kind": "theme",
+      "status": "live",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Hugo",
+      "url": "https://github.com/rokcso/hugo-bearneo",
+      "cta": "View on GitHub",
+      "icon": null,
+      "launched": "2024-08"
+    },
+    {
+      "slug": "attrikit",
+      "name": "AttriKit",
+      "tagline": "Ad attribution you host on your own server.",
+      "summary": "First-party ad attribution on your own server. The click data stays where you put it, setup is meant to take an hour, and the vendor invoice goes away.",
+      "features": [
+        "First-party only. The attribution runs on infrastructure you control.",
+        "The click data stays put. It is in your database, not someone else's dashboard.",
+        "Setup is meant to take an hour. Self-hosted, so there is no subscription."
+      ],
+      "metaTitle": "AttriKit \u2014 self-hosted ad attribution",
+      "kind": "selfhosted",
+      "status": "live",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Linux, Docker",
+      "url": "https://attrikit.com/",
+      "cta": "Visit attrikit.com",
+      "icon": "attrikit.png",
+      "launched": "2026-07"
+    }
+  ]
+}
