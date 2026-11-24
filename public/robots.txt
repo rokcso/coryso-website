@@ -1,0 +1,8 @@
+# https://coryso.com/robots.txt
+User-agent: *
+Allow: /
+
+# Static assets are deliberately crawlable. The previous version of this file
+# disallowed /assets/js/ and /assets/css/, which stopped search engines from
+# rendering the page at all.
+Sitemap: https://coryso.com/sitemap.xml
