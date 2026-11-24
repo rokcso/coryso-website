@@ -53,6 +53,10 @@ const jsonLd = graph(
 /** Internal link to the page itself, external to the product. Never merged. */
 const canonicalPath = `/products/${product.slug}/`;
 const liveHost = new URL(product.url).hostname;
+/** Split on the dots so a long hostname can break after them, never mid-word. */
+const hostParts = liveHost.split('.');
+const hostHead = hostParts.slice(0, -1);
+const hostTail = hostParts[hostParts.length - 1];
 
 /** The data stores an enum; a page owes the reader a word. */
 const KIND_LABEL: Record<Product['kind'], string> = {
@@ -145,7 +149,16 @@ function splitFeature(text: string): { head: string; rest: string } {
               <th scope="row">Live at</th>
               <td>
                 <a href={product.url} target="_blank" rel="noopener noreferrer">
-                  {liveHost}<span aria-hidden="true"> &nearr;</span>
+                  {hostHead.map((part) => (
+                    <>
+                      <span class="spec__host">{part}.</span>
+                      <wbr />
+                    </>
+                  ))}
+                  <span class="spec__host spec__tail">
+                    {hostTail}
+                    <span class="spec__ext" aria-hidden="true">&nbsp;&nearr;</span>
+                  </span>
                 </a>
               </td>
             </tr>
@@ -156,7 +169,10 @@ function splitFeature(text: string): { head: string; rest: string } {
   </div>
 
   {/* Switching, not browsing: an in-site link per live product, so the detail
-      pages are reachable from each other and not only from the index. */}
+      pages are reachable from each other and not only from the index. The
+      caption names the row of unlabelled squares; the nav keeps its own
+      accessible name. */}
+  <p class="dock__caption">Other products</p>
   <nav class="dock" aria-label="Product switcher">
     <ul class="dock__list">
       {

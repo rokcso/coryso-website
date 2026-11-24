@@ -70,7 +70,7 @@ const anchor = (name: string) =>
             </div>
             <div>
               <p>{grave.what}</p>
-              <p class="epitaph">{grave.epitaph}</p>
+              <p class="epitaph"><span class="epitaph-mark" aria-hidden="true">🌻</span> {grave.epitaph}</p>
               {grave.archive && (
                 <p class="archive">
                   <a href={grave.archive} target="_blank" rel="noopener noreferrer">

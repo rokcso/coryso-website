@@ -29,14 +29,15 @@ const jsonLd = graph(
 ---
 
 <Base title={title} description={description} path="/terms-of-service/" jsonLd={jsonLd}>
+  {/* The breadcrumb sits outside .legal so it starts at the same left edge as
+      every other page's breadcrumb; only the document keeps the narrow measure. */}
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep" aria-hidden="true">&rsaquo;</span>
+    <span aria-current="page">Terms of Service</span>
+  </nav>
+
   <div class="legal">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span class="sep" aria-hidden="true">&rsaquo;</span>
-      <span aria-current="page">Terms of Service</span>
-    </nav>
-
-
     <Window title="Terms of Service" titleTag="h1">
       <div class="prose">
         <span class="updated">Last updated: <time datetime="2025-12-01">December 1, 2025</time></span>

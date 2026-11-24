@@ -55,7 +55,7 @@ const teaser = graves.slice(0, 3);
   <!-- 3 · philosophy, in the studio's own words -->
   <section class="craft" id="philosophy">
     <Window title="Our Philosophy">
-      <p class="note">{about[1]}</p>
+      <p class="note craft__intro">{about[1]}</p>
       <div class="cols">
         {
           principles.map((principle) => (
@@ -78,7 +78,7 @@ const teaser = graves.slice(0, 3);
           <div class="grave">
             <p class="name">{grave.name}</p>
             <p class="what">{grave.what}</p>
-            <p class="epi">{grave.epitaph}</p>
+            <p class="epi"><span class="epitaph-mark" aria-hidden="true">🌻</span> {grave.epitaph}</p>
           </div>
         ))}
       </div>
