@@ -109,12 +109,11 @@ export const graves: Grave[] = parse(GravesSchema, graveyardRaw.graves, 'graveya
 
 export const liveProducts = products.filter((p) => p.status === 'live');
 
-/** Icons are normalised to 96px by scripts/icons.mjs before the build. */
+/** Every icon is rasterised to 128px WebP by scripts/icons.mjs before the build. */
 export function iconSrc(product: Product): string | null {
   if (!product.icon) return null;
-  const ext = product.icon.split('.').pop()!.toLowerCase();
   const base = product.icon.replace(/\.[^.]+$/, '');
-  return ext === 'svg' ? `/icons/${base}.svg` : `/icons/${base}.webp`;
+  return `/icons/${base}.webp`;
 }
 
 /** Deterministic hue for the monogram fallback: no asset, no emoji, no drift. */

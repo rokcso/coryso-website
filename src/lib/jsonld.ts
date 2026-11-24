@@ -106,9 +106,7 @@ export function productNode(product: Product) {
 }
 
 function iconPath(product: Product): string {
-  const ext = product.icon!.split('.').pop()!.toLowerCase();
-  const base = product.icon!.replace(/\.[^.]+$/, '');
-  return ext === 'svg' ? `/icons/${base}.svg` : `/icons/${base}.webp`;
+  return `/icons/${product.icon!.replace(/\.[^.]+$/, '')}.webp`;
 }
 
 type Node = Record<string, unknown>;
