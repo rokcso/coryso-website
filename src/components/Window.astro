@@ -1,7 +1,7 @@
 ---
 /**
  * The Aqua window. It is the section container for the whole site: the title
- * bar carries the <h2>, the body carries the content.
+ * bar carries the heading, the body carries the content.
  *
  * Not every block is a window. A long legal document is one object, so it gets
  * one window and rules between clauses instead of a window per clause (C1 in
@@ -14,9 +14,6 @@ export interface Props {
   /** Right-aligned caption in the title bar, e.g. "9 items". */
   count?: string;
   titleTag?: 'h1' | 'h2' | 'h3';
-  variant?: 'inactive' | 'collapsible';
-  collapsible?: boolean;
-  open?: boolean;
   class?: string;
   bodyClass?: string;
   id?: string;
@@ -26,23 +23,19 @@ const {
   title,
   count,
   titleTag: Tag = 'h2',
-  collapsible = false,
-  open = false,
   class: className = '',
   bodyClass = '',
   id,
 } = Astro.props;
-
-const bodyId = id ? `${id}-body` : undefined;
 ---
 
 <section class:list={['aq-window', className]} id={id}>
   <div class="aq-titlebar">
-    <TrafficLights variant={collapsible ? 'collapsible' : 'inactive'} controls={bodyId} open={open} />
+    <TrafficLights />
     <Tag class="aq-titlebar__title">{title}</Tag>
     {count && <span class="aq-count" set:html={count} />}
   </div>
-  <div class:list={['aq-body', bodyClass]} id={bodyId}>
+  <div class:list={['aq-body', bodyClass]}>
     <slot />
   </div>
 </section>

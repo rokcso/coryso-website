@@ -1,36 +1,24 @@
 ---
 /**
- * Inactive-window traffic lights.
+ * Traffic lights on a window frame.
  *
- * A content window is not an "active" window in the Aqua sense, so the lights
- * render dimmed with no gloss, no hover change and no pointer cursor. They are
- * decoration that cannot be mistaken for a control — which is the only kind of
- * decoration this project allows (see 99-design-spec.md G4).
+ * They are always the *inactive* window style: dimmed, no gloss, no hover
+ * change, no pointer cursor, `aria-hidden`. A content window on a web page is
+ * never an "active" window, so this is the honest rendering — and it is the
+ * only kind of decoration this project allows, because it cannot be mistaken
+ * for a control (99-design-spec.md G4).
  *
- * The one legal exception lives in the <details> disclosure variant: there the
- * yellow light becomes a real button that toggles the window.
+ * An earlier version also carried a `collapsible` variant: a real <button> on
+ * the yellow light. Nothing used it, it had no handler and no styles, so it
+ * shipped a button that did nothing — the exact failure this rule exists to
+ * prevent. Removed. If a window ever needs to collapse, build that as a real
+ * disclosure with a real <button> in the title bar, keyboard reachable, and add
+ * it here deliberately.
  */
 export interface Props {
-  variant?: 'inactive' | 'collapsible';
-  controls?: string;
-  open?: boolean;
+  /** Kept for symmetry with Window; both map to the inactive rendering. */
+  variant?: 'inactive';
 }
-const { variant = 'inactive', controls, open = false } = Astro.props;
 ---
 
-{variant === 'inactive' ? (
-  <span class="aq-lights" aria-hidden="true"><span></span><span></span><span></span></span>
-) : (
-  <span class="aq-lights aq-lights--live">
-    <span class="aq-light aq-light--close"></span>
-    <button
-      type="button"
-      class="aq-light aq-light--min"
-      aria-label="Collapse this section"
-      aria-controls={controls}
-      aria-expanded={open ? 'true' : 'false'}
-      data-window-toggle={controls}
-    ></button>
-    <span class="aq-light aq-light--zoom"></span>
-  </span>
-)}
+<span class="aq-lights" aria-hidden="true"><span></span><span></span><span></span></span>
