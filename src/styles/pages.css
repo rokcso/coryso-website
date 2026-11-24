@@ -54,3 +54,24 @@
   .learned{margin-top:22px;padding-top:18px}
   .ships{grid-template-columns:1fr}
 }
+
+/* ==========================================================================
+   STUDIO VOICE
+   The brand line under the h1, and the invitation that introduces the address.
+   Both are visual only: the slogan is never a meta description.
+   ========================================================================== */
+
+.slogan{
+  margin:0 0 14px;
+  font-size:19px;line-height:26px;
+  color:var(--aq-text-secondary);
+  letter-spacing:-.2px;
+}
+.identity .slogan{font-size:20px;line-height:27px}
+
+.mail .invitation{
+  display:block;
+  font-size:var(--aq-t-ui);line-height:20px;font-weight:400;
+  color:var(--aq-text-secondary);
+  margin:0 0 2px;
+}

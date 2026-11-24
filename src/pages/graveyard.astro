@@ -9,6 +9,7 @@
 import Base from '../layouts/Base.astro';
 import Window from '../components/Window.astro';
 import { graves } from '../lib/catalog';
+import { graveyardLine } from '../lib/voice';
 import { spellNumber, capFirst } from '../lib/format';
 import { graph, organizationNode, websiteNode, breadcrumbNode } from '../lib/jsonld';
 import '../styles/pages.css';
@@ -50,10 +51,7 @@ const anchor = (name: string) =>
 
   <div class="page-head">
     <h1>Graveyard</h1>
-    <p class="lede">
-      {capFirst(spellNumber(graves.length))} projects we built, shipped, and stopped. Kept here because
-      the reasons are more useful than the products were.
-    </p>
+    <p class="lede">{graveyardLine}</p>
   </div>
 
   <Window title="The departed" count={`${graves.length} retired`}>

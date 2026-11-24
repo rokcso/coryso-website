@@ -143,5 +143,8 @@ export const site = {
   postal: '82801',
   country: 'US',
   email: 'hi@coryso.com',
-  slogan: 'Small software that stays out of the way',
+  /** Brand line. Visible copy only — never a meta description. */
+  slogan: 'Code with care, build with delight.',
+  /** Descriptive one-liner. Used in <title> and meta, never as brand voice. */
+  positioning: 'Small software that stays out of the way',
 } as const;

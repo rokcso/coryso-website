@@ -10,6 +10,7 @@ import Base from '../layouts/Base.astro';
 import Window from '../components/Window.astro';
 import GelButton from '../components/GelButton.astro';
 import { site, liveProducts, graves } from '../lib/catalog';
+import { about, principles, contact, slogan } from '../lib/voice';
 import { graph, organizationNode, websiteNode, breadcrumbNode } from '../lib/jsonld';
 import '../styles/pages.css';
 
@@ -27,20 +28,6 @@ const jsonLd = graph(
   ]),
 );
 
-const principles = [
-  {
-    title: 'Small on purpose',
-    body: 'Every product here does one thing. The list is short because we finish things, not because we run out of ideas.',
-  },
-  {
-    title: 'Boring where it counts',
-    body: 'The interesting part is the product. Everything underneath it is dull, written down, and replaceable.',
-  },
-  {
-    title: 'Ship, then listen',
-    body: 'We would rather watch someone use it than argue about it. The second version comes from what we saw.',
-  },
-];
 ---
 
 <Base title={title} description={description} path="/studio/" jsonLd={jsonLd}>
@@ -52,23 +39,17 @@ const principles = [
 
   <div class="page-head">
     <h1>Coryso Studio</h1>
-    <p class="lede">
-      A small independent studio in {site.city}. Building since {site.founded}. One inbox, and we
-      answer it.
-    </p>
+    <p class="slogan">{slogan}</p>
   </div>
 
-  <Window title="Who we are">
+  <Window title="About Us">
     <p class="studio-facts">
       Since {site.founded} &middot; {site.city} &middot; {liveProducts.length} live, {graves.length} retired
     </p>
-    <p class="note narrow">
-      We build small software that stays out of the way: browser extensions, web apps, a Raycast
-      extension, and a Hugo theme. Each one does a single job.
-    </p>
+    {about.map((paragraph) => <p class="note">{paragraph}</p>)}
   </Window>
 
-  <Window title="How we build" class="craft">
+  <Window title="Our Philosophy" class="craft">
     <div class="cols">
       {
         principles.map((principle) => (
@@ -83,11 +64,11 @@ const principles = [
 
   <Window title="Contact" id="contact" class="contact">
     <div class="narrow">
-      <p class="note">
-        We read and reply to every genuine email. Questions, bug reports, half-formed ideas
-        &mdash; all welcome. Spam and unsolicited advertising are not.
+      <p class="note">{contact.body}</p>
+      <p class="mail">
+        <span class="invitation">{contact.invitation}</span>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
       </p>
-      <p class="mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
       <p class="studio-address">
         {site.legalName} &middot; {site.street}, Sheridan, {site.region} {site.postal}
       </p>
@@ -97,6 +78,6 @@ const principles = [
         <a href="https://x.com/rokcso" target="_blank" rel="noopener noreferrer">X &nearr;</a>
       </p>
     </div>
-    <GelButton href={`mailto:${site.email}`}>Write to us</GelButton>
+    <GelButton href={`mailto:${contact.email}`}>Write to us</GelButton>
   </Window>
 </Base>
