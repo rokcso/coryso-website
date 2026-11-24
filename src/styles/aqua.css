@@ -1,0 +1,599 @@
+/* ==========================================================================
+   Coryso Studio — Aqua design system
+   Single stylesheet. No utility classes, no CSS-in-JS, no build-time purge.
+   Tokens are the single source of truth (mirrors 10-visual-language §1.7).
+   ========================================================================== */
+/* ============================================================
+   TOKENS — single source of truth (mirrors W1 §1.7)
+   ============================================================ */
+:root{
+  --aq-surface-0:#e6e9ee;
+  --aq-surface-1:#f7f8fa;
+  --aq-surface-1-top:#fbfcfd;
+  --aq-surface-2:#dfe3e9;
+  --aq-white:#ffffff;
+
+  --aq-text-primary:#1f2328;
+  --aq-text-secondary:#474d55;
+  --aq-text-tertiary:#5f666f;
+
+  --aq-border:#c4c9d1;
+  --aq-border-strong:#a9afb8;
+  --aq-border-control:#767e89;
+  --aq-hairline:#cfd4da;
+
+  --aq-accent:#2f7de0;          /* hue source; carries no body text */
+  --aq-accent-fill:#1f66c8;     /* any fill under white text */
+  --aq-accent-link:#175fb8;     /* body-size links */
+  --aq-accent-link-lg:#2f7de0;  /* ONLY >=24px, or >=18.66px + bold */
+  --aq-accent-hover:#0f4f96;
+  --aq-accent-tint:#d9e9fb;
+  --aq-focus-ring:#2b7fd4;
+
+  --aq-brand:#e9815c;           /* the coral in the mark. never on a button */
+
+  --aq-radius:4px;
+  --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI",sans-serif;
+
+  --aq-t-meta:11px;
+  --aq-t-ui:13px;
+  --aq-t-body:16px;
+  --aq-t-h3:19px;
+  --aq-t-h2:22px;
+  --aq-t-h1:32px;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--aq-font);
+  font-size:var(--aq-t-body);
+  line-height:26px;
+  color:var(--aq-text-primary);
+  /* Aqua pinstripe: 1px light line every 4px, never scaled by DPR */
+  background-color:var(--aq-surface-0);
+  background-image:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.62) 0, rgba(255,255,255,.62) 1px,
+    transparent 1px, transparent 4px);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--aq-accent-link);text-decoration:none}
+a:hover{color:var(--aq-accent-hover);text-decoration:underline;text-underline-offset:2px}
+p{margin:0 0 14px}
+p:last-child{margin-bottom:0}
+
+:focus-visible{
+  outline:2px solid var(--aq-focus-ring);
+  outline-offset:1px;
+  box-shadow:0 0 0 4px rgba(43,127,212,.30), 0 0 0 5px rgba(0,0,0,.26);
+  border-radius:2px;
+}
+
+.skip{
+  position:absolute;left:-9999px;
+  background:var(--aq-white);color:var(--aq-text-primary);
+  padding:8px 14px;border:1px solid var(--aq-border-control);
+  border-radius:var(--aq-radius);z-index:99;font-size:var(--aq-t-ui);
+}
+.skip:focus{left:12px;top:12px}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* ============================================================
+   MATERIALS
+   ============================================================ */
+
+/* Window: 1px frame, 4px radius, inner top highlight, soft drop */
+.aq-window{
+  background:var(--aq-surface-1);
+  border:1px solid var(--aq-border-strong);
+  border-radius:var(--aq-radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 1px 2px rgba(24,36,54,.10),
+    0 8px 20px -6px rgba(24,36,54,.18);
+  overflow:hidden;
+}
+
+/* Title bar: grey glass. Section name lives here as the <h2>. */
+.aq-titlebar{
+  display:flex;align-items:center;gap:10px;
+  height:28px;padding:0 10px;
+  background:linear-gradient(to bottom,
+    #dbe2e9 0%, #c3ccd6 18%, #adb9c5 47%, #9daab8 53%,
+    #aeb9c4 72%, #c2cbd4 100%);
+  border-bottom:1px solid #7c8794;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.28);
+}
+.aq-titlebar h1,.aq-titlebar h2,.aq-titlebar h3{
+  margin:0;font-size:var(--aq-t-ui);line-height:1;font-weight:700;
+  color:#2b323a;text-shadow:0 1px 0 rgba(255,255,255,.55);
+}
+.aq-titlebar .aq-count{
+  margin-left:auto;font-size:var(--aq-t-meta);color:#3f4852;
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+}
+
+/* Inactive traffic lights — dimmed, no gloss, no cursor, aria-hidden.
+   Per ruling §11.3-OPEN3: a content window is not an "active" window. */
+.aq-lights{display:flex;gap:5px;flex:0 0 auto}
+.aq-lights span{
+  width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%, #eef0f2 0%, #ccd1d8 55%, #b3b9c1 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
+}
+
+.aq-body{padding:22px}
+
+/* Panel header: the navy glass strip (reference: "Staff Picks", "Aqua Store") */
+.aq-panelhead{
+  padding:7px 12px;margin:0 0 16px;
+  background:linear-gradient(to bottom,#4a7fbb 0%,#2b5f9e 52%,#1d4a80 100%);
+  border:1px solid #16375f;border-radius:3px;
+  color:#fff;font-size:var(--aq-t-ui);font-weight:700;
+  letter-spacing:.2px;
+  text-shadow:0 -1px 0 rgba(0,0,0,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32);
+}
+
+/* Gel button. Gloss is clipped to the top 45% so the 11px label
+   always sits on the dark half (white >= 4.5:1). */
+.aq-btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  height:26px;padding:0 16px;
+  font-family:inherit;font-size:var(--aq-t-meta);line-height:26px;font-weight:700;
+  color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.42);
+  background:linear-gradient(to bottom,#1f66c8 0%,#1a5cb6 52%,#12457f 100%);
+  border:1px solid #0f3d70;border-radius:13px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 1px 2px rgba(10,25,45,.30);
+  cursor:pointer;text-decoration:none;overflow:hidden;
+}
+.aq-btn::before{
+  content:"";position:absolute;left:1px;right:1px;top:1px;bottom:55%;
+  border-radius:13px 13px 30px 30px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.72),rgba(255,255,255,.04));
+  pointer-events:none;
+}
+.aq-btn:hover{background:linear-gradient(to bottom,#2a71d2 0%,#1d62bd 52%,#154a86 100%);color:#fff;text-decoration:none}
+.aq-btn:active{background:linear-gradient(to bottom,#12457f 0%,#1a5cb6 100%)}
+.aq-btn--secondary{
+  background:linear-gradient(to bottom,#ffffff 0%,#f2f4f7 52%,#e2e6eb 100%);
+  border-color:#9aa2ac;color:var(--aq-text-primary);text-shadow:0 1px 0 rgba(255,255,255,.9);
+}
+.aq-btn--secondary::before{background:linear-gradient(to bottom,rgba(255,255,255,.95),rgba(255,255,255,.15))}
+.aq-btn--secondary:hover{background:linear-gradient(to bottom,#fff 0%,#f7f9fb 52%,#e8ecf0 100%);color:var(--aq-text-primary)}
+.aq-btn--secondary:active{background:linear-gradient(to bottom,#dde2e8,#eef1f5)}
+
+/* ============================================================
+   HEADER  (segmented tab bar, 2007 Apple-Store idiom)
+   ============================================================ */
+.site-head{padding:22px 0 0}
+.head-row{display:flex;align-items:center;gap:18px}
+
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
+.brand img{width:26px;height:26px;display:block}
+.brand span{
+  font-size:15px;font-weight:700;color:var(--aq-text-primary);letter-spacing:-.2px;
+}
+.brand:hover{text-decoration:none}
+.brand:hover span{color:var(--aq-accent-hover)}
+
+/* Segmented control */
+.tabs{
+  display:flex;flex:1 1 auto;
+  background:linear-gradient(to bottom,#dfe4ea,#c9d0d8);
+  border:1px solid var(--aq-border-strong);
+  border-radius:5px;padding:1px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+.tabs a{
+  flex:1 1 0;text-align:center;padding:5px 8px;
+  font-size:var(--aq-t-ui);font-weight:700;color:#39414b;
+  border-left:1px solid #b6bfc9;text-decoration:none;
+  text-shadow:0 1px 0 rgba(255,255,255,.7);
+}
+.tabs a:first-child{border-left:0}
+.tabs a:hover{
+  color:#1c2530;text-decoration:none;
+  background:linear-gradient(to bottom,#f2f5f8,#dde3ea);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.tabs a[aria-current="page"]{
+  color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.45);
+  background:linear-gradient(to bottom,#4a7fbb 0%,#2b5f9e 52%,#1d4a80 100%);
+  border-left-color:#16375f;border-radius:4px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.head-cta{flex:0 0 auto}
+
+/* Status ribbon */
+.ribbon{
+  margin:16px 0 0;
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--aq-text-secondary);
+}
+.ribbon .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--aq-brand);flex:0 0 auto;
+}
+.ribbon p{margin:0}
+.ribbon a{color:var(--aq-accent-link);font-weight:700}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+main{padding:26px 0 0}
+section{margin:0 0 30px}
+
+/* --- identity --- */
+.identity .aq-body{
+  display:grid;grid-template-columns:1fr 220px;gap:34px;align-items:center;
+  padding:32px 22px;
+}
+.identity h1{
+  margin:0 0 10px;
+  font-size:var(--aq-t-h1);line-height:38px;font-weight:700;letter-spacing:-.7px;
+  color:var(--aq-text-primary);
+}
+.identity .lede{
+  font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
+  max-width:52ch;margin:0 0 20px;
+}
+.identity .actions{display:flex;gap:10px;flex-wrap:wrap}
+.identity .facts{
+  font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);margin:0 0 16px;
+}
+.identity .actions .aq-btn{height:28px;line-height:28px;padding:0 20px;font-size:12px;border-radius:14px}
+.identity .actions .aq-btn::before{border-radius:14px 14px 34px 34px}
+
+/* App-icon presentation of the mark: the one place coral is allowed. */
+.appicon{
+  width:150px;height:150px;border-radius:34px;justify-self:center;
+  background:linear-gradient(to bottom,#ffffff 0%,#eef1f5 48%,#dde2e9 100%);
+  border:1px solid #b5bdc7;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(120,135,155,.35),
+    0 6px 14px -4px rgba(24,36,54,.30);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.appicon::after{ /* glass sweep */
+  content:"";position:absolute;inset:2px 2px 52% 2px;border-radius:32px 32px 60px 60px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.85),rgba(255,255,255,.05));
+  pointer-events:none;
+}
+.appicon img{width:96px;height:96px;display:block;position:relative;z-index:1}
+
+/* --- product grid --- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+.card{
+  display:flex;flex-direction:column;
+  background:linear-gradient(to bottom,var(--aq-surface-1-top),var(--aq-surface-1));
+  border:1px solid var(--aq-border);border-radius:var(--aq-radius);
+  padding:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(24,36,54,.07);
+  transition:box-shadow .12s ease, transform .12s ease;
+}
+.card:hover{
+  transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -4px rgba(24,36,54,.22);
+  border-color:#b2b9c2;
+}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+
+/* Glossy icon tile. Emoji fallback gets the same tile so a missing
+   asset never looks broken. */
+.tile{
+  width:40px;height:40px;flex:0 0 auto;border-radius:9px;overflow:hidden;
+  background:linear-gradient(to bottom,#ffffff,#e9edf2);
+  border:1px solid #bcc4cd;
+  box-shadow:inset 0 1px 0 #fff, 0 1px 1px rgba(24,36,54,.14);
+  display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1;
+}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Deterministic fallback when a product has no icon asset.
+   A monogram tile — never an emoji (glyphs drift across OS fonts). */
+.tile--mono{
+  position:relative;
+  font-size:17px;font-weight:700;letter-spacing:.3px;color:#fff;
+  text-shadow:0 -1px 0 rgba(0,0,0,.42);
+  background:linear-gradient(to bottom,
+    hsl(var(--h) 60% 58%) 0%, hsl(var(--h) 56% 46%) 50%, hsl(var(--h) 60% 34%) 100%);
+  border-color:hsl(var(--h) 46% 30%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34), 0 1px 1px rgba(24,36,54,.16);
+}
+.tile--mono::after{
+  content:"";position:absolute;inset:1px 1px 52% 1px;border-radius:8px 8px 22px 22px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.62),rgba(255,255,255,.02));
+  pointer-events:none;
+}
+
+.card h3{
+  margin:0;font-size:var(--aq-t-h3);line-height:23px;font-weight:700;letter-spacing:-.2px;
+}
+/* 19px + 700 == WCAG "large text": #2f7de0 is legal here (3.85:1 >= 3:1) */
+.card h3 a{color:var(--aq-accent-link-lg)}
+.card h3 a:hover{color:var(--aq-accent-hover);text-decoration:underline;text-underline-offset:2px}
+
+.card .desc{
+  font-size:var(--aq-t-body);line-height:24px;color:var(--aq-text-secondary);
+  margin:0 0 12px;
+}
+.card .go{
+  margin-top:auto;font-size:var(--aq-t-meta);font-weight:700;
+  color:var(--aq-accent-link);
+}
+.card .go::after{content:" ↗"}
+
+/* --- craft --- */
+.craft .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.craft h3{
+  margin:0 0 6px;font-size:15px;line-height:20px;font-weight:700;color:var(--aq-text-primary);
+  letter-spacing:-.1px;
+}
+.craft p{font-size:14px;line-height:22px;color:var(--aq-text-secondary);margin:0}
+
+/* --- graveyard --- */
+.graves{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grave{
+  background:linear-gradient(to bottom,#fbfcfd,#f1f3f6);
+  border:1px solid var(--aq-border);border-radius:var(--aq-radius);
+  padding:14px;text-align:center;
+}
+.grave .name{font-size:14px;font-weight:700;color:var(--aq-text-primary);margin:0 0 6px}
+.grave .what{font-size:14px;line-height:20px;color:var(--aq-text-tertiary);margin:0 0 8px}
+.grave .epi{
+  font-size:12px;line-height:18px;color:var(--aq-text-secondary);font-style:italic;margin:0;
+}
+.more{margin:16px 0 0;font-size:var(--aq-t-ui);font-weight:700}
+
+/* --- writing / contact --- */
+.narrow{max-width:60ch}
+.note{font-size:15px;line-height:23px;color:var(--aq-text-secondary);margin:0 0 14px}
+.mail{
+  font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.3px;
+}
+.mail a{color:var(--aq-accent-link)}
+.contact .aq-body{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.contact .narrow{flex:1 1 320px}
+
+/* --- footer --- */
+footer{
+  margin-top:34px;padding:22px 0 40px;
+  border-top:1px solid var(--aq-hairline);
+  font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
+}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;margin-bottom:18px}
+.foot-grid h3{
+  margin:0 0 6px;font-size:var(--aq-t-meta);font-weight:700;
+  color:var(--aq-text-secondary);text-transform:uppercase;letter-spacing:.5px;
+}
+.foot-grid a{display:block;font-size:12px;line-height:20px;color:var(--aq-accent-link)}
+.foot-grid p{font-size:12px;line-height:20px;margin:0;color:var(--aq-text-tertiary)}
+.foot-legal{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-top:14px;border-top:1px solid var(--aq-hairline);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1023px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .identity .aq-body{grid-template-columns:1fr;gap:24px}
+  .appicon{justify-self:start}
+}
+@media (max-width:767px){
+  .head-row{flex-wrap:wrap;gap:12px}
+  .tabs{order:3;flex-basis:100%}
+  .tabs a{padding:6px 4px;font-size:12px}
+  .head-cta{margin-left:auto}
+  .grid,.craft .cols,.graves{grid-template-columns:1fr}
+  .identity .aq-body{padding:24px 18px}
+  .appicon{display:none}  /* the header mark already carries the logo on a phone */
+  .identity h1{font-size:27px;line-height:32px}
+  .aq-body{padding:18px}
+  .foot-grid{grid-template-columns:1fr;gap:16px}
+  .identity .actions{flex-direction:column;align-items:stretch}
+  .identity .actions .aq-btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  .card:hover{transform:none}
+}
+
+/* ==========================================================================
+   PAGE FURNITURE
+   Classes below are the shared vocabulary for every template. Pages use
+   these; they do not invent new layout primitives.
+   ========================================================================== */
+
+/* --- breadcrumb --------------------------------------------------------- */
+.breadcrumb{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  margin:0 0 12px;font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
+}
+.breadcrumb a{color:var(--aq-accent-link)}
+.breadcrumb .sep{color:var(--aq-border-control);user-select:none}
+.breadcrumb [aria-current]{color:var(--aq-text-secondary);font-weight:700}
+
+/* --- page head (h1 + lede, outside a window) ---------------------------- */
+.page-head{margin:0 0 18px;max-width:70ch}
+.page-head h1{
+  margin:0 0 8px;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.6px;
+}
+.page-head .lede{
+  margin:0;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
+}
+
+/* --- prose (legal pages, long-form) ------------------------------------ */
+.prose{max-width:68ch}
+.prose h2{
+  margin:26px 0 8px;font-size:17px;line-height:23px;font-weight:700;
+  color:var(--aq-text-primary);letter-spacing:-.1px;
+}
+.prose h2:first-child{margin-top:0}
+.prose h3{
+  margin:18px 0 6px;font-size:15px;line-height:21px;font-weight:700;
+}
+.prose p{margin:0 0 14px;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
+.prose ul,.prose ol{margin:0 0 14px;padding-left:22px}
+.prose li{font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);margin-bottom:6px}
+.prose a{color:var(--aq-accent-link)}
+.prose strong{color:var(--aq-text-primary)}
+.prose .updated{
+  display:block;margin:0 0 20px;padding-bottom:12px;
+  border-bottom:1px solid var(--aq-hairline);
+  font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
+}
+
+/* --- two-column detail ------------------------------------------------- */
+.detail{display:grid;grid-template-columns:1fr 262px;gap:22px;align-items:start}
+.detail__aside{display:flex;flex-direction:column;gap:14px}
+.detail h1{margin:0 0 6px;font-size:26px;line-height:32px;font-weight:700;letter-spacing:-.5px}
+.detail .tagline{
+  margin:0 0 16px;font-size:17px;line-height:25px;color:var(--aq-text-secondary);
+}
+.detail .feature-list{list-style:none;margin:0 0 18px;padding:0}
+.detail .feature-list li{
+  position:relative;padding-left:18px;margin:0 0 12px;
+  font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
+}
+.detail .feature-list li::before{
+  content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;
+  background:var(--aq-accent);box-shadow:0 0 0 2px rgba(47,125,224,.16);
+}
+.detail .feature-list strong{color:var(--aq-text-primary)}
+
+/* spec table (sidebar) */
+.spec{width:100%;border-collapse:collapse;font-size:12px;line-height:18px}
+.spec th,.spec td{padding:6px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--aq-border-soft)}
+.spec th{color:var(--aq-text-tertiary);font-weight:400;width:44%}
+.spec td{color:var(--aq-text-primary);font-weight:700}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+
+/* --- product index ----------------------------------------------------- */
+.index-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.entry{
+  display:flex;flex-direction:column;
+  background:linear-gradient(to bottom,var(--aq-surface-1-top),var(--aq-surface-1));
+  border:1px solid var(--aq-border);border-radius:var(--aq-radius);padding:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.entry__top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.entry h2{margin:0;font-size:var(--aq-t-h3);line-height:23px;font-weight:700;letter-spacing:-.2px}
+.entry h2 a{color:var(--aq-accent-link-lg)}
+.entry p{margin:0 0 10px;font-size:15px;line-height:23px;color:var(--aq-text-secondary)}
+.entry .go{margin-top:auto}
+
+/* --- filter bar (the only JS on the site) ------------------------------ */
+.filterbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:0 0 16px;padding:10px 12px;
+  background:var(--aq-surface-2);border:1px solid var(--aq-border);
+  border-radius:var(--aq-radius);box-shadow:inset 0 1px 2px rgba(24,36,54,.08);
+}
+.filterbar label{font-size:var(--aq-t-meta);font-weight:700;color:var(--aq-text-secondary)}
+.filterbar input[type="search"]{
+  flex:1 1 200px;min-width:0;height:26px;padding:0 10px;
+  font-family:inherit;font-size:var(--aq-t-ui);
+  color:var(--aq-text-primary);background:var(--aq-white);
+  border:1px solid var(--aq-border-control);border-radius:13px;
+  box-shadow:inset 0 1px 2px rgba(24,36,54,.10);
+}
+.filterbar input[type="search"]::placeholder{color:var(--aq-text-tertiary)}
+.filterbar .count{font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);white-space:nowrap}
+
+/* --- dock (product switcher, detail pages only) ------------------------ */
+.dock{
+  display:flex;align-items:flex-end;justify-content:center;gap:6px;flex-wrap:wrap;
+  margin:22px auto 0;padding:8px 10px 6px;max-width:640px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.92),rgba(238,241,245,.86));
+  border:1px solid var(--aq-border);border-radius:12px;
+  box-shadow:inset 0 1px 0 #fff, 0 6px 16px -6px rgba(24,36,54,.24);
+}
+.dock a{
+  display:block;width:44px;height:44px;border-radius:9px;overflow:hidden;
+  border:1px solid rgba(0,0,0,.10);
+  box-shadow:0 1px 2px rgba(24,36,54,.20);
+  transition:transform .12s ease;
+}
+.dock a:hover,.dock a:focus-visible{transform:translateY(-3px) scale(1.06)}
+.dock a[aria-current="page"]{box-shadow:0 0 0 2px var(--aq-accent-fill), 0 1px 2px rgba(24,36,54,.2)}
+.dock img{width:100%;height:100%;object-fit:cover;display:block}
+.dock .monogram{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;font-size:18px;font-weight:700;color:#fff;
+  text-shadow:0 -1px 0 rgba(0,0,0,.4);
+}
+
+/* --- graveyard full page ---------------------------------------------- */
+.grave-list{display:flex;flex-direction:column;gap:14px}
+.grave-row{
+  display:grid;grid-template-columns:186px 1fr;gap:18px;align-items:start;
+  padding:16px;background:linear-gradient(to bottom,var(--aq-surface-1-top),var(--aq-surface-1));
+  border:1px solid var(--aq-border);border-radius:var(--aq-radius);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.grave-row h2{margin:0 0 4px;font-size:16px;line-height:22px;font-weight:700}
+.grave-row .dates{font-size:var(--aq-t-meta);color:var(--aq-text-tertiary)}
+.grave-row p{margin:0 0 8px;font-size:var(--aq-t-body);line-height:25px;color:var(--aq-text-secondary)}
+.grave-row .epitaph{
+  margin:0;font-style:italic;font-size:14px;line-height:21px;color:var(--aq-text-secondary);
+}
+.grave-row .archive{margin:8px 0 0;font-size:var(--aq-t-meta);font-weight:700}
+
+/* --- empty + not-found ------------------------------------------------- */
+.empty{
+  padding:28px 20px;text-align:center;
+  border:1px dashed var(--aq-border-control);border-radius:var(--aq-radius);
+  color:var(--aq-text-tertiary);font-size:var(--aq-t-ui);
+}
+.notfound{padding:34px 22px;text-align:center}
+.notfound h1{margin:0 0 8px;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.6px}
+.notfound p{margin:0 0 18px;color:var(--aq-text-secondary)}
+.notfound .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:var(--aq-t-ui);font-weight:700}
+
+/* --- responsive ------------------------------------------------------- */
+@media (max-width:1023px){
+  .detail{grid-template-columns:1fr}
+  .index-list{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .grave-row{grid-template-columns:1fr;gap:8px}
+  .page-head h1{font-size:24px;line-height:29px}
+  .dock a{width:40px;height:40px}
+}
+
+/* ==========================================================================
+   LAYOUT OVERRIDES FOR COMPONENTS
+   The window body holds one grid element rather than being the grid itself,
+   so the same Window component can carry any content.
+   ========================================================================== */
+
+.identity .aq-body{display:block}
+.identity__grid{display:grid;grid-template-columns:1fr 220px;gap:34px;align-items:center}
+.contact__row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.contact__row .narrow{flex:1 1 320px}
+.detail__body{display:grid;grid-template-columns:1fr 262px;gap:26px;align-items:start}
+
+.aq-btn--lg{height:28px;line-height:28px;padding:0 20px;font-size:12px;border-radius:14px}
+.aq-btn--lg::before{border-radius:14px 14px 34px 34px}
+
+.card__name.long-title{font-size:16px;line-height:21px}
+
+[hidden]{display:none !important}
+
+@media (max-width:1023px){
+  .identity__grid{grid-template-columns:1fr;gap:24px}
+  .detail__body{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .identity__grid{padding:0}
+  .appicon{display:none}
+}
