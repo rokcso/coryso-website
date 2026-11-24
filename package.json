@@ -1,0 +1,24 @@
+{
+  "name": "coryso-landing",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "dev": "pnpm build:assets && astro dev",
+    "build:assets": "node scripts/icons.mjs",
+    "build": "pnpm build:assets && astro build",
+    "preview": "astro preview",
+    "deploy": "pnpm build && cf deploy ./dist",
+    "deploy:dry": "pnpm build && cf deploy ./dist --dry-run"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "sharp": "^0.34.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.4"
+  }
+}

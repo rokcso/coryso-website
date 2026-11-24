@@ -1,0 +1,10 @@
+# pnpm reads build-script approvals here (pnpm 11).
+allowBuilds:
+  # sharp ships prebuilt platform binaries as optional dependencies, so its
+  # install script is not required and stays blocked.
+  sharp: false
+  # Official Cloudflare Workers runtime. Its install step fetches a prebuilt
+  # binary; blocking it breaks `cf dev`.
+  workerd: true
+minimumReleaseAgeExclude:
+  - cf@1.0.0-rc.4
