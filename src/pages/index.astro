@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import GelButton from '../components/GelButton.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { site, liveProducts, graves, newestProduct } from '../lib/catalog';
+import { spellNumber, capFirst } from '../lib/format';
+import { graph, organizationNode, websiteNode, itemListNode } from '../lib/jsonld';
+
+const title = `${site.name} — ${site.slogan.toLowerCase()}`;
+const description =
+  `An independent studio in ${site.city}. ${liveProducts.length} products live, ` +
+  `${graves.length} retired. We build small software that stays out of the way.`;
+
+const jsonLd = graph(organizationNode(), websiteNode(), itemListNode());
+const teaser = graves.slice(0, 3);
+---
+
+<Base title={title} description={description} path="/" jsonLd={jsonLd}>
+  <!-- 1 · identity. The Aqua materials debut here. -->
+  <section class="identity">
+    <Window title="About this studio" count={`Est. ${site.founded}`} class="identity__window">
+      <div class="identity__grid">
+        <div>
+          <h1>Coryso Studio</h1>
+          <p class="lede">
+            We build small software that stays out of the way. {capFirst(spellNumber(liveProducts.length))} of them
+            are running right now. {capFirst(spellNumber(graves.length))} have been laid to rest.
+          </p>
+          <p class="facts">Since {site.founded} &middot; {site.city}</p>
+          <div class="actions">
+            <GelButton href="/products/" size="lg">Browse all products</GelButton>
+            <GelButton href="/studio/" variant="secondary" size="lg">How we build</GelButton>
+          </div>
+        </div>
+        <div class="appicon">
+          <img src="/assets/coryso-mark.png" alt="" width="96" height="96" />
+        </div>
+      </div>
+    </Window>
+  </section>
+
+  <!-- 2 · products -->
+  <section id="products">
+    <Window title="Products" count={`${liveProducts.length} items`}>
+      <p class="aq-panelhead">Everything here is live</p>
+      <div class="grid">
+        {liveProducts.map((product) => <ProductCard product={product} />)}
+      </div>
+      <p class="more"><a href="/products/">All {liveProducts.length} products &rarr;</a></p>
+    </Window>
+  </section>
+
+  <!-- 3 · how we build -->
+  <section class="craft">
+    <Window title="How we build">
+      <div class="cols">
+        <div>
+          <h3>Small on purpose</h3>
+          <p>Every product here does one thing. The list is short because we finish things, not because we run out of ideas.</p>
+        </div>
+        <div>
+          <h3>Boring where it counts</h3>
+          <p>The interesting part is the product. Everything underneath it is dull, written down, and replaceable.</p>
+        </div>
+        <div>
+          <h3>Ship, then listen</h3>
+          <p>We would rather watch someone use it than argue about it. The second version comes from what we saw.</p>
+        </div>
+      </div>
+    </Window>
+  </section>
+
+  <!-- 4 · graveyard teaser -->
+  <section id="graveyard">
+    <Window title="Graveyard" count={`${graves.length} retired`}>
+      <p class="note narrow">
+        Some projects live on, while others have served their time. We keep the retired ones in
+        plain sight. A studio that only shows what worked is showing you a portfolio.
+      </p>
+      <div class="graves">
+        {teaser.map((grave) => (
+          <div class="grave">
+            <p class="name">{grave.name}</p>
+            <p class="what">{grave.what}</p>
+            <p class="epi">{grave.epitaph}</p>
+          </div>
+        ))}
+      </div>
+      <p class="more"><a href="/graveyard/">Visit the graveyard &rarr;</a></p>
+    </Window>
+  </section>
+
+  <!-- 5 · writing -->
+  <section id="writing">
+    <Window title="Notes from the workshop">
+      <p class="note narrow">
+        Development notes, design decisions, and the things we got wrong the first time.
+      </p>
+      <p><a href="https://rokcso.com" target="_blank" rel="noopener noreferrer">Read the blog &nearr;</a></p>
+    </Window>
+  </section>
+
+  <!-- 6 · contact -->
+  <section class="contact">
+    <Window title="Contact">
+      <div class="contact__row">
+        <div class="narrow">
+          <p class="note">
+            We read and reply to every genuine email. Questions, bug reports, half-formed ideas
+            &mdash; all welcome. Spam and unsolicited advertising are not.
+          </p>
+          <p class="mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <GelButton href={`mailto:${site.email}`}>Write to us</GelButton>
+      </div>
+    </Window>
+  </section>
+</Base>

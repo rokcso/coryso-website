@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Page-scoped styles for /graveyard/, /studio/, the two legal pages and /404.
+   The shared vocabulary (window, breadcrumb, page-head, prose, grave-row,
+   notfound, note, more) already lives in aqua.css; this file only adds the
+   few shapes those four templates need and nothing else.
+   Every colour is an --aq-* token. No raw hex, no new JS, no motion.
+   ========================================================================== */
+
+/* --- graveyard: the closing lesson block -------------------------------- */
+.learned{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--aq-hairline)}
+.learned h2{
+  margin:0 0 10px;font-size:17px;line-height:23px;font-weight:700;
+  color:var(--aq-text-primary);letter-spacing:-.1px;
+}
+.learned ul{margin:0;padding-left:22px}
+.learned li{
+  margin:0 0 6px;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
+}
+.learned li:last-child{margin-bottom:0}
+
+/* --- studio ------------------------------------------------------------- */
+.studio-facts{
+  margin:0 0 14px;font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
+}
+.studio-address{
+  margin:0 0 10px;font-size:15px;line-height:23px;color:var(--aq-text-secondary);
+}
+.studio-links{margin:0;font-size:var(--aq-t-meta);font-weight:700}
+.studio-links a{margin-right:14px}
+.studio-links a:last-child{margin-right:0}
+
+/* --- legal: the window hugs the reading column, and the whole block centres.
+   The body column inside stays at .prose's 68ch; the extra 46px is the
+   22px body padding on each side plus the 1px frame, so the window never
+   outruns the text it holds. ------------------------------------------------ */
+.legal{max-width:calc(68ch + 46px);margin:0 auto}
+
+/* --- 404: the product rescue list -------------------------------------- */
+.ships{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ships a{
+  display:flex;align-items:center;gap:9px;
+  padding:6px 10px;min-height:40px;
+  background:linear-gradient(to bottom,var(--aq-surface-1-top),var(--aq-surface-1));
+  border:1px solid var(--aq-border);border-radius:var(--aq-radius);
+  font-size:var(--aq-t-ui);font-weight:700;color:var(--aq-accent-link);
+}
+.ships a:hover{border-color:var(--aq-border-strong);color:var(--aq-accent-hover);text-decoration:none}
+
+/* --- responsive --------------------------------------------------------- */
+@media (max-width:1023px){
+  .ships{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:767px){
+  .learned{margin-top:22px;padding-top:18px}
+  .ships{grid-template-columns:1fr}
+}

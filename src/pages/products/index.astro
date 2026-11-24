@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import Window from '../../components/Window.astro';
+import ProductIcon from '../../components/ProductIcon.astro';
+import { site, liveProducts } from '../../lib/catalog';
+import { graph, organizationNode, websiteNode, itemListNode, breadcrumbNode } from '../../lib/jsonld';
+
+const title = `${liveProducts.length} products — ${site.name}`;
+const description =
+  'Every product Coryso Studio has live: Chrome extensions, web apps, a Raycast extension, ' +
+  'a Hugo theme. Each one does a single job.';
+
+const jsonLd = graph(
+  organizationNode(),
+  websiteNode(),
+  breadcrumbNode([
+    { name: 'Home', path: '/' },
+    { name: 'Products', path: '/products/' },
+  ]),
+  itemListNode(),
+);
+---
+
+<Base title={title} description={description} path="/products/" jsonLd={jsonLd}>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep" aria-hidden="true">&rsaquo;</span>
+    <span aria-current="page">Products</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>Products</h1>
+    <p class="lede">
+      {liveProducts.length} things we made, all of them live. Each one does a single job.
+    </p>
+  </div>
+
+  <Window title="All products" count={`${liveProducts.length} items`}>
+    <form class="filterbar" data-filter role="search">
+      <label for="product-filter">Filter</label>
+      <input
+        id="product-filter"
+        type="search"
+        name="q"
+        placeholder="Name, platform, or what it does"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <span class="count" data-filter-count aria-live="polite">{liveProducts.length} products</span>
+    </form>
+
+    <div class="index-list">
+      {
+        liveProducts.map((product) => (
+          <article
+            class="entry"
+            data-entry
+            data-search={`${product.name} ${product.tagline} ${product.summary} ${product.kind} ${product.operatingSystem}`}
+          >
+            <div class="entry__top">
+              <ProductIcon product={product} />
+              <h2><a href={`/products/${product.slug}/`}>{product.name}</a></h2>
+            </div>
+            <p>{product.summary}</p>
+            <a class="go" href={product.url} target="_blank" rel="noopener noreferrer">{product.cta}</a>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="empty" data-filter-empty hidden>Nothing matches that. Try a shorter word.</p>
+  </Window>
+</Base>
+
+<script>
+  import '../../scripts/filter.ts';
+</script>
