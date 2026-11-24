@@ -1,0 +1,48 @@
+---
+/**
+ * Product icon.
+ *
+ * Two variants, and only two:
+ *   · an optimised image, when an icon asset exists
+ *   · a monogram tile, when it does not
+ *
+ * Emoji is never used: the glyph is drawn by the OS font, so it changes shape
+ * between Apple, Windows and Android, which breaks the "identical everywhere"
+ * rule the rest of the design holds to.
+ */
+import { monogramHue, monogramLetter, iconSrc } from '../lib/catalog';
+import type { Product } from '../lib/catalog';
+
+export interface Props {
+  product: Product;
+  variant?: 'tile' | 'dock';
+  loading?: 'lazy' | 'eager';
+}
+
+const { product, variant = 'tile', loading = 'lazy' } = Astro.props;
+const src = iconSrc(product);
+const hue = monogramHue(product.name);
+const letter = monogramLetter(product.name);
+
+const monogramStyle = `--h:${hue}`;
+---
+
+{
+  variant === 'tile' ? (
+    src ? (
+      <span class="tile">
+        <img src={src} alt="" width="40" height="40" loading={loading} decoding="async" />
+      </span>
+    ) : (
+      <span class="tile tile--mono" style={monogramStyle} aria-hidden="true">
+        {letter}
+      </span>
+    )
+  ) : src ? (
+    <img src={src} alt="" width="44" height="44" loading="lazy" decoding="async" />
+  ) : (
+    <span class="monogram" style={monogramStyle} aria-hidden="true">
+      {letter}
+    </span>
+  )
+}

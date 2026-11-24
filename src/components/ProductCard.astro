@@ -1,0 +1,29 @@
+---
+/**
+ * A product card for the home page grid.
+ *
+ * The card carries the tagline, not the summary: the summary is the page's
+ * <meta description> and belongs on the detail page, so the same sentence is
+ * never printed twice on two pages.
+ */
+import ProductIcon from './ProductIcon.astro';
+import type { Product } from '../lib/catalog';
+
+export interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const isLongName = product.name.length > 20;
+---
+
+<article class="card">
+  <div class="card-top">
+    <ProductIcon product={product} />
+    <h3 class:list={['card__name', isLongName && 'long-title']}>
+      <a href={`/products/${product.slug}/`}>{product.name}</a>
+    </h3>
+  </div>
+  <p class="desc">{product.tagline}</p>
+  <a class="go" href={product.url} target="_blank" rel="noopener noreferrer">{product.cta}</a>
+</article>

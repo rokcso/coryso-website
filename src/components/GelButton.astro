@@ -1,0 +1,49 @@
+---
+/**
+ * Aqua gel button.
+ *
+ * The gloss is clipped to the top 45% of the capsule, so the 11px label always
+ * sits on the dark half of the gradient and clears 4.5:1 against white. The
+ * shape is the same as a real Aqua button: label in the lower body.
+ */
+export interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary';
+  external?: boolean;
+  type?: 'button' | 'submit';
+  class?: string;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const {
+  href,
+  variant = 'primary',
+  external = false,
+  type = 'button',
+  class: className = '',
+  size = 'md',
+} = Astro.props;
+
+const classes = [
+  'aq-btn',
+  variant === 'secondary' && 'aq-btn--secondary',
+  size === 'lg' && 'aq-btn--lg',
+  className,
+];
+---
+
+{
+  href ? (
+    <a
+      class:list={classes}
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button class:list={classes} type={type}>
+      <slot />
+    </button>
+  )
+}

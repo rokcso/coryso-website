@@ -1,0 +1,41 @@
+---
+/**
+ * Site header: wordmark, tab bar, and the one primary action.
+ *
+ * The status ribbon is the only freshness signal on the site, and its <time>
+ * element is the only machine-readable "this is still moving" evidence, so it
+ * links the newest product rather than repeating the count a second time.
+ */
+import TabBar from './TabBar.astro';
+import GelButton from './GelButton.astro';
+import { site, liveProducts, graves, newestProduct } from '../lib/catalog';
+import { formatMonth } from '../lib/format';
+
+const latest = newestProduct;
+---
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-row">
+      <a class="brand" href="/" aria-label={`${site.name}, home`}>
+        <img src="/assets/coryso-mark.png" alt="" width="26" height="26" />
+        <span>{site.name}</span>
+      </a>
+
+      <TabBar />
+
+      <div class="head-cta">
+        <GelButton href={`mailto:${site.email}`}>Say hi</GelButton>
+      </div>
+    </div>
+
+    <aside class="ribbon" aria-label="Latest">
+      <p>
+        <span class="dot" aria-hidden="true"></span>
+        Last ship: <a href={`/products/${latest.slug}/`}>{latest.name}</a>,{' '}
+        <time datetime={latest.launched}>{formatMonth(latest.launched)}</time>.{' '}
+        {liveProducts.length} live, {graves.length} retired.
+      </p>
+    </aside>
+  </div>
+</header>

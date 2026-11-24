@@ -1,0 +1,24 @@
+---
+/** Segmented tab bar — the site's primary navigation. Real links, no JS. */
+import { nav, isCurrent } from '../lib/nav';
+
+const path = Astro.url.pathname;
+const label = Astro.props.label ?? 'Primary';
+---
+
+<nav class="tabs" aria-label={label}>
+  {
+    nav.map((item) => {
+      const current = !item.external && isCurrent(item.href, path);
+      return (
+        <a
+          href={item.href}
+          aria-current={current ? 'page' : undefined}
+          {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          {item.label}
+        </a>
+      );
+    })
+  }
+</nav>
