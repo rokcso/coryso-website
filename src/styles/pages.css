@@ -7,9 +7,9 @@
    ========================================================================== */
 
 /* --- graveyard: the closing lesson block -------------------------------- */
-.learned{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--aq-hairline)}
+.learned{margin:var(--aq-gap-6) 0 0;padding-top:var(--aq-gap-5);border-top:1px solid var(--aq-hairline)}
 .learned h2{
-  margin:0 0 10px;font-size:var(--aq-t-h2);line-height:28px;font-weight:700;
+  margin:0 0 var(--aq-gap-2);font-size:var(--aq-t-h2);line-height:28px;font-weight:700;
   color:var(--aq-text-primary);letter-spacing:-.1px;
 }
 .learned ul{margin:0;padding-left:22px}
@@ -29,44 +29,44 @@
    The selector carries `p` on purpose: .craft p { margin:0 } outranks a class
    of the same weight on its own. */
 .craft p.craft__intro{
-  margin:0 0 16px;padding-bottom:16px;
+  margin:0 0 var(--aq-gap-4);padding-bottom:var(--aq-gap-4);
   border-bottom:1px solid var(--aq-hairline);
 }
 
 /* --- studio ------------------------------------------------------------- */
 .studio-facts{
-  margin:0 0 14px;font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
+  margin:0 0 var(--aq-gap-4);font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
 }
 .studio-address{
-  margin:0 0 10px;font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-secondary);
+  margin:0 0 var(--aq-gap-3);font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-secondary);
 }
 .studio-links{margin:0;font-size:var(--aq-t-meta);font-weight:700}
-.studio-links a{margin-right:14px}
+.studio-links a{margin-right:var(--aq-gap-4)}
 .studio-links a:last-child{margin-right:0}
 
 /* --- legal: the window hugs the reading column, and the whole block centres.
-   The body column inside stays at .prose's 68ch; the extra 46px is the
-   22px body padding on each side plus the 1px frame, so the window never
+   The body column inside stays at .prose's 68ch; the extra 42px is the
+   20px body padding on each side plus the 1px frame, so the window never
    outruns the text it holds. ------------------------------------------------ */
-.legal{max-width:calc(68ch + 46px);margin:0 auto}
+.legal{max-width:calc(68ch + 42px);margin:0 auto}
 
 /* --- 404: the product rescue list -------------------------------------- */
-.ships{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ships{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--aq-gap-3)}
 .ships a{
-  display:flex;align-items:center;gap:9px;
-  padding:6px 10px;min-height:40px;
-  background:linear-gradient(to bottom,var(--aq-surface-1-top),var(--aq-surface-1));
-  border:1px solid var(--aq-border);border-radius:var(--aq-radius);
-  font-size:var(--aq-t-ui);font-weight:700;color:var(--aq-accent-link);
+  display:flex;align-items:center;gap:var(--aq-gap-2);
+  padding:6px var(--aq-gap-3);min-height:40px;
+  background:var(--aq-surface-1);
+  border:1px solid var(--aq-border);border-radius:var(--aq-radius-sm);
+  font-size:var(--aq-t-ui);font-weight:700;color:var(--aq-text-primary);
 }
-.ships a:hover{border-color:var(--aq-border-strong);color:var(--aq-accent-hover);text-decoration:none}
+.ships a:hover{border-color:var(--aq-border-strong);color:var(--aq-accent-link);text-decoration:none}
 
 /* --- responsive --------------------------------------------------------- */
 @media (max-width:1023px){
   .ships{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:767px){
-  .learned{margin-top:22px;padding-top:18px}
+  .learned{margin-top:var(--aq-gap-6);padding-top:var(--aq-gap-5)}
   .ships{grid-template-columns:1fr}
 }
 
@@ -77,7 +77,7 @@
    ========================================================================== */
 
 .slogan{
-  margin:0 0 14px;
+  margin:0 0 var(--aq-gap-3);
   font-size:var(--aq-t-lede);line-height:27px;
   color:var(--aq-text-secondary);
   letter-spacing:-.2px;

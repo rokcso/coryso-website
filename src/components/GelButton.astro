@@ -2,9 +2,12 @@
 /**
  * Aqua gel button.
  *
- * The gloss is clipped to the top 45% of the capsule, so the 11px label always
- * sits on the dark half of the gradient and clears 4.5:1 against white. The
- * shape is the same as a real Aqua button: label in the lower body.
+ * One size. Aqua shipped regular / small / mini (20 / 17 / 15px) and never a
+ * "large"; the `aq-btn--lg` this replaces was a 28px web button wearing the
+ * material. This one is 26px — the smallest height that clears WCAG 2.2
+ * §2.5.8's 24px target floor — with a 13px label (the system font size) and no
+ * text-shadow, per "Push button label text should not have a shadow or any
+ * other effects on it" (HIG, Controls).
  */
 export interface Props {
   href?: string;
@@ -12,7 +15,6 @@ export interface Props {
   external?: boolean;
   type?: 'button' | 'submit';
   class?: string;
-  size?: 'sm' | 'md' | 'lg';
 }
 
 const {
@@ -21,13 +23,11 @@ const {
   external = false,
   type = 'button',
   class: className = '',
-  size = 'md',
 } = Astro.props;
 
 const classes = [
   'aq-btn',
   variant === 'secondary' && 'aq-btn--secondary',
-  size === 'lg' && 'aq-btn--lg',
   className,
 ];
 ---

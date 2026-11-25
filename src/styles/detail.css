@@ -6,7 +6,7 @@
    ========================================================================== */
 
 /* --- head: icon beside the h1 + tagline -------------------------------- */
-.detail__head{display:flex;align-items:flex-start;gap:14px;margin:0 0 14px}
+.detail__head{display:flex;align-items:flex-start;gap:var(--aq-gap-4);margin:0 0 var(--aq-gap-4)}
 .detail__intro{min-width:0}
 /* .detail .tagline already carries the size; it closes the head block. */
 .detail__intro .tagline{margin-bottom:0}
@@ -14,21 +14,21 @@
 /* The summary is the <meta description> and the JSON-LD description. It is
    printed once, here, so the three copies are the same sentence. */
 .detail__summary{
-  margin:0 0 16px;
+  margin:0 0 var(--aq-gap-4);
   font-size:var(--aq-t-body);line-height:26px;
   color:var(--aq-text-secondary);
 }
 
 /* Small caps label above the feature list, same voice as the footer headings. */
 .detail__sub{
-  margin:0 0 10px;
+  margin:0 0 var(--aq-gap-2);
   font-size:var(--aq-t-meta);line-height:16px;font-weight:700;
   letter-spacing:.7px;text-transform:uppercase;
   color:var(--aq-text-tertiary);
 }
 
 /* --- actions ----------------------------------------------------------- */
-.detail__actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px}
+.detail__actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--aq-gap-3);margin-top:var(--aq-gap-1)}
 
 /* --- spec table caption ------------------------------------------------ */
 /* Sighted readers get the window title; assistive tech gets the same word on
@@ -67,11 +67,11 @@
    space above the dock, so the dock itself starts flush and the footer's own
    margin owns the space below. */
 .dock__caption{
-  margin:18px 0 8px;
+  margin:var(--aq-gap-6) 0 var(--aq-gap-2);
   font-size:var(--aq-t-meta);line-height:15px;
   color:var(--aq-text-tertiary);text-align:center;
 }
-.dock{margin:0 auto 8px}
+.dock{margin:0 auto var(--aq-gap-2)}
 
 .dock__list{
   display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;
@@ -81,6 +81,6 @@
 
 /* --- responsive ------------------------------------------------------- */
 @media (max-width:767px){
-  .detail__head{gap:10px;margin-bottom:12px}
+  .detail__head{gap:var(--aq-gap-3);margin-bottom:var(--aq-gap-3)}
   .detail__actions .aq-btn{flex:1 1 auto}
 }

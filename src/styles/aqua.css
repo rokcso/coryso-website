@@ -1,7 +1,12 @@
 /* ==========================================================================
    Coryso Studio — Aqua design system
    Single stylesheet. No utility classes, no CSS-in-JS, no build-time purge.
-   Tokens are the single source of truth (mirrors 10-visual-language §1.7).
+   Tokens are the single source of truth.
+
+   Every number below that carries a citation is measured or quoted in
+   docs/design/60-aqua-visual-reference.md (the OS materials),
+   docs/design/61-hig-principles.md (what Apple's rules actually said) or
+   docs/design/63-ui-pass.md (this pass, and what it changed).
    ========================================================================== */
 
 /* Type scale — meta 11 / ui 13 / small 14 / body 16 / lede 19 = h3 19 /
@@ -10,23 +15,32 @@
    that is neither the scale nor a graphic glyph (.tile--mono, .dock .monogram)
    is a bug. */
 /* ============================================================
-   TOKENS — single source of truth (mirrors W1 §1.7)
+   TOKENS
    ============================================================ */
 :root{
-  --aq-surface-0:#e6e9ee;
-  --aq-surface-1:#f7f8fa;
-  --aq-surface-1-top:#fbfcfd;
-  --aq-surface-2:#dfe3e9;
-  --aq-white:#ffffff;
+  /* --- surfaces ---------------------------------------------------------
+     Two layers, because Aqua's window model has two. Apple HIG, Windows
+     (10.5): "In the window body, content views (such as text or column
+     views) display a white background by default; the surrounding
+     window-body background is a shade of light gray."
+
+     So: the ground is gray, the document is white, and a well is the light
+     gray inset that sits on the white. Before this pass the window body and
+     the cards shared one token, which is why nothing read as an object — a
+     gray card, on a gray body, on a gray page. */
+  --aq-surface-0:#dfe4ea;   /* the desk: page base, the gap between windows */
+  --aq-surface-1:#f4f6f8;   /* a well: cards, list bodies, group boxes       */
+  --aq-surface-2:#e9edf1;   /* a deeper well: toolbar strips, the filter bar */
+  --aq-white:#ffffff;       /* a document: a window's content view           */
 
   --aq-text-primary:#1f2328;
   --aq-text-secondary:#474d55;
   --aq-text-tertiary:#5f666f;
 
-  --aq-border:#c4c9d1;
-  --aq-border-strong:#a9afb8;
-  --aq-border-control:#767e89;
-  --aq-hairline:#cfd4da;
+  --aq-border:#c4c9d1;          /* decorative: rules, card outlines         */
+  --aq-border-strong:#a9afb8;   /* window frame                             */
+  --aq-border-control:#767e89;  /* boundary of something you can operate    */
+  --aq-hairline:#d7dce2;        /* the lightest separator the system owns   */
 
   --aq-accent:#2f7de0;          /* hue source; carries no body text */
   --aq-accent-fill:#1f66c8;     /* any fill under white text */
@@ -38,8 +52,21 @@
 
   --aq-brand:#e9815c;           /* the coral in the mark. never on a button */
 
-  --aq-radius:4px;
+  --aq-radius:6px;              /* window corner, measured ≈6px at 1× */
+  --aq-radius-sm:4px;           /* wells, rows, list bodies           */
   --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI",sans-serif;
+
+  /* Spacing, on Apple's grid. HIG, Layout: "All spacing between dialog
+     elements involves a multiple of 4 pixels — 4, 8, 12, 16, 20, or 24."
+     Named by the pixel value rather than by step, so a rule can be read
+     against the guideline without arithmetic. */
+  --aq-gap-1:4px;
+  --aq-gap-2:8px;
+  --aq-gap-3:12px;
+  --aq-gap-4:16px;
+  --aq-gap-5:20px;   /* the standard window-body margin */
+  --aq-gap-6:24px;
+  --aq-gap-8:32px;   /* between windows: larger than anything inside one */
 
   /* captions, counts, fine print               11 / 16 */
   --aq-t-meta:11px;
@@ -75,9 +102,15 @@ body{
 }
 a{color:var(--aq-accent-link);text-decoration:none}
 a:hover{color:var(--aq-accent-hover);text-decoration:underline;text-underline-offset:2px}
-p{margin:0 0 16px}
+
+/* One paragraph rhythm. Every 16px paragraph on the site is 26px apart — in a
+   window body, a card, a legal clause or the footer. The system has exactly
+   one answer to "how far apart is a line of prose". */
+p{margin:0 0 var(--aq-gap-4)}
 p:last-child{margin-bottom:0}
 
+/* Focus: 2px ring + halo + a dark separation ring, so the indicator keeps its
+   3:1 boundary on white, on the gray ground and on the blue button alike. */
 :focus-visible{
   outline:2px solid var(--aq-focus-ring);
   outline-offset:1px;
@@ -88,40 +121,47 @@ p:last-child{margin-bottom:0}
 .skip{
   position:absolute;left:-9999px;
   background:var(--aq-white);color:var(--aq-text-primary);
-  padding:8px 14px;border:1px solid var(--aq-border-control);
-  border-radius:var(--aq-radius);z-index:99;font-size:var(--aq-t-ui);
+  padding:var(--aq-gap-2) var(--aq-gap-4);
+  border:1px solid var(--aq-border-control);
+  border-radius:var(--aq-radius-sm);z-index:99;font-size:var(--aq-t-ui);
 }
 .skip:focus{left:12px;top:12px}
 
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--aq-gap-5)}
 
 /* ============================================================
    MATERIALS
    ============================================================ */
 
-/* Window: 1px frame, 4px radius, inner top highlight, soft drop */
+/* Window. A white document on a gray desk: 1px frame, the measured ≈6px
+   corner, and a soft cast shadow. Apple's only description is "a transparent
+   shadow on the window behind it" (Quartz & Aqua, 2000), so the shadow
+   numbers here are ours. The inner top highlight is gone: it existed to light
+   the top edge of a *gray* body, and on white it drew nothing. */
 .aq-window{
-  background:var(--aq-surface-1);
+  background:var(--aq-white);
   border:1px solid var(--aq-border-strong);
   border-radius:var(--aq-radius);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.95),
     0 1px 2px rgba(24,36,54,.10),
-    0 8px 20px -6px rgba(24,36,54,.18);
+    0 10px 24px -8px rgba(24,36,54,.20);
   overflow:hidden;
 }
 
-/* Title bar: grey glass. Section name lives here as the <h2>. The text sits at
-   the same 22px inset as the window body, so the bar and the content below it
-   share one left edge. */
+/* Title bar: the measured Tiger/Panther ramp — #f9f9f9 → #cacaca, one
+   monotonic fall, no mid-bar waist, 1px #8c8c8c border, dark text. Height
+   22px including that border (two independent 360×22 crops agree).
+
+   The horizontal padding is the body's own number, not a smaller one. Aqua
+   aligns the text in a window to one left edge, and a title bar indented
+   differently from the content below it is exactly the kind of inconsistency
+   the HIG says readers will interpret as meaningful: "users … often assume
+   that there is a functional reason for the difference." */
 .aq-titlebar{
-  display:flex;align-items:center;gap:8px;
-  /* 22px is the measured height of an Aqua title bar, not a guess. */
-  height:22px;padding:0 8px;
-  /* A smooth ramp with no mid-bar waist. #f9f9f9 -> #cacaca. */
+  display:flex;align-items:center;gap:var(--aq-gap-2);
+  height:22px;padding:0 var(--aq-gap-5);
   background:linear-gradient(to bottom,#f9f9f9 0%,#efefef 46%,#e2e2e2 74%,#cacaca 100%);
   border-bottom:1px solid #8c8c8c;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
 }
 .aq-titlebar__title{
   margin:0;font-size:var(--aq-t-ui);line-height:1;font-weight:700;
@@ -129,45 +169,72 @@ p:last-child{margin-bottom:0}
   color:#282828;
 }
 .aq-titlebar .aq-count{
-  /* Measured against the new light bar: #5f666f falls to 3.54:1 on #cacaca,
-     so the caption uses #474d55, which holds 5.21:1 at the darkest stop and
+  /* Measured against the light bar: #5f666f falls to 3.54:1 on #cacaca, so
+     the caption uses #474d55, which holds 5.21:1 at the darkest stop and
      8.11:1 at the lightest. */
   margin-left:auto;font-size:var(--aq-t-meta);color:#474d55;
 }
 
-/* Window body. */
-.aq-body{padding:22px}
+/* Window body: the 20px margin the HIG recommends for a window's sides and
+   bottom edge. The 22px this replaces was arbitrary. */
+.aq-body{padding:var(--aq-gap-5)}
 
-/* Gel button. Gloss is clipped to the top 45% so the 11px label
-   always sits on the dark half (white >= 4.5:1). */
+/* Well. The light-gray inset that sits on a white body: cards, list bodies,
+   group boxes. Flat, one hairline, no gradient and no shadow — an Aqua group
+   box is a fill and a rule, and the gradient the cards used to carry was
+   doing separating work that the layer change now does. */
+.well{
+  background:var(--aq-surface-1);
+  border:1px solid var(--aq-border);
+  border-radius:var(--aq-radius-sm);
+}
+
+/* ------------------------------------------------------------
+   Gel button
+   One size. Aqua shipped regular / small / mini — 20 / 17 / 15px — and no
+   "large" (HIG, Controls, every edition). The 28px `aq-btn--lg` this
+   replaces was a web button wearing the material. 26px is the smallest height
+   that clears WCAG 2.2 §2.5.8's 24px target floor; the conflict between
+   Apple's 20px and the modern floor is recorded in 61 §11.
+
+   Label: 13px (the system font size) and no text-shadow — "Push button label
+   text should not have a shadow or any other effects on it" (HIG, Controls).
+
+   Gloss: clipped to the top 22%, not the top 45%. White-on-blue has to
+   clear 4.5:1 at every pixel the glyph covers, and a half-height wash
+   lightens precisely the strip the cap heights sit in. The arithmetic:
+   22% of 26px is 5.7px, the 13px label's box is 24px tall so its cap tops
+   start around y=8, and the line-height is fixed — so no glyph pixel ever
+   lands on the band, at any zoom. A short specular band keeps the material
+   and keeps the label on the dark body. */
 .aq-btn{
   position:relative;display:inline-flex;align-items:center;justify-content:center;
-  height:26px;padding:0 16px;
-  font-family:inherit;font-size:var(--aq-t-meta);line-height:26px;font-weight:700;
-  color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.42);
-  background:linear-gradient(to bottom,#1f66c8 0%,#1a5cb6 52%,#12457f 100%);
-  border:1px solid #0f3d70;border-radius:13px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 1px 2px rgba(10,25,45,.30);
+  height:26px;padding:0 var(--aq-gap-4);
+  font-family:inherit;font-size:var(--aq-t-ui);line-height:24px;font-weight:700;
+  color:#fff;
+  background:linear-gradient(to bottom,#1c60bd 0%,#17539f 52%,#10406f 100%);
+  border:1px solid #0d3862;border-radius:13px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 1px 2px rgba(10,25,45,.28);
   cursor:pointer;text-decoration:none;overflow:hidden;
 }
 .aq-btn::before{
-  content:"";position:absolute;left:1px;right:1px;top:1px;bottom:55%;
-  border-radius:13px 13px 30px 30px;
-  background:linear-gradient(to bottom,rgba(255,255,255,.72),rgba(255,255,255,.04));
+  content:"";position:absolute;left:1px;right:1px;top:1px;height:22%;
+  border-radius:12px 12px 40px 40px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.55),rgba(255,255,255,.04));
   pointer-events:none;
 }
-.aq-btn:hover{background:linear-gradient(to bottom,#2a71d2 0%,#1d62bd 52%,#154a86 100%);color:#fff;text-decoration:none}
-.aq-btn:active{background:linear-gradient(to bottom,#12457f 0%,#1a5cb6 100%)}
+.aq-btn:hover{background:linear-gradient(to bottom,#2269c8 0%,#1c5aa9 52%,#124a7c 100%);color:#fff;text-decoration:none}
+.aq-btn:active{background:linear-gradient(to bottom,#0f3f70 0%,#154d92 100%);box-shadow:inset 0 1px 3px rgba(0,0,0,.28)}
 .aq-btn--secondary{
   background:linear-gradient(to bottom,#ffffff 0%,#f2f4f7 52%,#e2e6eb 100%);
-  border-color:#9aa2ac;color:var(--aq-text-primary);text-shadow:0 1px 0 rgba(255,255,255,.9);
+  border-color:#9aa2ac;color:var(--aq-text-primary);
 }
 .aq-btn--secondary::before{background:linear-gradient(to bottom,rgba(255,255,255,.95),rgba(255,255,255,.15))}
 .aq-btn--secondary:hover{background:linear-gradient(to bottom,#fff 0%,#f7f9fb 52%,#e8ecf0 100%);color:var(--aq-text-primary)}
-.aq-btn--secondary:active{background:linear-gradient(to bottom,#dde2e8,#eef1f5)}
+.aq-btn--secondary:active{background:linear-gradient(to bottom,#dde2e8,#eef1f5);color:var(--aq-text-primary);box-shadow:inset 0 1px 3px rgba(24,36,54,.14)}
 
 /* ============================================================
-   HEADER  (segmented tab bar, 2007 Apple-Store idiom)
+   HEADER
    ============================================================ */
 /* The pinstripe is a band, not a texture. It belongs to the chrome strip and
    ends at a hairline; everything below it — breadcrumb, page head, windows,
@@ -175,11 +242,11 @@ p:last-child{margin-bottom:0}
 
    The cycle below is the measured four-row pattern from Jaguar's menu bar:
    233, 250, 255, 250. One darker line, then two near-white rows peaking at
-   white. A single translucent line on a flat field (what this used to be)
-   reads as a comb; this reads as a machined ridge. It only works on white,
-   which is why the band is white and the page ground is not. */
+   white. A single translucent line on a flat field reads as a comb; this
+   reads as a machined ridge. It only works on white, which is why the band
+   is white and the page ground is not. */
 .site-head{
-  padding:22px 0;
+  padding:var(--aq-gap-5) 0;
   background-color:#ffffff;
   background-image:repeating-linear-gradient(
     to bottom,
@@ -189,9 +256,9 @@ p:last-child{margin-bottom:0}
     #fafafa 3px 4px);
   border-bottom:1px solid var(--aq-hairline);
 }
-.head-row{display:flex;align-items:center;gap:18px}
+.head-row{display:flex;align-items:center;gap:var(--aq-gap-5)}
 
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:var(--aq-gap-2);text-decoration:none;flex:0 0 auto}
 .brand img{width:26px;height:26px;display:block}
 .brand span{
   font-size:var(--aq-t-body);line-height:26px;font-weight:700;
@@ -200,7 +267,13 @@ p:last-child{margin-bottom:0}
 .brand:hover{text-decoration:none}
 .brand:hover span{color:var(--aq-accent-hover)}
 
-/* Segmented control */
+/* Segmented control. Apple's store bar was a silver track of near-equal
+   segments with one near-black selected state — measured from the 982×152
+   four-state sprite: normal #cacaca→#848484, selected #141414→#4e4f4e
+   (62-web-translation §1.3). The selected segment is therefore black, not
+   blue: in Aqua blue means "this is the default action, Return fires it", and
+   a selected nav tab is not an action. Blue here made the site's one semantic
+   colour mean two things at once. */
 .tabs{
   display:flex;flex:1 1 auto;
   background:linear-gradient(to bottom,#dfe4ea,#c9d0d8);
@@ -209,29 +282,27 @@ p:last-child{margin-bottom:0}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
 }
 .tabs a{
-  flex:1 1 0;text-align:center;padding:5px 8px;
+  flex:1 1 0;text-align:center;padding:5px var(--aq-gap-2);
   font-size:var(--aq-t-ui);font-weight:700;color:#39414b;
   border-left:1px solid #b6bfc9;text-decoration:none;
-  text-shadow:0 1px 0 rgba(255,255,255,.7);
 }
 .tabs a:first-child{border-left:0}
 .tabs a:hover{
   color:#1c2530;text-decoration:none;
   background:linear-gradient(to bottom,#f2f5f8,#dde3ea);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
 }
 .tabs a[aria-current="page"]{
-  color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.45);
-  background:linear-gradient(to bottom,#4a7fbb 0%,#2b5f9e 52%,#1d4a80 100%);
-  border-left-color:#16375f;border-radius:4px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+  color:#fff;
+  background:linear-gradient(to bottom,#151515 0%,#242424 52%,#3f3f3f 100%);
+  border-left-color:#0d0d0d;border-radius:4px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
 }
 .head-cta{flex:0 0 auto}
 
 /* Status ribbon */
 .ribbon{
-  margin:16px 0 0;
-  display:flex;align-items:center;gap:8px;
+  margin:var(--aq-gap-4) 0 0;
+  display:flex;align-items:center;gap:var(--aq-gap-2);
   font-size:var(--aq-t-ui);line-height:18px;color:var(--aq-text-secondary);
 }
 .ribbon .dot{
@@ -243,68 +314,68 @@ p:last-child{margin-bottom:0}
 /* ============================================================
    SECTIONS
    ============================================================ */
-main{padding:26px 0 0}
-section{margin:0 0 30px}
+
+/* Between-window space is larger than any space inside a window. That ratio
+   is what tells the eye where one object ends (proximity); it had drifted to
+   30px outside against 22px inside, i.e. almost equal, so five windows read
+   as one striped field. */
+main{padding:var(--aq-gap-8) 0 0}
+section{margin:0 0 var(--aq-gap-8)}
 
 /* --- identity --- */
-.identity .aq-body{
-  display:grid;grid-template-columns:1fr 220px;gap:34px;align-items:center;
-  padding:32px 22px;
-}
+.identity .aq-body{padding:var(--aq-gap-6) var(--aq-gap-5)}
 .identity h1{
-  margin:0 0 10px;
+  margin:0 0 var(--aq-gap-3);
   font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.7px;
   color:var(--aq-text-primary);
 }
 .identity .lede{
   font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
-  max-width:52ch;margin:0 0 20px;
+  max-width:52ch;margin:0 0 var(--aq-gap-5);
 }
-.identity .actions{display:flex;gap:10px;flex-wrap:wrap}
+.identity .actions{display:flex;gap:var(--aq-gap-3);flex-wrap:wrap}
 .identity .facts{
-  font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);margin:0 0 16px;
+  font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
+  margin:0 0 var(--aq-gap-4);
 }
-.identity .actions .aq-btn{height:28px;line-height:28px;padding:0 20px;font-size:var(--aq-t-ui);border-radius:14px}
-.identity .actions .aq-btn::before{border-radius:14px 14px 34px 34px}
 
-/* App-icon presentation of the mark: the one place coral is allowed. */
+/* App-icon presentation of the mark: the one place coral is allowed, on the
+   one surface Aqua drew icons for. 128px is the measured 1× icon size; the
+   ~21% corner is the squircle's own proportion rather than a freehand radius. */
 .appicon{
-  width:150px;height:150px;border-radius:34px;justify-self:center;
+  width:128px;height:128px;border-radius:27px;justify-self:center;
   background:linear-gradient(to bottom,#ffffff 0%,#eef1f5 48%,#dde2e9 100%);
   border:1px solid #b5bdc7;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,1),
     inset 0 -1px 0 rgba(120,135,155,.35),
-    0 6px 14px -4px rgba(24,36,54,.30);
+    0 6px 14px -4px rgba(24,36,54,.28);
   display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
 }
 .appicon::after{ /* glass sweep */
-  content:"";position:absolute;inset:2px 2px 52% 2px;border-radius:32px 32px 60px 60px;
+  content:"";position:absolute;inset:2px 2px 52% 2px;border-radius:25px 25px 50px 50px;
   background:linear-gradient(to bottom,rgba(255,255,255,.85),rgba(255,255,255,.05));
   pointer-events:none;
 }
-.appicon img{width:96px;height:96px;display:block;position:relative;z-index:1}
+.appicon img{width:88px;height:88px;display:block;position:relative;z-index:1}
 
 /* --- product grid --- */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--aq-gap-4)}
 
+/* A card is a well, not a sheet of glass. It is an <article> with two links
+   inside it, and the card itself is not clickable — so it gets no hover lift,
+   no hover shadow and no transform. A container that rises under the pointer
+   is promising an action it does not have (R6). */
 .card{
   display:flex;flex-direction:column;
-  background:linear-gradient(to bottom,var(--aq-surface-1-top),var(--aq-surface-1));
-  border:1px solid var(--aq-border);border-radius:var(--aq-radius);
-  padding:14px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(24,36,54,.07);
-  transition:box-shadow .12s ease, transform .12s ease;
+  background:var(--aq-surface-1);
+  border:1px solid var(--aq-border);border-radius:var(--aq-radius-sm);
+  padding:var(--aq-gap-4);
 }
-.card:hover{
-  transform:translateY(-2px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -4px rgba(24,36,54,.22);
-  border-color:#b2b9c2;
-}
-.card-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.card-top{display:flex;align-items:center;gap:var(--aq-gap-3);margin-bottom:var(--aq-gap-2)}
 
-/* Glossy icon tile. Emoji fallback gets the same tile so a missing
-   asset never looks broken. */
+/* Glossy icon tile. A missing asset gets the same tile, so a product with no
+   icon never looks broken. */
 .tile{
   width:40px;height:40px;flex:0 0 auto;border-radius:9px;overflow:hidden;
   background:linear-gradient(to bottom,#ffffff,#e9edf2);
@@ -331,16 +402,23 @@ section{margin:0 0 30px}
   pointer-events:none;
 }
 
+/* Product names are near-black and turn blue on hover. Apple's own store grid
+   did exactly this — `li.product a:hover strong { color: #0085CF }` on a name
+   that was black at rest (62-web-translation §1.6). A grid of nine blue names
+   spends the accent on the least actionable thing in the card, and leaves the
+   arrows and links looking like more of the same. */
 .card h3{
   margin:0;font-size:var(--aq-t-h3);line-height:23px;font-weight:700;letter-spacing:-.2px;
 }
-/* 19px + 700 == WCAG "large text": #2f7de0 is legal here (3.85:1 >= 3:1) */
-.card h3 a{color:var(--aq-accent-link-lg)}
-.card h3 a:hover{color:var(--aq-accent-hover);text-decoration:underline;text-underline-offset:2px}
+.card h3 a{color:var(--aq-text-primary)}
+.card h3 a:hover{color:var(--aq-accent-link);text-decoration:underline;text-underline-offset:2px}
 
+/* The tagline is secondary prose, so it takes the scale's own step for that
+   (14/20) rather than body size: the name should lead the card, and three
+   lines of 16px under a 19px name made the two compete. */
 .card .desc{
-  font-size:var(--aq-t-body);line-height:24px;color:var(--aq-text-secondary);
-  margin:0 0 16px;
+  font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-secondary);
+  margin:0 0 var(--aq-gap-4);
 }
 .card .go{
   margin-top:auto;font-size:var(--aq-t-meta);font-weight:700;
@@ -349,61 +427,65 @@ section{margin:0 0 30px}
 .card .go::after{content:" ↗"}
 
 /* --- craft --- */
-.craft .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.craft .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--aq-gap-6)}
 .craft h3{
-  margin:0 0 6px;font-size:var(--aq-t-h3);line-height:24px;font-weight:700;
+  margin:0 0 var(--aq-gap-2);font-size:var(--aq-t-h3);line-height:24px;font-weight:700;
   color:var(--aq-text-primary);letter-spacing:-.1px;
 }
 .craft p{
   font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
-  margin:0 0 16px;
+  margin:0 0 var(--aq-gap-4);
 }
 
-/* --- graveyard --- */
-.graves{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grave{
-  background:linear-gradient(to bottom,#fbfcfd,#f1f3f6);
-  border:1px solid var(--aq-border);border-radius:var(--aq-radius);
-  padding:14px;text-align:center;
+/* --- graveyard teaser (home) --- */
+.graves{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--aq-gap-4)}
+.grave{
+  background:var(--aq-surface-1);
+  border:1px solid var(--aq-border);border-radius:var(--aq-radius-sm);
+  padding:var(--aq-gap-4);text-align:center;
 }
 .grave .name{
   font-size:var(--aq-t-body);line-height:26px;font-weight:700;
-  color:var(--aq-text-primary);margin:0 0 6px;
+  color:var(--aq-text-primary);margin:0 0 var(--aq-gap-2);
 }
-.grave .what{font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-tertiary);margin:0 0 8px}
+.grave .what{font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-tertiary);margin:0 0 var(--aq-gap-2)}
 .grave .epi{
   font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-secondary);font-style:italic;margin:0;
 }
-.more{margin:16px 0 0;font-size:var(--aq-t-ui);font-weight:700}
+.more{margin:var(--aq-gap-4) 0 0;font-size:var(--aq-t-ui);font-weight:700}
 
 /* --- writing / contact --- */
 .narrow{max-width:60ch}
 .note{
   font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
-  margin:0 0 16px;
+  margin:0 0 var(--aq-gap-4);
 }
 .mail{
   font-size:var(--aq-t-lede);line-height:27px;font-weight:700;letter-spacing:-.3px;
 }
 .mail a{color:var(--aq-accent-link)}
-.contact .aq-body{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+/* The action sits with the text it belongs to instead of floating to the far
+   right edge: the HIG's centre-equalization is about visual weight being in
+   balance, and a button 650px from its own paragraph is not balanced. */
+.contact .aq-body{display:flex;align-items:flex-end;gap:var(--aq-gap-5);flex-wrap:wrap}
 .contact .narrow{flex:1 1 320px}
 
 /* --- footer --- */
 footer{
-  margin-top:34px;padding:22px 0 40px;
+  margin-top:var(--aq-gap-8);padding:var(--aq-gap-6) 0 40px;
   border-top:1px solid var(--aq-hairline);
   font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
 }
-.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;margin-bottom:18px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--aq-gap-6);margin-bottom:var(--aq-gap-5)}
 .foot-grid h3{
-  margin:0 0 6px;font-size:var(--aq-t-meta);font-weight:700;
+  margin:0 0 var(--aq-gap-2);font-size:var(--aq-t-meta);font-weight:700;
   color:var(--aq-text-secondary);text-transform:uppercase;letter-spacing:.5px;
 }
-.foot-grid a{display:block;font-size:var(--aq-t-ui);line-height:18px;color:var(--aq-accent-link)}
-.foot-grid p{font-size:var(--aq-t-ui);line-height:18px;margin:0;color:var(--aq-text-tertiary)}
+.foot-grid a{display:block;font-size:var(--aq-t-ui);line-height:18px;color:var(--aq-accent-link);margin-bottom:var(--aq-gap-1)}
+.foot-grid p{font-size:var(--aq-t-ui);line-height:18px;margin:0;color:var(--aq-text-tertiary);max-width:34ch}
 .foot-legal{
-  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  padding-top:14px;border-top:1px solid var(--aq-hairline);
+  display:flex;justify-content:space-between;gap:var(--aq-gap-4);flex-wrap:wrap;
+  padding-top:var(--aq-gap-4);border-top:1px solid var(--aq-hairline);
 }
 
 /* ============================================================
@@ -411,27 +493,33 @@ footer{
    ============================================================ */
 @media (max-width:1023px){
   .grid{grid-template-columns:repeat(2,1fr)}
-  .identity .aq-body{grid-template-columns:1fr;gap:24px}
-  .appicon{justify-self:start}
+  /* The icon stays beside the text, smaller, rather than dropping below the
+     buttons and leaving the right half of the window empty. It only leaves the
+     layout at 767, where the column is too narrow to sit beside anything. */
+  .identity .aq-body{grid-template-columns:1fr;gap:var(--aq-gap-6)}
+  .appicon{justify-self:start;width:96px;height:96px;border-radius:22px}
+  .appicon::after{border-radius:20px 20px 40px 40px}
+  .appicon img{width:64px;height:64px}
 }
 @media (max-width:767px){
-  .head-row{flex-wrap:wrap;gap:12px}
+  .head-row{flex-wrap:wrap;gap:var(--aq-gap-3)}
   .tabs{order:3;flex-basis:100%}
-  .tabs a{padding:6px 4px;font-size:var(--aq-t-ui)}
+  .tabs a{padding:6px var(--aq-gap-1);font-size:var(--aq-t-ui)}
   .head-cta{margin-left:auto}
   .grid,.craft .cols,.graves{grid-template-columns:1fr}
-  .identity .aq-body{padding:24px 18px}
+  .identity .aq-body{padding:var(--aq-gap-5) var(--aq-gap-4)}
   .appicon{display:none}  /* the header mark already carries the logo on a phone */
   .identity h1{font-size:24px;line-height:29px}
-  .aq-body{padding:18px}
-  .aq-titlebar{padding:0 18px}  /* keeps the bar's text on the body's edge */
-  .foot-grid{grid-template-columns:1fr;gap:16px}
+  .aq-body{padding:var(--aq-gap-4)}
+  .aq-titlebar{padding:0 var(--aq-gap-4)}  /* keeps the bar's text on the body's edge */
+  .foot-grid{grid-template-columns:1fr;gap:var(--aq-gap-4)}
   .identity .actions{flex-direction:column;align-items:stretch}
   .identity .actions .aq-btn{width:100%}
+  .contact .aq-body{align-items:stretch}
+  .contact .aq-btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
-  .card:hover{transform:none}
 }
 
 /* ==========================================================================
@@ -442,17 +530,17 @@ footer{
 
 /* --- breadcrumb --------------------------------------------------------- */
 .breadcrumb{
-  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
-  margin:0 0 12px;font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--aq-gap-2);
+  margin:0 0 var(--aq-gap-3);font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
 }
 .breadcrumb a{color:var(--aq-accent-link)}
 .breadcrumb .sep{color:var(--aq-border-control);user-select:none}
 .breadcrumb [aria-current]{color:var(--aq-text-secondary);font-weight:700}
 
 /* --- page head (h1 + lede, outside a window) ---------------------------- */
-.page-head{margin:0 0 18px;max-width:70ch}
+.page-head{margin:0 0 var(--aq-gap-5);max-width:70ch}
 .page-head h1{
-  margin:0 0 8px;font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.6px;
+  margin:0 0 var(--aq-gap-2);font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.6px;
 }
 .page-head .lede{
   margin:0;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
@@ -461,34 +549,34 @@ footer{
 /* --- prose (legal pages, long-form) ------------------------------------ */
 .prose{max-width:68ch}
 .prose h2{
-  margin:26px 0 8px;font-size:var(--aq-t-h2);line-height:28px;font-weight:700;
+  margin:var(--aq-gap-6) 0 var(--aq-gap-2);font-size:var(--aq-t-h2);line-height:28px;font-weight:700;
   color:var(--aq-text-primary);letter-spacing:-.1px;
 }
 .prose h2:first-child{margin-top:0}
 .prose h3{
-  margin:18px 0 6px;font-size:var(--aq-t-h3);line-height:24px;font-weight:700;
+  margin:var(--aq-gap-5) 0 var(--aq-gap-2);font-size:var(--aq-t-h3);line-height:24px;font-weight:700;
 }
-.prose p{margin:0 0 16px;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
-.prose ul,.prose ol{margin:0 0 14px;padding-left:22px}
+.prose p{margin:0 0 var(--aq-gap-4);font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
+.prose ul,.prose ol{margin:0 0 var(--aq-gap-4);padding-left:22px}
 .prose li{font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);margin-bottom:6px}
 .prose a{color:var(--aq-accent-link)}
 .prose strong{color:var(--aq-text-primary)}
 .prose .updated{
-  display:block;margin:0 0 20px;padding-bottom:12px;
+  display:block;margin:0 0 var(--aq-gap-5);padding-bottom:var(--aq-gap-3);
   border-bottom:1px solid var(--aq-hairline);
   font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
 }
 
 /* --- two-column detail ------------------------------------------------- */
-.detail{display:grid;grid-template-columns:1fr 262px;gap:22px;align-items:start}
-.detail__aside{display:flex;flex-direction:column;gap:14px}
+.detail{display:grid;grid-template-columns:1fr 240px;gap:var(--aq-gap-5);align-items:start}
+.detail__aside{display:flex;flex-direction:column;gap:var(--aq-gap-4)}
 .detail h1{margin:0 0 6px;font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.5px}
 .detail .tagline{
-  margin:0 0 16px;font-size:var(--aq-t-lede);line-height:27px;color:var(--aq-text-secondary);
+  margin:0 0 var(--aq-gap-4);font-size:var(--aq-t-lede);line-height:27px;color:var(--aq-text-secondary);
 }
-.detail .feature-list{list-style:none;margin:0 0 18px;padding:0}
+.detail .feature-list{list-style:none;margin:0 0 var(--aq-gap-5);padding:0}
 .detail .feature-list li{
-  position:relative;padding-left:18px;margin:0 0 12px;
+  position:relative;padding-left:18px;margin:0 0 var(--aq-gap-3);
   font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
 }
 .detail .feature-list li::before{
@@ -497,37 +585,44 @@ footer{
 }
 .detail .feature-list strong{color:var(--aq-text-primary)}
 
-/* spec table (sidebar) */
+/* spec table (sidebar). Rows are separated by the system's hairline: this
+   rule used `--aq-border-soft`, a token that was referenced but never defined,
+   so every declaration that used it was invalid at computed-value time. */
 .spec{width:100%;border-collapse:collapse;font-size:var(--aq-t-ui);line-height:18px}
-.spec th,.spec td{padding:6px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--aq-border-soft)}
+.spec th,.spec td{padding:6px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--aq-hairline)}
 .spec th{color:var(--aq-text-tertiary);font-weight:400;width:44%}
 .spec td{color:var(--aq-text-primary);font-weight:700}
 .spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
 
 /* --- product index ----------------------------------------------------- */
-.index-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.index-list{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--aq-gap-4)}
 .entry{
   display:flex;flex-direction:column;
-  background:linear-gradient(to bottom,var(--aq-surface-1-top),var(--aq-surface-1));
-  border:1px solid var(--aq-border);border-radius:var(--aq-radius);padding:16px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  background:var(--aq-surface-1);
+  border:1px solid var(--aq-border);border-radius:var(--aq-radius-sm);
+  padding:var(--aq-gap-4);
 }
-.entry__top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.entry__top{display:flex;align-items:center;gap:var(--aq-gap-3);margin-bottom:var(--aq-gap-2)}
 .entry h2{margin:0;font-size:var(--aq-t-h3);line-height:23px;font-weight:700;letter-spacing:-.2px}
-.entry h2 a{color:var(--aq-accent-link-lg)}
-.entry p{margin:0 0 16px;font-size:var(--aq-t-body);line-height:24px;color:var(--aq-text-secondary)}
+.entry h2 a{color:var(--aq-text-primary)}
+.entry h2 a:hover{color:var(--aq-accent-link);text-decoration:underline;text-underline-offset:2px}
+/* The entry prints the full summary, not a tagline, so it keeps the body
+   rhythm: same size, same 26px leading as every other paragraph. */
+.entry p{margin:0 0 var(--aq-gap-4);font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
 .entry .go{margin-top:auto}
 
 /* --- filter bar (the only JS on the site) ------------------------------ */
 .filterbar{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  margin:0 0 16px;padding:10px 12px;
+  display:flex;align-items:center;gap:var(--aq-gap-3);flex-wrap:wrap;
+  margin:0 0 var(--aq-gap-5);padding:var(--aq-gap-3);
   background:var(--aq-surface-2);border:1px solid var(--aq-border);
-  border-radius:var(--aq-radius);box-shadow:inset 0 1px 2px rgba(24,36,54,.08);
+  border-radius:var(--aq-radius-sm);box-shadow:inset 0 1px 2px rgba(24,36,54,.06);
 }
-.filterbar label{font-size:var(--aq-t-meta);font-weight:700;color:var(--aq-text-secondary)}
+.filterbar label{font-size:var(--aq-t-ui);font-weight:700;color:var(--aq-text-secondary)}
+/* Aqua's search field is a capsule, 22px at regular size, with the same
+   radius top and bottom. Ours is 26px tall to clear the target floor. */
 .filterbar input[type="search"]{
-  flex:1 1 200px;min-width:0;height:26px;padding:0 10px;
+  flex:1 1 200px;min-width:0;height:26px;padding:0 var(--aq-gap-3);
   font-family:inherit;font-size:var(--aq-t-ui);
   color:var(--aq-text-primary);background:var(--aq-white);
   border:1px solid var(--aq-border-control);border-radius:13px;
@@ -539,7 +634,7 @@ footer{
 /* --- dock (product switcher, detail pages only) ------------------------ */
 .dock{
   display:flex;align-items:flex-end;justify-content:center;gap:6px;flex-wrap:wrap;
-  margin:22px auto 0;padding:8px 10px 6px;max-width:640px;
+  margin:0 auto;padding:var(--aq-gap-2) var(--aq-gap-3) 6px;max-width:640px;
   background:linear-gradient(to bottom,rgba(255,255,255,.92),rgba(238,241,245,.86));
   border:1px solid var(--aq-border);border-radius:12px;
   box-shadow:inset 0 1px 0 #fff, 0 6px 16px -6px rgba(24,36,54,.24);
@@ -553,39 +648,54 @@ footer{
 .dock a:hover,.dock a:focus-visible{transform:translateY(-3px) scale(1.06)}
 .dock a[aria-current="page"]{box-shadow:0 0 0 2px var(--aq-accent-fill), 0 1px 2px rgba(24,36,54,.2)}
 .dock img{width:100%;height:100%;object-fit:cover;display:block}
+/* The monogram has to carry its own background. Without one this span was
+   white text on whatever happened to be behind the Dock — i.e. invisible,
+   which is why a product with no icon asset looked broken on this page while
+   the same product looked fine in the grid. */
 .dock .monogram{
   display:flex;align-items:center;justify-content:center;
   width:100%;height:100%;font-size:18px;font-weight:700;color:#fff;
   text-shadow:0 -1px 0 rgba(0,0,0,.4);
+  background:linear-gradient(to bottom,
+    hsl(var(--h) 60% 58%) 0%, hsl(var(--h) 56% 46%) 50%, hsl(var(--h) 60% 34%) 100%);
 }
 
 /* --- graveyard full page ---------------------------------------------- */
-.grave-list{display:flex;flex-direction:column;gap:14px}
-.grave-row{
-  display:grid;grid-template-columns:186px 1fr;gap:18px;align-items:start;
-  padding:16px;background:linear-gradient(to bottom,var(--aq-surface-1-top),var(--aq-surface-1));
-  border:1px solid var(--aq-border);border-radius:var(--aq-radius);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+/* One inset list, not five floating cards. A list of like things is a list: a
+   shared frame, hairline separators, and rows that end where their content
+   ends. Five separate boxes with 14px of desk between them said "five
+   unrelated objects", and each one left a hole under a one-line name. */
+.grave-list{
+  display:flex;flex-direction:column;
+  background:var(--aq-surface-1);
+  border:1px solid var(--aq-border);border-radius:var(--aq-radius-sm);
+  overflow:hidden;
 }
-.grave-row h2{margin:0 0 4px;font-size:var(--aq-t-body);line-height:26px;font-weight:700}
+.grave-row{
+  display:grid;grid-template-columns:180px 1fr;gap:var(--aq-gap-5);align-items:start;
+  padding:var(--aq-gap-4);
+  border-top:1px solid var(--aq-hairline);
+}
+.grave-row:first-child{border-top:0}
+.grave-row h2{margin:0 0 var(--aq-gap-1);font-size:var(--aq-t-body);line-height:26px;font-weight:700}
 .grave-row .dates{font-size:var(--aq-t-meta);color:var(--aq-text-tertiary)}
-.grave-row p{margin:0 0 16px;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
+.grave-row p{margin:0 0 6px;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
 .grave-row .epitaph{
   margin:0;font-style:italic;font-size:var(--aq-t-small);line-height:20px;
   color:var(--aq-text-secondary);
 }
-.grave-row .archive{margin:8px 0 0;font-size:var(--aq-t-meta);font-weight:700}
+.grave-row .archive{margin:var(--aq-gap-2) 0 0;font-size:var(--aq-t-meta);font-weight:700}
 
 /* --- empty + not-found ------------------------------------------------- */
 .empty{
-  padding:28px 20px;text-align:center;
-  border:1px dashed var(--aq-border-control);border-radius:var(--aq-radius);
+  padding:var(--aq-gap-6) var(--aq-gap-5);text-align:center;
+  border:1px dashed var(--aq-border-control);border-radius:var(--aq-radius-sm);
   color:var(--aq-text-tertiary);font-size:var(--aq-t-ui);
 }
-.notfound{padding:34px 22px;text-align:center}
-.notfound h1{margin:0 0 8px;font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.6px}
-.notfound p{margin:0 0 16px;color:var(--aq-text-secondary)}
-.notfound .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:var(--aq-t-ui);font-weight:700}
+.notfound{padding:var(--aq-gap-8) var(--aq-gap-5);text-align:center}
+.notfound h1{margin:0 0 var(--aq-gap-2);font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.6px}
+.notfound p{margin:0 0 var(--aq-gap-4);color:var(--aq-text-secondary)}
+.notfound .links{display:flex;gap:var(--aq-gap-4);justify-content:center;flex-wrap:wrap;font-size:var(--aq-t-ui);font-weight:700}
 
 /* --- responsive ------------------------------------------------------- */
 @media (max-width:1023px){
@@ -593,7 +703,7 @@ footer{
   .index-list{grid-template-columns:1fr}
 }
 @media (max-width:767px){
-  .grave-row{grid-template-columns:1fr;gap:8px}
+  .grave-row{grid-template-columns:1fr;gap:var(--aq-gap-2)}
   .page-head h1{font-size:24px;line-height:29px}
   .dock a{width:40px;height:40px}
 }
@@ -605,23 +715,18 @@ footer{
    ========================================================================== */
 
 .identity .aq-body{display:block}
-.identity__grid{display:grid;grid-template-columns:1fr 220px;gap:34px;align-items:center}
-.contact__row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.identity__grid{display:grid;grid-template-columns:1fr 128px;gap:var(--aq-gap-8);align-items:center}
+.contact__row{display:flex;align-items:flex-end;gap:var(--aq-gap-5);flex-wrap:wrap}
 .contact__row .narrow{flex:1 1 320px}
-.detail__body{display:grid;grid-template-columns:1fr 262px;gap:26px;align-items:start}
-
-.aq-btn--lg{height:28px;line-height:28px;padding:0 20px;font-size:var(--aq-t-ui);border-radius:14px}
-.aq-btn--lg::before{border-radius:14px 14px 34px 34px}
-
+.detail__body{display:grid;grid-template-columns:1fr 240px;gap:var(--aq-gap-5);align-items:start}
 
 [hidden]{display:none !important}
 
 @media (max-width:1023px){
-  .identity__grid{grid-template-columns:1fr;gap:24px}
+  .identity__grid{grid-template-columns:1fr 96px;gap:var(--aq-gap-6)}
   .detail__body{grid-template-columns:1fr}
 }
 @media (max-width:767px){
   .identity__grid{padding:0}
   .appicon{display:none}
 }
-

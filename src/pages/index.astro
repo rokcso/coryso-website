@@ -19,7 +19,7 @@ const teaser = graves.slice(0, 3);
 
 <Base title={title} description={description} path="/" jsonLd={jsonLd}>
   <!-- 1 · identity. The Aqua materials debut here. -->
-  <section class="identity">
+  <div class="identity">
     <Window title="About this studio" count={`Est. ${site.founded}`} class="identity__window">
       <div class="identity__grid">
         <div>
@@ -30,29 +30,29 @@ const teaser = graves.slice(0, 3);
             Since {site.founded} &middot; {site.city} &middot; {liveProducts.length} live, {graves.length} retired
           </p>
           <div class="actions">
-            <GelButton href="/products/" size="lg">Browse all products</GelButton>
-            <GelButton href="/studio/" variant="secondary" size="lg">Our philosophy</GelButton>
+            <GelButton href="/products/">Browse all products</GelButton>
+            <GelButton href="/studio/" variant="secondary">Our philosophy</GelButton>
           </div>
         </div>
         <div class="appicon">
-          <img src="/assets/coryso-mark.png" alt="" width="96" height="96" />
+          <img src="/assets/coryso-mark.png" alt="" width="88" height="88" />
         </div>
       </div>
     </Window>
-  </section>
+  </div>
 
   <!-- 2 · products -->
-  <section id="products">
+  <div id="products">
     <Window title="Products" count={`${liveProducts.length} items`}>
       <div class="grid">
         {liveProducts.map((product) => <ProductCard product={product} />)}
       </div>
       <p class="more"><a href="/products/">All {liveProducts.length} products &rarr;</a></p>
     </Window>
-  </section>
+  </div>
 
   <!-- 3 · philosophy, in the studio's own words -->
-  <section class="craft" id="philosophy">
+  <div class="craft" id="philosophy">
     <Window title="Our Philosophy">
       <p class="note craft__intro">{about[1]}</p>
       <div class="cols">
@@ -66,10 +66,10 @@ const teaser = graves.slice(0, 3);
         }
       </div>
     </Window>
-  </section>
+  </div>
 
   <!-- 4 · graveyard teaser -->
-  <section id="graveyard">
+  <div id="graveyard">
     <Window title="Graveyard" count={`${graves.length} retired`}>
       <p class="note narrow">{archiveLine}</p>
       <div class="graves">
@@ -83,18 +83,18 @@ const teaser = graves.slice(0, 3);
       </div>
       <p class="more"><a href="/graveyard/">Visit the graveyard &rarr;</a></p>
     </Window>
-  </section>
+  </div>
 
   <!-- 5 · writing -->
-  <section id="writing">
+  <div id="writing">
     <Window title="Notes from the workshop">
       <p class="note narrow">{blogLine}</p>
       <p><a href="https://rokcso.com" target="_blank" rel="noopener noreferrer">Read the blog &nearr;</a></p>
     </Window>
-  </section>
+  </div>
 
   <!-- 6 · contact -->
-  <section class="contact">
+  <div class="contact">
     <Window title="Contact">
       <div class="contact__row">
         <div class="narrow">
@@ -107,5 +107,5 @@ const teaser = graves.slice(0, 3);
         <GelButton href={`mailto:${site.email}`}>Write to us</GelButton>
       </div>
     </Window>
-  </section>
+  </div>
 </Base>
