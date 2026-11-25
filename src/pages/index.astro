@@ -44,7 +44,6 @@ const teaser = graves.slice(0, 3);
   <!-- 2 · products -->
   <section id="products">
     <Window title="Products" count={`${liveProducts.length} items`}>
-      <p class="aq-panelhead">Everything here is live</p>
       <div class="grid">
         {liveProducts.map((product) => <ProductCard product={product} />)}
       </div>

@@ -3,17 +3,24 @@
  * The Aqua window. It is the section container for the whole site: the title
  * bar carries the heading, the body carries the content.
  *
+ * The window title bar names the section; it does not repeat the page's <h1>.
+ * The frame is chrome, not a control: nothing on it is clickable.
+ *
  * Not every block is a window. A long legal document is one object, so it gets
  * one window and rules between clauses instead of a window per clause (C1 in
  * 20-ia-wireframes.md).
  */
-import TrafficLights from './TrafficLights.astro';
 
 export interface Props {
   title: string;
   /** Right-aligned caption in the title bar, e.g. "9 items". */
   count?: string;
-  titleTag?: 'h1' | 'h2' | 'h3';
+  /**
+   * Heading level for the title bar. `'none'` renders a plain span, for pages
+   * that already carry their own <h1> directly above the window — a bar label
+   * then adds no entry to the heading outline.
+   */
+  titleTag?: 'h1' | 'h2' | 'h3' | 'none';
   class?: string;
   bodyClass?: string;
   id?: string;
@@ -31,8 +38,11 @@ const {
 
 <section class:list={['aq-window', className]} id={id}>
   <div class="aq-titlebar">
-    <TrafficLights />
-    <Tag class="aq-titlebar__title">{title}</Tag>
+    {Tag === 'none' ? (
+      <span class="aq-titlebar__title">{title}</span>
+    ) : (
+      <Tag class="aq-titlebar__title">{title}</Tag>
+    )}
     {count && <span class="aq-count" set:html={count} />}
   </div>
   <div class:list={['aq-body', bodyClass]}>

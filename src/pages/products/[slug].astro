@@ -7,8 +7,8 @@
  * Nothing here is per-product markup, and nothing is invented — no price, no
  * rating, no version, no release date beyond the month we record.
  *
- * The window title bar carries the product name as an <h2>; the <h1> lives in
- * the body, so a page never has two headings claiming to be its title.
+ * The window title bar names what the page is ("Product"); the <h1> in the
+ * body carries the product name. A page never says its title twice.
  */
 import Base from '../../layouts/Base.astro';
 import Window from '../../components/Window.astro';
@@ -96,7 +96,7 @@ function splitFeature(text: string): { head: string; rest: string } {
       two-column grid. One element holds both so the aside never leaves an
       empty grid track beside it. */}
   <div class="detail detail__body">
-    <Window title={product.name} count={capFirst(product.status)}>
+    <Window title="Product" count={capFirst(product.status)}>
       <div class="detail__head">
         <ProductIcon product={product} loading="eager" />
         <div class="detail__intro">

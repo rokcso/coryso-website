@@ -70,12 +70,7 @@ body{
   font-size:var(--aq-t-body);
   line-height:26px;
   color:var(--aq-text-primary);
-  /* Aqua pinstripe: 1px light line every 4px, never scaled by DPR */
   background-color:var(--aq-surface-0);
-  background-image:repeating-linear-gradient(
-    to bottom,
-    rgba(255,255,255,.62) 0, rgba(255,255,255,.62) 1px,
-    transparent 1px, transparent 4px);
   -webkit-font-smoothing:antialiased;
 }
 a{color:var(--aq-accent-link);text-decoration:none}
@@ -116,49 +111,32 @@ p:last-child{margin-bottom:0}
   overflow:hidden;
 }
 
-/* Title bar: grey glass. Section name lives here as the <h2>. */
+/* Title bar: grey glass. Section name lives here as the <h2>. The text sits at
+   the same 22px inset as the window body, so the bar and the content below it
+   share one left edge. */
 .aq-titlebar{
-  display:flex;align-items:center;gap:10px;
-  height:28px;padding:0 10px;
-  background:linear-gradient(to bottom,
-    #dbe2e9 0%, #c3ccd6 18%, #adb9c5 47%, #9daab8 53%,
-    #aeb9c4 72%, #c2cbd4 100%);
-  border-bottom:1px solid #7c8794;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.28);
+  display:flex;align-items:center;gap:8px;
+  /* 22px is the measured height of an Aqua title bar, not a guess. */
+  height:22px;padding:0 8px;
+  /* A smooth ramp with no mid-bar waist. #f9f9f9 -> #cacaca. */
+  background:linear-gradient(to bottom,#f9f9f9 0%,#efefef 46%,#e2e2e2 74%,#cacaca 100%);
+  border-bottom:1px solid #8c8c8c;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
 }
-.aq-titlebar h1,.aq-titlebar h2,.aq-titlebar h3{
+.aq-titlebar__title{
   margin:0;font-size:var(--aq-t-ui);line-height:1;font-weight:700;
-  color:#2b323a;text-shadow:0 1px 0 rgba(255,255,255,.55);
+  /* Dark text on a light bar: 9.0:1 at the darkest stop. */
+  color:#282828;
 }
 .aq-titlebar .aq-count{
-  /* #3f4852 measured 3.93:1 against the darkest band of the title-bar
-     gradient (#9daab8). #2f353b measures 5.24:1 there and 9.49:1 on the
-     lightest band, so the caption holds up across the whole gradient. */
-  margin-left:auto;font-size:var(--aq-t-meta);color:#2f353b;
-  text-shadow:0 1px 0 rgba(255,255,255,.5);
+  /* Measured against the new light bar: #5f666f falls to 3.54:1 on #cacaca,
+     so the caption uses #474d55, which holds 5.21:1 at the darkest stop and
+     8.11:1 at the lightest. */
+  margin-left:auto;font-size:var(--aq-t-meta);color:#474d55;
 }
 
-/* Inactive traffic lights — dimmed, no gloss, no cursor, aria-hidden.
-   Per ruling §11.3-OPEN3: a content window is not an "active" window. */
-.aq-lights{display:flex;gap:5px;flex:0 0 auto}
-.aq-lights span{
-  width:11px;height:11px;border-radius:50%;
-  background:radial-gradient(circle at 34% 28%, #eef0f2 0%, #ccd1d8 55%, #b3b9c1 100%);
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
-}
-
+/* Window body. */
 .aq-body{padding:22px}
-
-/* Panel header: the navy glass strip (reference: "Staff Picks", "Aqua Store") */
-.aq-panelhead{
-  padding:7px 12px;margin:0 0 16px;
-  background:linear-gradient(to bottom,#4a7fbb 0%,#2b5f9e 52%,#1d4a80 100%);
-  border:1px solid #16375f;border-radius:3px;
-  color:#fff;font-size:var(--aq-t-ui);font-weight:700;
-  letter-spacing:.2px;
-  text-shadow:0 -1px 0 rgba(0,0,0,.45);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32);
-}
 
 /* Gel button. Gloss is clipped to the top 45% so the 11px label
    always sits on the dark half (white >= 4.5:1). */
@@ -191,7 +169,26 @@ p:last-child{margin-bottom:0}
 /* ============================================================
    HEADER  (segmented tab bar, 2007 Apple-Store idiom)
    ============================================================ */
-.site-head{padding:22px 0 0}
+/* The pinstripe is a band, not a texture. It belongs to the chrome strip and
+   ends at a hairline; everything below it — breadcrumb, page head, windows,
+   footer — sits on the flat ground.
+
+   The cycle below is the measured four-row pattern from Jaguar's menu bar:
+   233, 250, 255, 250. One darker line, then two near-white rows peaking at
+   white. A single translucent line on a flat field (what this used to be)
+   reads as a comb; this reads as a machined ridge. It only works on white,
+   which is why the band is white and the page ground is not. */
+.site-head{
+  padding:22px 0;
+  background-color:#ffffff;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    #e9e9e9 0 1px,
+    #fafafa 1px 2px,
+    #ffffff 2px 3px,
+    #fafafa 3px 4px);
+  border-bottom:1px solid var(--aq-hairline);
+}
 .head-row{display:flex;align-items:center;gap:18px}
 
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
@@ -427,6 +424,7 @@ footer{
   .appicon{display:none}  /* the header mark already carries the logo on a phone */
   .identity h1{font-size:24px;line-height:29px}
   .aq-body{padding:18px}
+  .aq-titlebar{padding:0 18px}  /* keeps the bar's text on the body's edge */
   .foot-grid{grid-template-columns:1fr;gap:16px}
   .identity .actions{flex-direction:column;align-items:stretch}
   .identity .actions .aq-btn{width:100%}

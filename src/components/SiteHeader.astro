@@ -12,6 +12,13 @@ import { site, liveProducts, graves, newestProduct } from '../lib/catalog';
 import { formatMonth } from '../lib/format';
 
 const latest = newestProduct;
+/*
+ * The header action is secondary on purpose. In Aqua a filled blue button is
+ * not "the important one" — it is the *default* button, the one Return triggers,
+ * and there is exactly one per window. A blue header button would compete with
+ * the page's own primary action in the same viewport, which is a hierarchy the
+ * system never had.
+ */
 ---
 
 <header class="site-head">
@@ -25,7 +32,7 @@ const latest = newestProduct;
       <TabBar />
 
       <div class="head-cta">
-        <GelButton href={`mailto:${site.email}`}>Say hi</GelButton>
+        <GelButton href={`mailto:${site.email}`} variant="secondary">Say hi</GelButton>
       </div>
     </div>
 
