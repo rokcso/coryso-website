@@ -1258,8 +1258,8 @@ Two sets, split by semantics:
 <details class="aq-menu">
   <summary class="aq-menu__trigger aq-tabbar__item">More</summary>
   <ul class="aq-menu__list" role="menu">
-    <li><a role="menuitem" href="/privacy-policy/">Privacy</a></li>
-    <li><a role="menuitem" href="/terms-of-service/">Terms</a></li>
+    <li><a role="menuitem" href="/privacy/">Privacy</a></li>
+    <li><a role="menuitem" href="/terms/">Terms</a></li>
   </ul>
 </details>
 ```

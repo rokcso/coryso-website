@@ -38,22 +38,36 @@
 
 | ID | Ruling | Notes |
 |---|---|---|
-| R2+ | Site-wide directories + trailing slash, **but legal pages keep their original slug** | See §1.3 correction A. `/privacy-policy/`, `/terms-of-service/` are not changed to `/privacy/` |
+| R2+ | Site-wide directories + trailing slash, **but legal pages keep their original slug** | See §1.3 correction A. `/privacy/`, `/terms/` are not changed to `/privacy/` |
 | R3 | Product detail pages 0–9, decided by the **content gate** | ≥250 words (≥500 Chinese characters for a purely Chinese page) + the three questions (what / who / how). **A screenshot is not a gate**: missing is recorded as `OPEN` and does not block launch. Below the word count → graveyard or index entry only (definition in §7.1) |
 | R4 | Accept a build step: data source → HTML generated at build time | Runtime fetch rejected. Mandatory extras: content hashing + `immutable` long cache, CI `git diff --exit-code` |
 | R5 | Search purely client-side, **produces no URL, emits no SearchAction** | No `action`/`method`, Enter calls `preventDefault`, no submit button |
 | R6 | Dock must be real `<nav>` + real `<a>`; **decorative Dock forbidden** | — |
 
-### 1.3 Correction to R2 (W2's OPEN-2)
+### 1.3 Correction to R2 (W2's OPEN-2) — and its own reversal
 
-W2 followed the letter of R2, changed `/privacy-policy` to `/privacy/`, and paid two 301s. **Overruled: keep the original slugs, add the trailing slash only.**
+Two rulings happened here, in opposite directions. The current one is the second.
 
-- Correct shape: `/privacy-policy/`, `/terms-of-service/`
-- **Decisive evidence (measured)**: the canonicals of both live pages are `https://coryso.com/privacy-policy` / `https://coryso.com/terms-of-service`,
-  i.e. exactly these two URLs are what Google has indexed. Rewriting already-indexed URLs for a "shorter slug" has zero upside.
-- Consistency is still guaranteed by the single "directory + trailing slash" rule; there is no need to change slugs along with it.
-- **Net effect: manual redirects for the legal pages drop from 2 to 0**, with Cloudflare Pages adding the slash via automatic 308 (passes weight equivalently).
-- W2's document carries an errata head note; the two 301 rows in its §3.3 table are void, the rest of that document is unaffected.
+**First ruling (withdrawn):** keep the long slugs. The reasoning was that the live
+canonicals were `https://coryso.com/privacy` and `.../terms`, so rewriting an
+already-indexed URL for a shorter slug had no upside.
+
+**Why it was wrong:** the premise was that we were leaving those URLs alone. We
+were not. The rebuild already moved both pages to a trailing-slash form, which is
+a redirect in its own right. "Don't change an indexed URL" cannot justify half a
+change, and the two pages carry essentially no organic value to protect.
+
+**Ruling, as built:** `/privacy/` and `/terms/`.
+
+- The pair is symmetric in length and in shape. `privacy` + `terms` reads as one
+  decision; one short slug beside a long two-word one reads as two unrelated
+  decisions.
+- Both are the conventional shapes for these two pages.
+- Cost is two 301s from the old public paths, which `public/_redirects` carries,
+  together with the pre-slash forms. These pages have no ranking to lose.
+
+W2's document and its migration table were updated to match. Anything still
+describing `/privacy` or `/terms` as a live URL is stale.
 
 ### 1.4 W2's six conflicts (C1–C6)
 

@@ -61,19 +61,19 @@ npx @axe-core/cli https://coryso.com/ --exit
 | **S1** | robots.txt blocks CSS and JS, while 100% of product content is injected by JS → the homepage Googlebot receives has **zero product content** | `robots.txt:10` `Disallow: /assets/js/`; `robots.txt:11` `Disallow: /assets/css/`; `assets/js/main.js:24` `fetch("assets/data/products.json")`; `index.html:267` empty container `<div class="products-grid">` | Names, descriptions, and outbound links of 9 products are entirely invisible to search; Google reports "blocked by robots.txt" in URL Inspection and gives up rendering styles | **P0** |
 | **S2** | Product data has two sources; JSON-LD has already drifted: 5 products missing, and the descriptions of the 4 present items **differ item by item** | `assets/data/products.json` has 9 entries; `index.html:143` ItemList has only 4 (Arclet Copier / Nookmark / Feishu Document Creator / Hugo Bear Neo). Missing: outlast.ing, BlueNoise, FoldLink, Shipstry, AttriKit. Of the 4 descriptions, **0 are identical** to the JSON strings (e.g. Nookmark: 139 vs 134 characters) | Structured data contradicts page copy and links; Google downweights or ignores the whole ItemList; every new product is missing by default | **P0** |
 | **S3** | sitemap `lastmod` is hand-written and systematically wrong | `sitemap.xml:10` homepage `2025-12-01`, but `index.html` last changed 2026-03-11 (commit `a0e2af0`) and `products.json` changed 2026-08-27 (`b72e7ce`); `sitemap.xml:34` graveyard `2025-02-10`, actually `2026-02-10` (**year off by one**); `sitemap.xml:18` privacy page `2025-10-23`, file mtime 2025-12-01 | One bad entry makes Google ignore the field; persistent errors destroy trust in every lastmod in the sitemap and crawl frequency drops | **P0** |
-| **S4** | Only 4 indexable URLs site-wide, and products have **no detail pages**. The internal-link graph is a star: homepage has 3 internal links + 9 external links | `index.html` links only `/graveyard`, `/privacy-policy`, `/terms-of-service`; every `link` in `assets/data/products.json` points off-site | No page carries brand queries such as "Nookmark / FoldLink / AttriKit"; all long-tail traffic returns to third-party store pages | **P0** |
+| **S4** | Only 4 indexable URLs site-wide, and products have **no detail pages**. The internal-link graph is a star: homepage has 3 internal links + 9 external links | `index.html` links only `/graveyard`, `/privacy`, `/terms`; every `link` in `assets/data/products.json` points off-site | No page carries brand queries such as "Nookmark / FoldLink / AttriKit"; all long-tail traffic returns to third-party store pages | **P0** |
 | **S5** | No `<main>`, no `<nav>`, no skip link | `index.html:220-317` contains only `.container > header/section*/footer`; `grep -c '<main' index.html` = 0; `grep -c 'skip' …` = 0 | Keyboard users cannot skip navigation to reach content (WCAG 2.4.1 A failure); the screen-reader landmark list holds only banner + contentinfo | **P0** |
-| S6 | Section headings are `<div class="section-title">`, not headings | `index.html:234,247,266,273,281,298`; `pages/privacy-policy.html:81,88,98,108,115,122,129`; `pages/terms-of-service.html:87,102,117,143,158,171,190,204,218,232,246,256` | The document outline collapses to three points (h1+h2+h3); AT users cannot jump by heading (WCAG 1.3.1 A, 2.4.6 AA) | **P1** |
+| S6 | Section headings are `<div class="section-title">`, not headings | `index.html:234,247,266,273,281,298`; `pages/privacy.html:81,88,98,108,115,122,129`; `pages/terms.html:87,102,117,143,158,171,190,204,218,232,246,256` | The document outline collapses to three points (h1+h2+h3); AT users cannot jump by heading (WCAG 1.3.1 A, 2.4.6 AA) | **P1** |
 | S7 | Link colour `#007bff` is 3.95:1 against body background, below 4.5:1 | `assets/css/main.css:5` `--link-color:#007bff`, `:154`; computed 3.95:1. Over the 8% blue announcement tint it drops further to **3.58:1** (`:124`). Button hover inverse `#fefefe` on `#007bff` is likewise 3.95:1 (`:272-277`) | WCAG 1.4.3 AA failure; links are even harder to recognise on the light glass background | **P1** |
 | S8 | Zero `:focus` / `:focus-visible` rules; hover states are not mirrored on focus | `grep -c ':focus' assets/css/main.css` = 0; `:272` has only `.product-link a:hover` | Keyboard users never see the inverse state of the "Learn More" button (WCAG 2.4.7 AA); layered Aqua shadows will swallow the focus ring | **P1** |
 | S9 | All 9 product cards use the link text "Learn More", across 9 different targets | `assets/js/main.js:63`; `index.html:229` "Check it out!", `:275` "Visit the graveyard →", `:293` "Read the blog ↗" | WCAG 2.4.4 A is borderline (card context is the only fallback); Shipstry is linked 3 times on one page with 3 anchor texts | **P1** |
 | S10 | Email and copyright **exist only after JS**; the email also appears in cleartext inside JSON-LD, so the obfuscation is entirely void | `index.html:305` `<span id="email-contact"></span>`, `:315` `<p id="copyright"></p>`, `:320` script; `assets/js/main.js:4-8`; but `index.html:96` and `:112` carry cleartext `hi@coryso.com` | Contact details invisible without JS (violates Charter §1 criterion 3); the obfuscation yields nothing | **P1** |
-| S11 | `/pages/*.html` and the clean URLs both return 200 — 4 sets of duplicate content; and on `/pages/graveyard.html` the CSS and the data **both 404** | `_redirects:5-7` uses `200` (a rewrite is not a redirect, so both URLs stay live); `pages/graveyard.html:82` `href="assets/css/main.css"` (no `../`, resolves to `/pages/assets/…` under `/pages/`) vs `pages/privacy-policy.html:70` `href="../assets/css/main.css"` | Duplicate-content dilution, plus one indexable URL that is bare HTML | **P1** |
+| S11 | `/pages/*.html` and the clean URLs both return 200 — 4 sets of duplicate content; and on `/pages/graveyard.html` the CSS and the data **both 404** | `_redirects:5-7` uses `200` (a rewrite is not a redirect, so both URLs stay live); `pages/graveyard.html:82` `href="assets/css/main.css"` (no `../`, resolves to `/pages/assets/…` under `/pages/`) vs `pages/privacy.html:70` `href="../assets/css/main.css"` | Duplicate-content dilution, plus one indexable URL that is bare HTML | **P1** |
 | S12 | `og:image` declares 1200×630, the file is **2400×1200**, 157 KB; one image is shared site-wide, and the graveyard/legal `og:image:alt` quotes the homepage slogan | `index.html:23-29` (`width=1200` / `height=630`); measured `assets/og.png` = 2400×1200, 160 906 B; `pages/graveyard.html:26-29` alt = "Code with care, build with delight" | Declared size contradicts the real aspect ratio (2:1 vs 1.9:1); LinkedIn/X crop the edges; alt does not describe the page | **P1** |
 | S13 | `skillix-icon.png` is actually an **ICO file** with a renamed extension; `urlxcode-icon.png` is 1024×1024 / **754 KB** displayed at 36 px; `attrikit-icon.png` is 4000×4000 = **64 MB** decoded | `xxd -l4 assets/img/skillix-icon.png` = `00000100` (ICO magic); `urlxcode-icon.png` 754.3 KB; `attrikit-icon.png` 4000×4000; display size `assets/css/main.css:219-220` 36×36 | Decode stalls and memory pressure on low-end devices; MIME type does not match content | **P1** |
 | S14 | Favicons/assets all use relative paths, so every one breaks under `/pages/*` | `pages/graveyard.html:56-80` `href="favicon.ico"` etc.; `assets/js/graveyard.js:6` `fetch('assets/data/graveyard.json')` | One URL with two behaviours; unpredictable | **P2** |
-| S15 | Footer navigation differs across three pages, and the order is inconsistent | `index.html:311-314` = Privacy + Terms; `pages/privacy-policy.html` footer = Home + Terms; `pages/terms-of-service.html` footer = Home + Privacy | Fails WCAG 2.2 **3.2.6 Consistent Help (A)** and 3.2.3 (AA) | **P2** |
-| S16 | The brand name is spelled three ways on one site | `index.html:30` `og:site_name` = "Coryso Studio"; `pages/privacy-policy.html:25` = "Coryso LLC"; `pages/terms-of-service.html:25` = "Coryso LLC"; `pages/graveyard.html` has no such tag; `<title>` alternates between `Coryso Studio` / `Coryso LLC` | Entity disambiguation fails; knowledge-panel merging becomes unreliable | **P2** |
+| S15 | Footer navigation differs across three pages, and the order is inconsistent | `index.html:311-314` = Privacy + Terms; `pages/privacy.html` footer = Home + Terms; `pages/terms.html` footer = Home + Privacy | Fails WCAG 2.2 **3.2.6 Consistent Help (A)** and 3.2.3 (AA) | **P2** |
+| S16 | The brand name is spelled three ways on one site | `index.html:30` `og:site_name` = "Coryso Studio"; `pages/privacy.html:25` = "Coryso LLC"; `pages/terms.html:25` = "Coryso LLC"; `pages/graveyard.html` has no such tag; `<title>` alternates between `Coryso Studio` / `Coryso LLC` | Entity disambiguation fails; knowledge-panel merging becomes unreliable | **P2** |
 | S17 | No `404.html`, no `_headers` | `ls 404.html _headers` → neither exists | Soft 404s burn crawl budget; no cache policy (return visits refetch everything) | **P2** |
 | S18 | Zero `prefers-reduced-motion`, plus `transition: all` | `assets/css/main.css:157,269` `transition: all 0.2s`; no `@media (prefers-reduced-motion)` anywhere | Violates Charter §3 "respect reduced-motion"; `transition:all` animates every property | **P2** |
 | S19 | An `h3` follows the only `h2`, but the section itself has no heading; the `slogan` is used as `h2` | `index.html:222-227`: `h1` "Coryso Studio" (brand only, no value proposition) → `h2` slogan → `h3` "🚀 Shipstry" | Outline semantics are misassigned (a slogan is not a section heading); the emoji is read out as "rocket" | **P2** |
@@ -146,7 +146,7 @@ Combined with the JS block in (a), even the second-stage render cannot happen. T
 **(e) hreflang / canonical conflict — no hreflang; the canonicals are themselves correct but do not stop duplication**
 
 - 0 `hreflang` in the whole document (`grep -rn hreflang` returns nothing). The site is single-language with `lang="en"`, so **omitting hreflang is correct today**. The risk is future: Charter §3 permits mixed Chinese/English copy, and the moment a page contains Chinese without `lang="zh-Hans"` and `hreflang`, it violates both 3.1.2 and language-targeting practice.
-- All 4 canonicals are self-referencing absolute URLs (`index.html:53`, `pages/graveyard.html:53`, `pages/privacy-policy.html:41`, `pages/terms-of-service.html:47`) and syntactically correct.
+- All 4 canonicals are self-referencing absolute URLs (`index.html:53`, `pages/graveyard.html:53`, `pages/privacy.html:41`, `pages/terms.html:47`) and syntactically correct.
 - But `_redirects:5-7` uses `200` (an internal rewrite), not `301`. The result is that `/graveyard` and `/pages/graveyard.html` **both return 200**, so a canonical can only suggest and cannot be enforced by a 301. Google crawls `/pages/*.html` as separate URLs and consolidates by canonical afterwards — crawl budget burned for nothing, and with no internal links those URLs still get crawled (not in the sitemap, but historical external links are out of our control).
 - Whether `/index.html` returns 200 needs live verification, see §9 check A-07.
 
@@ -421,7 +421,7 @@ h1  Page not found
 | A2 | The same URL appears at most once per page. When repetition is unavoidable (Dock + card), the anchor text is identical word for word | homepage shipstry.com ×3 with three different labels |
 | A3 | Anchor text must be understandable out of context (spirit of WCAG 2.4.4 A / 2.4.9 AAA) | — |
 | A4 | The product-name anchor goes in an `<a>` inside the `<h3>`; the icon is not linked (it is decorative, `alt=""`) | `main.js:47` alt="Nookmark icon" |
-| A5 | Internal links always use root-relative absolute paths (`/products/`), never `../` | `pages/privacy-policy.html:70` `../assets/css/main.css` |
+| A5 | Internal links always use root-relative absolute paths (`/products/`), never `../` | `pages/privacy.html:70` `../assets/css/main.css` |
 | A6 | External links carry `rel="noopener"`; add `noreferrer` only when origin isolation is required | `graveyard.js:36` uses `noopener`, `main.js:63` uses `noopener noreferrer` — two patterns coexist |
 | A7 | No `target="_blank"` beyond tabnabbing protection: internal links never open a new tab | — |
 
@@ -446,7 +446,7 @@ h1  Page not found
 - **`<title>` priority degrades from right to left.** Mobile SERP truncates at about 580 px (≈60 half-width / ≈30 full-width characters), so the brand goes at the tail and the page subject at the head. The homepage is the only exception (the brand *is* the subject).
 - **`description` must be unique.** When duplicated, Google rewrites it, which is wasted effort. Assert uniqueness at build time.
 - **`canonical` is always absolute, `https`, and word-for-word identical to the sitemap `<loc>`.** Directory URLs carry a trailing slash (`/products/`, `/products/nookmark/`), file URLs do not (`/privacy`, `/terms`, `/graveyard`). **That trailing-slash decision must be locked once, before Phase 2**, see OPEN-1.
-- **`og:site_name` is `Coryso Studio` site-wide** (`Coryso LLC` appears only in legal body text and in the JSON-LD `legalName`). Fix `pages/privacy-policy.html:25`, `pages/terms-of-service.html:25`.
+- **`og:site_name` is `Coryso Studio` site-wide** (`Coryso LLC` appears only in legal body text and in the JSON-LD `legalName`). Fix `pages/privacy.html:25`, `pages/terms.html:25`.
 - **One `og:image` per template, 1200×630, ≤200 KB.** Declared values must equal real pixels. `og:image:alt` describes what that page actually shows.
 - **Keep `twitter:card=summary_large_image`**; keep `twitter:site/creator=@rokcso` (consistent with `sameAs`).
 - **`hreflang`: zero language versions today → emit none.** If Chinese pages appear, every language version must emit `<link rel="alternate" hreflang="en|zh-Hans|x-default">` with mutual self-reference; `og:locale` must stay in sync with `<html lang>`.
@@ -800,36 +800,36 @@ Generation rules (each one assertable):
 /pages/index.html              /                              301
 /pages/                        /                              301
 
-/pages/privacy-policy.html     /privacy-policy                301
-/pages/privacy-policy          /privacy-policy                301
-/pages/terms-of-service.html   /terms-of-service              301
-/pages/terms-of-service        /terms-of-service              301
+/pages/privacy.html     /privacy                301
+/pages/privacy          /privacy                301
+/pages/terms.html   /terms              301
+/pages/terms        /terms              301
 /pages/graveyard.html          /graveyard                     301
 /pages/graveyard               /graveyard                     301
 
 # 2) canonical URL → internal file (200 rewrite, address bar unchanged)
 
-/privacy-policy                /pages/privacy-policy.html     200
-/terms-of-service              /pages/terms-of-service.html   200
+/privacy                /pages/privacy.html     200
+/terms              /pages/terms.html   200
 /graveyard                     /pages/graveyard.html          200
 ```
 
 **Option B (recommended: flatten, no `_redirects`)**
 
 ```
-/privacy-policy.html  →  site root
-/terms-of-service.html →  site root
+/privacy.html  →  site root
+/terms.html →  site root
 /graveyard.html        →  site root
 _redirects deleted
 ```
 
-Cloudflare Pages natively resolves `/privacy-policy` to `/privacy-policy.html`, no rewrite required. **Benefits**: the entire `/pages/x.html` class of 404s and duplicates disappears, `assets/` relative paths stop depending on directory depth, and one `grep` audits every internal link.
+Cloudflare Pages natively resolves `/privacy` to `/privacy.html`, no rewrite required. **Benefits**: the entire `/pages/x.html` class of 404s and duplicates disappears, `assets/` relative paths stop depending on directory depth, and one `grep` audits every internal link.
 
 During migration the old URLs still need 301s (old external links do not vanish overnight):
 
 ```
-/pages/privacy-policy.html    /privacy-policy    301
-/pages/terms-of-service.html  /terms-of-service  301
+/pages/privacy.html    /privacy    301
+/pages/terms.html  /terms  301
 /pages/graveyard.html         /graveyard         301
 /pages/index.html             /                  301
 /pages/                       /                  301
@@ -841,10 +841,10 @@ During migration the old URLs still need 301s (old external links do not vanish 
 |---|---|---|---|
 | `/` | `/` | 200 | unchanged |
 | `/index.html` | `/` | 301 | Pages usually 308s this automatically; measure it (A-07) |
-| `/privacy-policy` | `/privacy-policy` | 200 | unchanged; the source file moves from `pages/` to the root |
-| `/pages/privacy-policy.html` | `/privacy-policy` | **301** | new |
-| `/terms-of-service` | `/terms-of-service` | 200 | same as above |
-| `/pages/terms-of-service.html` | `/terms-of-service` | **301** | new |
+| `/privacy` | `/privacy` | 200 | unchanged; the source file moves from `pages/` to the root |
+| `/pages/privacy.html` | `/privacy` | **301** | new |
+| `/terms` | `/terms` | 200 | same as above |
+| `/pages/terms.html` | `/terms` | **301** | new |
 | `/graveyard` | `/graveyard` | 200 | unchanged |
 | `/pages/graveyard.html` | `/graveyard` | **301** | new |
 | `/pages/` | `/` | **301** | new |

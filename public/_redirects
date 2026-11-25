@@ -4,12 +4,14 @@
 # The site moved from hand-written /pages/*.html files to a built directory
 # structure. Every retired path keeps a single permanent hop.
 
-/pages/privacy-policy.html   /privacy-policy/   301
-/pages/terms-of-service.html /terms-of-service/ 301
+/pages/privacy-policy.html   /privacy/  301
+/pages/terms-of-service.html /terms/    301
 /pages/graveyard.html        /graveyard/        301
 /pages/index.html            /                 301
 
-/privacy-policy              /privacy-policy/   301
-/terms-of-service            /terms-of-service/ 301
+/privacy-policy              /privacy/  301
+/privacy-policy/             /privacy/  301
+/terms-of-service            /terms/    301
+/terms-of-service/           /terms/    301
 /graveyard                   /graveyard/        301
 /products                    /products/         301

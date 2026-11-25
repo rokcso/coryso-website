@@ -547,8 +547,8 @@ The three homepage items (§2 section ④) are final. What follows is the expand
 | `/products/attrikit/` | `AttriKit — self-hosted ad attribution` | 37 | ← `summary` | 151 |
 | `/graveyard/` | `Graveyard — retired Coryso Studio projects` | 42 | `Five projects Coryso Studio built, shipped, and retired: Oregex, Oh My Nav, Z-lib One, Skillix, URLxcode. What each one did and why it stopped.` | 143 |
 | `/studio/` | `Studio — Coryso Studio` | 22 | `A small independent software studio in Sheridan, Wyoming. How we choose what to build, how we finish it, and how to reach the person writing back.` | 146 |
-| `/privacy-policy/` | `Privacy Policy — Coryso Studio` | 30 | `What Coryso Studio collects (nothing), what stays on your device, and where the local data goes if you export it.` | 113 |
-| `/terms-of-service/` | `Terms of Service — Coryso Studio` | 34 | `The terms for using Coryso Studio products: what you may do, what you own, what we do not promise, and how disputes are handled.` | 128 |
+| `/privacy/` | `Privacy Policy — Coryso Studio` | 30 | `What Coryso Studio collects (nothing), what stays on your device, and where the local data goes if you export it.` | 113 |
+| `/terms/` | `Terms of Service — Coryso Studio` | 34 | `The terms for using Coryso Studio products: what you may do, what you own, what we do not promise, and how disputes are handled.` | 128 |
 | `/404` | `Wrong window — Coryso Studio` | 28 | `The page moved or never existed. Every live product is listed here.` | 67 |
 
 **Mandatory items**
@@ -997,7 +997,7 @@ So: **headings tightened + first-line summaries, body sentences untouched.**
 
 ### 13.2 Headings (W2 §5.8: ≤4 words)
 
-**`/privacy-policy/`** — all 7 existing h2s are already ≤4 words, **only one needs tightening**:
+**`/privacy/`** — all 7 existing h2s are already ≤4 words, **only one needs tightening**:
 
 | Current | Final | Why |
 |---|---|---|
@@ -1009,7 +1009,7 @@ So: **headings tightened + first-line summaries, body sentences untouched.**
 | Changes | `Changes` | already compliant |
 | Questions? | `Contact` | **use `Contact` site-wide**; `Questions?` is the only interrogative heading on the site and clashes with the declarative tone of every other heading |
 
-**`/terms-of-service/`** — 12 h2s, **only one over length**:
+**`/terms/`** — 12 h2s, **only one over length**:
 
 | Current | Final |
 |---|---|
@@ -1172,7 +1172,7 @@ Add **one line** under the `h2` and delete nothing. This is pure gain: readers c
 W2 asks for `h1` = "studio name + a one-line category definition"; the demo's `h1` is only `Coryso Studio`, with the definition in the `lede`. **This file adopts the demo** (reasoning in §2 section ②), with SEO handled by `<title>`. If the Lead wants strict compliance with W2, change it to `<h1>Coryso Studio — small software that stays out of the way</h1>` (56 characters) and delete the lede's first sentence — **but that puts three synonymous lines in one window**.
 
 **Conflict 2 · W3 §4.1's canonical form vs the consolidated draft §1.3.**
-The W3 examples are `/privacy`, `/terms`, `/graveyard` (no trailing slash); §1.3 rules for keeping the original slug + trailing slash. **Everything here follows §1.3**: `/privacy-policy/`, `/terms-of-service/`, `/graveyard/`.
+The W3 examples are `/privacy`, `/terms`, `/graveyard` (no trailing slash); §1.3 rules for keeping the original slug + trailing slash. **Everything here follows §1.3**: `/privacy/`, `/terms/`, `/graveyard/`.
 
 **Conflict 3 · W3 §4.1's homepage description formula vs the demo.**
 W3 asks the description to contain "2–3 product category words"; the demo's description only has `small software` and no category words. **This file uses the demo's description** (122 characters, compliant) and puts the category words in §2 section ② option B and in the `/products/` description. If the Lead picks option B, the homepage description should change to the version with category words at the same time.

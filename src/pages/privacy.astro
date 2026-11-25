@@ -1,6 +1,6 @@
 ---
 /**
- * /privacy-policy/ — one window, one document (C1: a legal document is one
+ * /privacy/ — one window, one document (C1: a legal document is one
  * object, not 19 windows). The clause text is the old page's, word for word;
  * only the markup and the heading level changed.
  *
@@ -23,12 +23,12 @@ const jsonLd = graph(
   websiteNode(),
   breadcrumbNode([
     { name: 'Home', path: '/' },
-    { name: 'Privacy Policy', path: '/privacy-policy/' },
+    { name: 'Privacy Policy', path: '/privacy/' },
   ]),
 );
 ---
 
-<Base title={title} description={description} path="/privacy-policy/" jsonLd={jsonLd}>
+<Base title={title} description={description} path="/privacy/" jsonLd={jsonLd}>
   {/* The breadcrumb sits outside .legal so it starts at the same left edge as
       every other page's breadcrumb; only the document keeps the narrow measure. */}
   <nav class="breadcrumb" aria-label="Breadcrumb">

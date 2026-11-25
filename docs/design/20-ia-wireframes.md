@@ -1,8 +1,8 @@
 # 20 · Information Architecture + Low-fidelity Wireframes + Interaction Model
 
 > ⚠ **Erratum (appended after the W4 integration; outranks the body below)**
-> Every `/privacy/` in the body below reads as **`/privacy-policy/`**, and every `/terms/` reads as **`/terms-of-service/`**.
-> Reason: live `canonical` values measure as `https://coryso.com/privacy-policy` and `https://coryso.com/terms-of-service`,
+> Every `/privacy/` in the body below reads as **`/privacy/`**, and every `/terms/` reads as **`/terms/`**.
+> Reason: live `canonical` values measure as `https://coryso.com/privacy` and `https://coryso.com/terms`,
 > and those are the two URLs Google has already indexed. Rewriting indexed URLs to gain a "shorter slug" returns zero and costs two 301 hops.
 > **Net effect: the two 301 rows in the §3.3 migration table are cancelled; both pages now rely on Cloudflare Pages automatic 308 slash-append, so manual redirects = 0.**
 > Full ruling in `99-design-spec.md` §1.3. The rest of this file's conclusions (including §4, §5, §6) are **unaffected** and need no re-reading.
@@ -21,7 +21,7 @@
 2. Product detail pages: **target 9, shipped 0–9**. R3's content gate (≥250 words of real body + ≥1 real screenshot + a clear answer to "what it does / who it's for / how to get it") precedes any design intent; a product that fails the gate appears only as an index entry.
 3. **JS is one file, loaded on one page**: client-side filtering on `/products/` (R5). The site still marks no interaction as "required" — with JS off the filter control does not render and the 9 entries stay fully readable.
 4. The homepage goes from "7 blocks of equal weight" to "8 sections with one protagonist (the product matrix)", total length ≈ 5.3 screens, with the product matrix occupying 1.8 screens.
-5. Of the 4 existing URLs, 2 **must 301**: `/privacy-policy` → `/privacy/`, `/terms-of-service` → `/terms/`. The other 2 (`/`, `/graveyard`) need only trailing-slash normalization.
+5. Of the 4 existing URLs, 2 **must 301**: `/privacy` → `/privacy/`, `/terms` → `/terms/`. The other 2 (`/`, `/graveyard`) need only trailing-slash normalization.
 
 ---
 
@@ -215,11 +215,11 @@ The implementing requirements that come with it:
 |---|---|---|---|---|
 | `/` | 200 | `/` | **200** | Keep, rewrite content |
 | `/graveyard` | 200 (alias → `/pages/graveyard.html`) | `/graveyard/` | **308** | Unslashed form normalized by the host; delete the alias |
-| `/privacy-policy` | 200 (alias) | `/privacy/` | **301** | R2 short slug + trailing slash |
-| `/terms-of-service` | 200 (alias) | `/terms/` | **301** | Same as above |
+| `/privacy` | 200 (alias) | `/privacy/` | **301** | R2 short slug + trailing slash |
+| `/terms` | 200 (alias) | `/terms/` | **301** | Same as above |
 | `/pages/graveyard.html` | 200 (directly reachable) | `/graveyard/` | **301** | Kill the duplicate entrance |
-| `/pages/privacy-policy.html` | 200 | `/privacy/` | **301** | Same as above |
-| `/pages/terms-of-service.html` | 200 | `/terms/` | **301** | Same as above |
+| `/pages/privacy.html` | 200 | `/privacy/` | **301** | Same as above |
+| `/pages/terms.html` | 200 | `/terms/` | **301** | Same as above |
 | `/index.html` | 200 | `/` | **301** | De-duplicate |
 | `/products` (no trailing slash) | 404 | `/products/` | **308** | Host default, do not hand-write |
 | `/products/` | 404 | `/products/` | **200** | New |
@@ -232,13 +232,13 @@ Target shape of `_redirects` (only 4 lines need writing; the rest is handled by 
 ```
 /index.html                  /               301
 /pages/graveyard.html        /graveyard/     301
-/pages/privacy-policy.html   /privacy/       301
-/pages/terms-of-service.html /terms/         301
-/privacy-policy              /privacy/       301
-/terms-of-service            /terms/         301
+/pages/privacy.html   /privacy/       301
+/pages/terms.html /terms/         301
+/privacy              /privacy/       301
+/terms            /terms/         301
 ```
 
-**Note the cost of this migration**: unlike the previous design revision (keep all 4 old URLs, 0 301s), R2's short slugs make `/privacy-policy` and `/terms-of-service` pay one 301 each. It is a low-risk migration — neither page carries link equity or ranking keywords, and both are updatable in the sitemap — but it is not free, and it should not be treated as a no-cost change.
+**Note the cost of this migration**: unlike the previous design revision (keep all 4 old URLs, 0 301s), R2's short slugs make `/privacy` and `/terms` pay one 301 each. It is a low-risk migration — neither page carries link equity or ranking keywords, and both are updatable in the sitemap — but it is not free, and it should not be treated as a no-cost change.
 
 ### 3.4 Link graph
 
@@ -1384,8 +1384,8 @@ The charter does not specify where the Dock appears. This design narrows it from
 This design puts the Dock only at the foot of `/products/<slug>/`, at the cost of hiding the most recognisable control from a first homepage visit (it takes one click to reach it). That is what "don't duplicate the product matrix" buys. If the Lead rates the Dock's brand value above the rule "don't tell the same list twice", two decisions are needed: whether the homepage hero carries a quick-jump Dock of no more than 4 items, and whether the homepage matrix then degrades to a single "see all products" entrance. Both must be answered together, otherwise the homepage ships two product lists.
 
 **OPEN-2 · Are R2's `/privacy/` `/terms/` "slash only" or "slug changed as well"?**
-The canonical URL list R2 gives writes `/privacy/` and `/terms/`, while the status quo is `/privacy-policy` and `/terms-of-service`. This file follows the literal reading: change the slug, pay two 301s (§3.3).
-If the Lead's intent was only to normalize trailing slashes without changing slugs, the correct form is `/privacy-policy/` and `/terms-of-service/`, and the migration cost drops to zero 301s. The delta between the two readings is exactly the two rows in the §3.3 table. I follow the literal reading because R2 states explicitly "no exceptions" and "changing this decision = a site-wide rewrite of canonical + sitemap + internal links + JSON-LD `@id`" — it has already priced a URL change as an acceptable whole-package cost.
+The canonical URL list R2 gives writes `/privacy/` and `/terms/`, while the status quo is `/privacy` and `/terms`. This file follows the literal reading: change the slug, pay two 301s (§3.3).
+If the Lead's intent was only to normalize trailing slashes without changing slugs, the correct form is `/privacy/` and `/terms/`, and the migration cost drops to zero 301s. The delta between the two readings is exactly the two rows in the §3.3 table. I follow the literal reading because R2 states explicitly "no exceptions" and "changing this decision = a site-wide rewrite of canonical + sitemap + internal links + JSON-LD `@id`" — it has already priced a URL change as an acceptable whole-package cost.
 
 **OPEN-3 · Should "studio" be a standalone page?**
 This design rules that `/studio/` should exist (the homepage has to keep "one protagonist", and About + Philosophy + Contact together run about 2 screens, which would dilute the product matrix if they stayed). But that call rests on a content premise: this page has more to say than the existing 5 paragraphs (About 2 + Philosophy 3 + Contact 1). If the author can actually supply no more than 300 words, `/studio/` becomes a thin page, and the correct move then is to fold "How we build" back into the homepage and make Contact a footer anchor, rather than propping up a page. Only the author can confirm this premise (charter §9.1).

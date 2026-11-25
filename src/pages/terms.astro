@@ -1,6 +1,6 @@
 ---
 /**
- * /terms-of-service/ — one window, one document (C1). The clause text is the
+ * /terms/ — one window, one document (C1). The clause text is the
  * old page's, word for word; only the markup and the heading level changed.
  *
  * The only edits are mechanical: the section titles became <h2>, the address
@@ -23,12 +23,12 @@ const jsonLd = graph(
   websiteNode(),
   breadcrumbNode([
     { name: 'Home', path: '/' },
-    { name: 'Terms of Service', path: '/terms-of-service/' },
+    { name: 'Terms of Service', path: '/terms/' },
   ]),
 );
 ---
 
-<Base title={title} description={description} path="/terms-of-service/" jsonLd={jsonLd}>
+<Base title={title} description={description} path="/terms/" jsonLd={jsonLd}>
   {/* The breadcrumb sits outside .legal so it starts at the same left edge as
       every other page's breadcrumb; only the document keeps the narrow measure. */}
   <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -85,7 +85,7 @@ const jsonLd = graph(
 
         <h2 id="your-data-and-privacy">Your Data and Privacy</h2>
         <p>
-          We take privacy seriously. Please read our <a href="/privacy-policy/">Privacy Policy</a> to
+          We take privacy seriously. Please read our <a href="/privacy/">Privacy Policy</a> to
           understand how we handle data (spoiler: we collect as little as possible).
         </p>
         <p>
