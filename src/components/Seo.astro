@@ -25,8 +25,12 @@ const ogImage = new URL('/assets/og.png', site.url).toString();
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex" />}
+{/*
+  A noindex page has no canonical. Pointing one at a URL that does not correspond
+  to a file on disk (the 404 lives at /404.html, not /404/) tells crawlers about
+  a page that does not exist.
+*/}
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonical} />

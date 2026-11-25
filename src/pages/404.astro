@@ -27,7 +27,7 @@ const title = 'Page not found — Coryso Studio';
 const description = 'No page was ever written at this address. The plot is marked and the record is kept.';
 ---
 
-<Base title={title} description={description} path="/404/" noindex>
+<Base title={title} description={description} path="/404.html" noindex>
   {/* Raw markup, because the build strips ordinary comments: this one ships. */}
   <Fragment set:html="<!-- Plot 404. Reserved, never filled. -->" />
   <Window title="Page not found">
