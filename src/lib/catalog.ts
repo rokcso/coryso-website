@@ -116,11 +116,110 @@ export function iconSrc(product: Product): string | null {
   return `/icons/${base}.webp`;
 }
 
-/** Deterministic hue for the monogram fallback: no asset, no emoji, no drift. */
+/* ---- monogram -----------------------------------------------------------
+   The fallback for a product with no icon asset: one letter on a hashed hue.
+
+   The hue is a hash; the paint is not. Two rules, and both are enforced:
+
+   1. The hue is clamped to 202–266 (blue → indigo → violet) instead of the
+      whole circle. A hash that lands on a yellow produced a tile whose top
+      stop measured 1.9:1 against its own white letter — a colour no contrast
+      gate would pass if a person had chosen it, and this gate is hard. The
+      hash now only decides *which* passing hue a name gets, never whether it
+      passes. It is also the honest palette: this system has no yellow in it.
+
+   2. The three stops live here rather than in aqua.css, so the gate below
+      measures the paint the browser actually receives instead of a copy of it
+      in another file waiting to drift.
+   ------------------------------------------------------------------------- */
+export const MONOGRAM_HUE = { min: 202, max: 266 } as const;
+
+/** Top → bottom. Dark enough that the white letter clears 4.5:1 at every stop. */
+export const MONOGRAM_RAMP = [
+  { s: 44, l: 38 },
+  { s: 48, l: 30 },
+  { s: 52, l: 24 },
+] as const;
+
+/** 17px bold is normal text, so the letter is held to the small-text floor. */
+const MONOGRAM_MIN_CONTRAST = 4.5;
+
+function hslToRgb(hue: number, s: number, l: number): [number, number, number] {
+  const sat = s / 100;
+  const lit = l / 100;
+  const chroma = (1 - Math.abs(2 * lit - 1)) * sat;
+  const second = chroma * (1 - Math.abs(((hue / 60) % 2) - 1));
+  const base = lit - chroma / 2;
+  const [r, g, b] =
+    hue < 60
+      ? [chroma, second, 0]
+      : hue < 120
+        ? [second, chroma, 0]
+        : hue < 180
+          ? [0, chroma, second]
+          : hue < 240
+            ? [0, second, chroma]
+            : hue < 300
+              ? [second, 0, chroma]
+              : [chroma, 0, second];
+  return [(r + base) * 255, (g + base) * 255, (b + base) * 255];
+}
+
+function luminance([r, g, b]: [number, number, number]): number {
+  const channel = (value: number) => {
+    const v = value / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+/** Contrast of white against a colour — the letter is always white. */
+function contrastOnWhite(rgb: [number, number, number]): number {
+  return 1.05 / (luminance(rgb) + 0.05);
+}
+
+/**
+ * Sweeps the whole clamped band, not just today's nine products, so a product
+ * added later cannot ship an unreadable icon: every hue the hash can reach is
+ * already measured here.
+ */
+function assertMonogramContrast(): void {
+  let worst = { hue: 0, stop: 0, ratio: Number.POSITIVE_INFINITY };
+  for (let hue = MONOGRAM_HUE.min; hue <= MONOGRAM_HUE.max; hue++) {
+    MONOGRAM_RAMP.forEach(({ s, l }, stop) => {
+      const ratio = contrastOnWhite(hslToRgb(hue, s, l));
+      if (ratio < worst.ratio) worst = { hue, stop, ratio };
+    });
+  }
+  if (worst.ratio < MONOGRAM_MIN_CONTRAST) {
+    const { s, l } = MONOGRAM_RAMP[worst.stop];
+    throw new Error(
+      'monogram ramp fails contrast —— build stopped:\n' +
+        `  · hsl(${worst.hue} ${s}% ${l}%) is ${worst.ratio.toFixed(2)}:1 against the white letter; ` +
+        `the floor is ${MONOGRAM_MIN_CONTRAST}:1`,
+    );
+  }
+}
+
+assertMonogramContrast();
+
 export function monogramHue(name: string): number {
   let hash = 0;
   for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) % 360;
-  return hash;
+  const span = MONOGRAM_HUE.max - MONOGRAM_HUE.min + 1;
+  return MONOGRAM_HUE.min + (hash % span);
+}
+
+/** The tile's fill, handed to CSS as a custom property by ProductIcon. */
+export function monogramFill(name: string): string {
+  const hue = monogramHue(name);
+  const [top, mid, bottom] = MONOGRAM_RAMP.map(({ s, l }) => `hsl(${hue} ${s}% ${l}%)`);
+  return `linear-gradient(to bottom, ${top} 0%, ${mid} 50%, ${bottom} 100%)`;
+}
+
+/** The tile's border: a darker step of the same hue. */
+export function monogramEdge(name: string): string {
+  return `hsl(${monogramHue(name)} 44% 26%)`;
 }
 
 export function monogramLetter(name: string): string {

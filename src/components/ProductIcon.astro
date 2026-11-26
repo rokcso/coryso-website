@@ -10,7 +10,7 @@
  * between Apple, Windows and Android, which breaks the "identical everywhere"
  * rule the rest of the design holds to.
  */
-import { monogramHue, monogramLetter, iconSrc } from '../lib/catalog';
+import { monogramFill, monogramEdge, monogramLetter, iconSrc } from '../lib/catalog';
 import type { Product } from '../lib/catalog';
 
 export interface Props {
@@ -21,10 +21,12 @@ export interface Props {
 
 const { product, variant = 'tile', loading = 'lazy' } = Astro.props;
 const src = iconSrc(product);
-const hue = monogramHue(product.name);
 const letter = monogramLetter(product.name);
 
-const monogramStyle = `--h:${hue}`;
+/* The fill and its edge come from the module that also holds the contrast
+   gate, so the colour a reader sees and the colour the build measured cannot
+   be two different things. */
+const monogramStyle = `--mono-fill:${monogramFill(product.name)};--mono-edge:${monogramEdge(product.name)}`;
 ---
 
 {

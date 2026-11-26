@@ -14,8 +14,10 @@
    unless it is told otherwise — and that value is banned across this system. */
 .plot .grave .name{line-height:20px}
 
-/* The cross-reference to the five plots that did get a name. */
-.plot .more-link{margin:22px 0 0;font-size:var(--aq-t-ui);font-weight:700}
+/* The cross-reference to the five plots that did get a name. Regular weight,
+   because the two buttons above it are the actions on this page and a third
+   bold link beside them read as a third action to choose between. */
+.plot .more-link{margin:22px 0 0;font-size:var(--aq-t-ui);font-weight:400}
 
 /* Shown only when the browser has no scripting, which is the point of it. */
 .plot .no-script{margin:10px 0 0;font-size:var(--aq-t-meta);color:var(--aq-text-tertiary)}
