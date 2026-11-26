@@ -1,6 +1,20 @@
 ---
 /** Site footer: three columns plus the legal strip. */
-import { site, products, graves } from '../lib/catalog';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { siteFor, products, graves } from '../lib/catalog';
+import { pathFor } from '../i18n/paths';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/config';
+
+export interface Props {
+  locale: Locale;
+  /** Forwarded to the language switch: only the 404 needs it. */
+  alternatePath?: string;
+}
+
+const { locale, alternatePath } = Astro.props;
+const t = ui[locale];
+const site = siteFor(locale);
 ---
 
 <footer>
@@ -8,28 +22,29 @@ import { site, products, graves } from '../lib/catalog';
     <div class="foot-grid">
       <div>
         <h3>{site.name}</h3>
-        <p>An independent studio making small software in {site.city}.</p>
+        <p>{t.footer.strip(site.city)}</p>
+        <LanguageSwitch locale={locale} alternatePath={alternatePath} />
       </div>
       <div>
-        <h3>Products</h3>
-        <a href="/products/">All {products.length} products</a>
-        <a href="/graveyard/">Graveyard ({graves.length})</a>
-        <a href="/studio/">Studio</a>
+        <h3>{t.footer.products}</h3>
+        <a href={pathFor(locale, '/products/')}>{t.footer.allProducts(products.length)}</a>
+        <a href={pathFor(locale, '/graveyard/')}>{t.footer.graveyard(graves.length)}</a>
+        <a href={pathFor(locale, '/studio/')}>{t.footer.studio}</a>
       </div>
       <div>
-        <h3>Elsewhere</h3>
-        <a href="https://rokcso.com" target="_blank" rel="noopener noreferrer">Blog</a>
+        <h3>{t.footer.elsewhere}</h3>
+        <a href="https://rokcso.com" target="_blank" rel="noopener noreferrer">{t.footer.blog}</a>
         <a href="https://github.com/rokcso" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://x.com/rokcso" target="_blank" rel="noopener noreferrer">X</a>
       </div>
     </div>
 
     <div class="foot-legal">
-      <span>Copyright &copy; 2024&ndash;{new Date().getFullYear()}, {site.legalName}. All rights reserved.</span>
+      <span>{t.footer.copyright('2024', new Date().getFullYear(), site.legalName)}</span>
       <span>
-        <a href="/privacy/">Privacy Policy</a>
+        <a href={pathFor(locale, '/privacy/')}>{t.footer.privacy}</a>
         &middot;
-        <a href="/terms/">Terms of Service</a>
+        <a href={pathFor(locale, '/terms/')}>{t.footer.terms}</a>
       </span>
     </div>
   </div>

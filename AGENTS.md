@@ -7,8 +7,8 @@ overview; this file holds the conventions, the enforced rules and the gotchas.
 
 The marketing site for Coryso Studio, a small independent software studio:
 a home page, a product hub, one page per live product, a graveyard, a studio
-page, two legal pages and a 404 — sixteen pages today, but the count is derived
-from the data, never hard-coded.
+page, two legal pages and a 404 — thirty-one pages today in two languages, but
+the count is derived from the data, never hard-coded.
 
 The visual language is a deliberate tribute to Apple's Aqua era: pinstripes, gel
 buttons, window chrome, navy panel headers. It is a 2007-era web page, **not** a
@@ -16,7 +16,16 @@ simulated desktop. Read `docs/design/99-design-spec.md` before changing anything
 visual; its §1 ruling table beats every other document and every later instinct.
 
 **Everything in this repository is written in English** — comments, documentation
-and commit messages.
+and commit messages. That rule is about the repository, not the product: the site
+itself ships in English and in Chinese, and the Chinese lives in data and string
+tables with a `<locale>` in the filename. Never write Chinese in a comment.
+
+### Two languages
+
+English is at `/`, Chinese under `/zh/`. One template per page lives in
+`src/views/`; `src/pages/` and `src/pages/zh/` are four-line route files that
+render it with a `locale` prop. Anything that writes a URL, a label or a date
+takes a `locale`. `docs/design/70-i18n.md` is the whole model.
 
 ## Commands
 
@@ -38,16 +47,23 @@ it fails the build on a malformed asset. Never run `astro build` directly.
 ```
 src/
   data/products.json      9 product records — the only place product facts live
+  data/products.zh.json   their Chinese text, keyed by slug (prose only)
   data/graveyard.json     5 retired projects
+  data/graveyard.zh.json  their Chinese text, keyed by name
+  i18n/config.ts          the locale list, lang/hreflang/og tags
+  i18n/paths.ts           pathFor() — the only way to build an internal URL
+  i18n/ui.ts              every label, in both languages
+  i18n/legal.ts           the privacy policy and the terms, in both languages
   lib/catalog.ts          Zod schema + derived helpers (icons, monograms, site)
   lib/jsonld.ts           structured data builders, one @graph per page
   lib/nav.ts              primary navigation, single source
-  lib/voice.ts            the studio's own copy, rendered on two pages
-  lib/format.ts           date and number formatting
+  lib/voice.ts            the studio's own copy, per language
+  lib/format.ts           date formatting, per language
   styles/aqua.css         the whole design system: tokens, materials, components
-  components/             Window, TabBar, GelButton, ProductIcon, ProductCard, ...
+  components/             Window, TabBar, LanguageSwitch, GelButton, ...
+  views/                  one template per page, rendered once per language
   layouts/Base.astro      head, header, footer
-  pages/                  routes
+  pages/                  routes: English at the root, Chinese under /zh/
 scripts/icons.mjs         asset pipeline (runs before every build)
 public/                   _redirects, _headers, robots.txt, favicons
 docs/design/              the design and decision record
@@ -60,17 +76,30 @@ and JSON-LD node. There is exactly one description field, `summary`: it feeds th
 visible text, the meta description and the structured data, so the three cannot
 drift apart. `src/lib/catalog.ts` fails the build when a record is invalid, when
 two products share a summary, or when two products share feature text (shared text
-is boilerplate, not a fact).
+is boilerplate, not a fact). Every one of those rules runs per language, and the
+build also fails when a product is translated in one language and not the other,
+or when the two versions list a different number of features.
 
 ## Rules that are enforced, not suggested
 
 - **No client JavaScript** except the product filter: ~600 bytes, inlined, only on
-  `/products/`, and progressive — every entry stays visible and the count stays
-  correct with JS disabled.
+  `/products/` and `/zh/products/`, and progressive — every entry stays visible
+  and the count stays correct with JS disabled. The script holds no prose: its
+  two strings arrive as `data-count-*` attributes, formatted for the page.
 - **No `client:*` directives**, no UI framework integrations, no view transitions.
+- **No hardcoded internal URLs.** Every in-site link goes through
+  `pathFor(locale, '/products/')`, including breadcrumbs and JSON-LD. A literal
+  `href="/zh/…"` has no English twin; a literal `href="/products/…"` drops a
+  Chinese reader back into English.
+- **No per-language branch in a template.** A `locale === 'zh' ? … : …` in a view
+  means a string escaped the string table. The two versions are the same
+  component, and that is the property that keeps them identical.
 - **No webfonts.** The stack is `Lucida Grande, Lucida Sans Unicode, Tahoma,
-  Segoe UI`. Layout must not depend on font metrics: no `line-height: normal`,
-  controls carry absolute px line-height and a `min-height`.
+  Segoe UI` followed by the system CJK faces (PingFang SC, Hiragino Sans GB,
+  Microsoft YaHei, Noto Sans CJK SC). Layout must not depend on font metrics: no
+  `line-height: normal`, controls carry absolute px line-height and a `min-height`.
+  Chinese letter-spacing is 0 — see the `:lang(zh)` block in `aqua.css` and
+  `70-i18n.md` §4.
 - **No emoji as icons.** A product without an icon asset gets a deterministic
   monogram tile with a hue hashed from its name (two products currently rely on
   this). The 🌻 in a graveyard epitaph is prose punctuation, not an icon.
@@ -105,14 +134,19 @@ without a path, in `products.json`.
 1. Add the icon to `src/assets/icons/` (SVG preferred; PNG must be a real PNG).
 2. Add the record to `src/data/products.json`. Every field is validated; `summary`
    must be 120–155 characters because it becomes the meta description.
-3. Write `features` as three distinct facts. Do not reuse a sentence from another
-   product — the build rejects it.
-4. Run `pnpm build`. The product page, the hub entry, the JSON-LD and the sitemap
-   entry are all generated; no other file needs editing.
+3. Add the Chinese text to `src/data/products.zh.json`, keyed by the same slug:
+   `tagline`, `summary` (45–90 characters), `features` (the same number as the
+   English record), `metaTitle`, `cta`. Facts — slug, name, url, icon, launch
+   month, kind, platform — are *not* repeated there; they have one source.
+4. Write `features` as three distinct facts. Do not reuse a sentence from another
+   product — the build rejects it, in either language.
+5. Run `pnpm build`. The product page, the hub entry, the JSON-LD and the sitemap
+   entry are all generated, in both languages; no other file needs editing.
 
-Retiring a product: set `status: "retired"`, or move it to `graveyard.json` and
-delete the entry. The nav counts, the home page, the header ribbon and the hub all
-read from the data.
+Retiring a product: set `status: "retired"`, or move it to `graveyard.json` (and
+its Chinese text to `graveyard.zh.json`, keyed by project name) and delete the
+entry. The nav counts, the home page, the notice block and the hub all read from
+the data.
 
 ## Deployment
 
@@ -143,6 +177,7 @@ an immortal cache that would pin a stale icon in every returning browser.
 | `61-hig-principles.md` | research: the interface rules Apple actually published |
 | `62-web-translation.md` | research: how Apple put Aqua on the web, 2001–2007 |
 | `63-ui-pass.md` | the layout/material doctrine pass, and what it superseded |
+| `70-i18n.md` | **the two languages**: URL shape, the gates, the typography fixes |
 | `99-design-spec.md` | **start here** — rulings, component placement, build order, gates |
 
 `60`–`63` are research records, not specifications: they change no token and no

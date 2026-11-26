@@ -1,0 +1,111 @@
+---
+/**
+ * /products/ — the hub, in either language.
+ *
+ * The filter's two live strings are handed to the script as data attributes
+ * rather than baked into it: one script, two languages, and the Chinese count
+ * ("9 款中显示 3 款") is composed by the string table, not by the script. The
+ * templates carry `{shown}` and `{total}`; the script only substitutes.
+ */
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import ProductIcon from '../components/ProductIcon.astro';
+import { siteFor, liveProductsFor } from '../lib/catalog';
+import { graph, organizationNode, websiteNode, itemListNode, breadcrumbNode } from '../lib/jsonld';
+import { pathFor } from '../i18n/paths';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/config';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const site = siteFor(locale);
+const live = liveProductsFor(locale);
+
+const title = t.products.metaTitle(live.length, site.name);
+const description = t.products.meta;
+
+const jsonLd = graph(
+  organizationNode(locale),
+  websiteNode(locale),
+  breadcrumbNode(
+    [
+      { name: t.homeCrumb, path: '/' },
+      { name: t.products.title, path: '/products/' },
+    ],
+    locale,
+  ),
+  itemListNode(locale),
+);
+---
+
+<Base locale={locale} title={title} description={description} path="/products/" jsonLd={jsonLd}>
+  <nav class="breadcrumb" aria-label={t.breadcrumb}>
+    <a href={pathFor(locale, '/')}>{t.homeCrumb}</a>
+    <span class="sep" aria-hidden="true">&rsaquo;</span>
+    <span aria-current="page">{t.products.title}</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>{t.products.title}</h1>
+    <p class="lede">{t.products.lede(live.length)}</p>
+  </div>
+
+  {/* No title-bar count: the filter’s own live count sits two lines below it
+      inside this same window, and two counters showing one number is the kind
+      of repetition a reader has to resolve rather than read. */}
+  <Window title={t.products.windowTitle}>
+    <form
+      class="filterbar"
+      data-filter
+      data-count-all={t.products.count(live.length)}
+      data-count-some={t.products.countSome}
+      role="search"
+    >
+      <label for="product-filter">{t.products.filter}</label>
+      <input
+        id="product-filter"
+        type="search"
+        name="q"
+        placeholder={t.products.filterPlaceholder}
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <span class="count" data-filter-count aria-live="polite">{t.products.count(live.length)}</span>
+    </form>
+
+    <div class="index-list">
+      {
+        live.map((product) => (
+          <article
+            class="entry"
+            data-entry
+            data-search={`${product.name} ${product.tagline} ${product.summary} ${product.kind} ${product.operatingSystem}`}
+          >
+            <div class="entry__top">
+              <ProductIcon product={product} />
+              <h2>
+                <a href={pathFor(locale, `/products/${product.slug}/`)}>{product.name}</a>
+              </h2>
+            </div>
+            <div class="entry__body">
+              <p>{product.summary}</p>
+              <a class="go" href={product.url} target="_blank" rel="noopener noreferrer">
+                {product.cta}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="empty" data-filter-empty hidden>{t.products.empty}</p>
+  </Window>
+</Base>
+
+<script>
+  import '../scripts/filter.ts';
+</script>

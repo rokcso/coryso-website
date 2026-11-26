@@ -1,0 +1,86 @@
+---
+/**
+ * /privacy/ and /terms/ — one window, one document (C1: a legal document is one
+ * object, not 19 windows). The clause text is the old page's, word for word, in
+ * English; only the markup and the heading level changed.
+ *
+ * One template serves both documents and both languages, because the shape of a
+ * legal page is not a per-document or per-language decision. The blocks come
+ * from `i18n/legal.ts`; the two placeholders in that text are substituted here,
+ * so the studio's address is written once and the privacy link is always the
+ * localized one.
+ */
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import { site } from '../lib/catalog';
+import { legal } from '../i18n/legal';
+import { graph, organizationNode, websiteNode, breadcrumbNode } from '../lib/jsonld';
+import { pathFor } from '../i18n/paths';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/config';
+import '../styles/pages.css';
+
+export interface Props {
+  locale: Locale;
+  kind: 'privacy' | 'terms';
+}
+
+const { locale, kind } = Astro.props;
+const t = ui[locale];
+const doc = legal[locale][kind];
+const path = kind === 'privacy' ? '/privacy/' : '/terms/';
+
+const title = `${doc.title} — ${site.name}`;
+
+/** Substitution happens once, here, for every clause that needs it. */
+const fill = (html: string) =>
+  html
+    .replaceAll('{{email}}', site.email)
+    .replaceAll('{{privacy}}', pathFor(locale, '/privacy/'));
+
+const jsonLd = graph(
+  organizationNode(locale),
+  websiteNode(locale),
+  breadcrumbNode(
+    [
+      { name: t.homeCrumb, path: '/' },
+      { name: doc.crumb, path },
+    ],
+    locale,
+  ),
+);
+---
+
+<Base locale={locale} title={title} description={doc.description} path={path} jsonLd={jsonLd}>
+  {/* The breadcrumb sits outside .legal so it starts at the same left edge as
+      every other page’s breadcrumb; only the document keeps the narrow measure. */}
+  <nav class="breadcrumb" aria-label={t.breadcrumb}>
+    <a href={pathFor(locale, '/')}>{t.homeCrumb}</a>
+    <span class="sep" aria-hidden="true">&rsaquo;</span>
+    <span aria-current="page">{doc.crumb}</span>
+  </nav>
+
+  <div class="legal">
+    <div class="page-head">
+      <h1>{doc.title}</h1>
+    </div>
+
+    <Window title={t.legal.document} titleTag="none">
+      <div class="prose">
+        <span class="updated">
+          {t.legal.updated} <time datetime={doc.updated.iso}>{doc.updated.label}</time>
+        </span>
+
+        {
+          doc.blocks.map((block) =>
+            block.kind === 'h2' ? (
+              <h2 id={block.id}>{block.text}</h2>
+            ) : (
+              <p set:html={fill(block.html)} />
+            ),
+          )
+        }
+      </div>
+    </Window>
+  </div>
+</Base>

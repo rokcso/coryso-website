@@ -1,0 +1,56 @@
+---
+/**
+ * The language switch.
+ *
+ * Two real links, no JavaScript, no cookie: the Chinese page and the English
+ * page are two files, and switching is navigation. The alternative — rewriting
+ * the page in place from a language pack — would have needed a client script
+ * for every string on the page, put three languages into one URL, and given
+ * search engines one page to index instead of two.
+ *
+ * Each label is written in its own language and tagged `lang`, so a screen
+ * reader under an English voice pronounces 中文 in Chinese instead of spelling
+ * out an English approximation. The current language keeps `aria-current`, so
+ * the pair announces as "current page" rather than as two identical choices.
+ */
+import { HREFLANG, LOCALES, otherLocale, type Locale } from '../i18n/config';
+import { pathFor, stripLocale } from '../i18n/paths';
+import { ui } from '../i18n/ui';
+
+export interface Props {
+  locale: Locale;
+  /**
+   * Where the other language's version of this page lives, when it is not the
+   * same path with a prefix. Only the 404 uses it: an error page has no twin,
+   * and the path it was served from (`/404/`) is not a page, so a two-state
+   * switch would have had to invent a link back to itself. One link to the
+   * other language's home is the only honest option.
+   */
+  alternatePath?: string;
+}
+
+const { locale, alternatePath } = Astro.props;
+/** Whatever page the reader is on, without the prefix: `/products/outlast-ing/`. */
+const here = stripLocale(Astro.url.pathname);
+
+/** The segments this control offers: the pair, or the single way out. */
+const links = alternatePath
+  ? [{ code: otherLocale(locale), href: alternatePath, current: false }]
+  : LOCALES.map((code) => ({ code, href: pathFor(code, here), current: code === locale }));
+---
+
+<nav class="langs" aria-label={ui[locale].language}>
+  {
+    links.map((link) => (
+      <a
+        href={link.href}
+        hreflang={HREFLANG[link.code]}
+        lang={HREFLANG[link.code]}
+        aria-current={link.current ? 'true' : undefined}
+        title={ui[link.code].localeLabel}
+      >
+        {ui[link.code].localeName}
+      </a>
+    ))
+  }
+</nav>

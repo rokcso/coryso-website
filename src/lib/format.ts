@@ -1,37 +1,23 @@
-/** Small formatting helpers shared by templates. */
+/**
+ * Small formatting helpers shared by templates.
+ *
+ * Only date formatting lives here now. The two prose helpers that used to sit
+ * beside it — spelled-out numbers and `capFirst` — are gone: with the labels
+ * moved into the string table (`i18n/ui.ts`), status words arrive capitalised
+ * already, and a spelled number was English-only by construction (Chinese has
+ * no case to fix and its counted nouns need a classifier, not a prefix).
+ */
+import type { Locale } from '../i18n/config';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-/** '2026-08' → 'August 2026'. */
-export function formatMonth(value: string): string {
+/** '2026-08' → 'August 2026' · '2026 年 8 月'. */
+export function formatMonth(value: string, locale: Locale): string {
   const [year, month] = value.split('-');
   const index = Number(month) - 1;
   if (!MONTHS[index]) return value;
-  return `${MONTHS[index]} ${year}`;
-}
-
-/** '2026-08' → 'Aug 2026'. Used where space is tight. */
-export function formatMonthShort(value: string): string {
-  const [year, month] = value.split('-');
-  const index = Number(month) - 1;
-  if (!MONTHS[index]) return value;
-  return `${MONTHS[index].slice(0, 3)} ${year}`;
-}
-
-const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-
-/**
- * Prose spells small numbers, status lines keep digits. "Nine of them are
- * running" reads like a sentence; "9 live" reads like a readout.
- */
-export function spellNumber(value: number): string {
-  return WORDS[value] ?? String(value);
-}
-
-/** Upper-cases the first character. Used where a spelled number opens a sentence. */
-export function capFirst(value: string): string {
-  return value.charAt(0).toUpperCase() + value.slice(1);
+  return locale === 'zh' ? `${year} 年 ${Number(month)} 月` : `${MONTHS[index]} ${year}`;
 }

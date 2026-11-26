@@ -1,0 +1,153 @@
+---
+/**
+ * Home page. One template, rendered once per language.
+ *
+ * Everything a reader sees is either a fact from the data files (already in the
+ * page's language) or a string from `ui.ts`. There is no per-language branch in
+ * this file, which is the property that keeps the two versions identical in
+ * structure: they cannot differ, because they are the same component.
+ */
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import GelButton from '../components/GelButton.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Sunflower from '../components/Sunflower.astro';
+import '../styles/pages.css';
+import { siteFor, liveProductsFor, gravesFor, newestProductFor } from '../lib/catalog';
+import { voiceFor } from '../lib/voice';
+import { formatMonth } from '../lib/format';
+import { graph, organizationNode, websiteNode, itemListNode } from '../lib/jsonld';
+import { pathFor } from '../i18n/paths';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/config';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const site = siteFor(locale);
+const voice = voiceFor(locale);
+const live = liveProductsFor(locale);
+const graves = gravesFor(locale);
+const newest = newestProductFor(locale);
+
+/* `.toLowerCase()` is what the English title has always done: the positioning
+   line is a descriptor, not a headline. It is a no-op on Chinese, so the same
+   expression serves both. */
+const title = `${site.name} — ${site.positioning.toLowerCase()}`;
+const description = t.home.meta(site.city, live.length, graves.length, site.positioning);
+
+const jsonLd = graph(organizationNode(locale), websiteNode(locale), itemListNode(locale));
+const teaser = graves.slice(0, 3);
+---
+
+<Base locale={locale} title={title} description={description} path="/" jsonLd={jsonLd}>
+  <!-- 1 · identity. The Aqua materials debut here. -->
+  <div class="identity">
+    <Window title={t.home.aboutTitle} count={t.home.est(site.founded)} class="identity__window">
+      <h1>Coryso Studio</h1>
+      <p class="slogan">{voice.slogan}</p>
+      <p class="lede">{voice.about[0]}</p>
+      <p class="facts">{t.home.facts(site.founded, site.city)}</p>
+      <div class="actions">
+        <GelButton href={pathFor(locale, '/products/')}>{t.home.browseAll}</GelButton>
+        <GelButton href={pathFor(locale, '/studio/')} variant="secondary">{t.home.philosophy}</GelButton>
+      </div>
+    </Window>
+  </div>
+
+  <!-- 2 · notice. What the studio is pointing at right now. This was the
+       header ribbon; it is a block here because the header is navigation and an
+       announcement is news. -->
+  <div id="notice">
+    <Window title={t.notice.title} count={t.notice.label}>
+      <p class="notice">
+        <span class="dot" aria-hidden="true" />
+        {/* Punctuation hugs its word: the separator and suffix are rendered
+            inside the same text run as the link and the date, because a line
+            break between them in the source becomes a space in the output
+            ("Shipstry , August 2026 ."). */}
+        {t.notice.lastShipPrefix}<a
+          href={pathFor(locale, `/products/${newest.slug}/`)}
+          >{newest.name}</a>{t.notice.lastShipSeparator}<time datetime={newest.launched}>{formatMonth(
+            newest.launched,
+            locale,
+          )}</time>{t.notice.lastShipSuffix}
+      </p>
+    </Window>
+  </div>
+
+  <!-- 3 · products -->
+  <div id="products">
+    <Window title={t.home.productsTitle} count={t.home.countItems(live.length)}>
+      <div class="grid">
+        {live.map((product) => <ProductCard product={product} locale={locale} />)}
+      </div>
+      <p class="more">
+        <a href={pathFor(locale, '/products/')}>{t.home.allProducts(live.length)}</a>
+      </p>
+    </Window>
+  </div>
+
+  <!-- 4 · philosophy, in the studio’s own words -->
+  <div class="craft" id="philosophy">
+    <Window title={t.home.philosophyTitle}>
+      <p class="note craft__intro">{voice.about[1]}</p>
+      <div class="cols">
+        {
+          voice.principles.map((principle) => (
+            <div>
+              <h3>{principle.title}</h3>
+              <p>{principle.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Window>
+  </div>
+
+  <!-- 5 · graveyard teaser -->
+  <div id="graveyard">
+    <Window title={t.home.graveyardTitle} count={t.home.countRetired(graves.length)}>
+      <p class="note">{voice.archiveLine}</p>
+      <div class="graves">
+        {teaser.map((grave) => (
+          <div class="grave">
+            <p class="name">{grave.name}</p>
+            <p class="what">{grave.what}</p>
+            <p class="epi">
+              <span class="epitaph-mark"><Sunflower /></span> {grave.epitaph}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p class="more"><a href={pathFor(locale, '/graveyard/')}>{t.home.visitGraveyard}</a></p>
+    </Window>
+  </div>
+
+  <!-- 6 · writing -->
+  <div id="writing">
+    <Window title={t.home.writingTitle}>
+      <p class="note">{voice.blogLine}</p>
+      <p class="more">
+        <a href="https://rokcso.com" target="_blank" rel="noopener noreferrer">{t.home.readBlog}</a>
+      </p>
+    </Window>
+  </div>
+
+  <!-- 7 · contact -->
+  <div class="contact">
+    <Window title={t.home.contactTitle}>
+      <p class="note">{voice.contact.body}</p>
+      <p class="mail">
+        <span class="invitation">{voice.contact.invitation}</span>
+        <span class="mail__row">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <GelButton href={`mailto:${site.email}`}>{t.home.writeToUs}</GelButton>
+        </span>
+      </p>
+    </Window>
+  </div>
+</Base>

@@ -1,14 +1,22 @@
 ---
 /** Segmented tab bar — the site's primary navigation. Real links, no JS. */
-import { nav, isCurrent } from '../lib/nav';
+import { navFor, isCurrent } from '../lib/nav';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/config';
 
+export interface Props {
+  locale: Locale;
+  /** Accessible name for the nav landmark. */
+  label?: string;
+}
+
+const { locale, label = ui[locale].nav.primary } = Astro.props;
 const path = Astro.url.pathname;
-const label = Astro.props.label ?? 'Primary';
 ---
 
 <nav class="tabs" aria-label={label}>
   {
-    nav.map((item) => {
+    navFor(locale).map((item) => {
       const current = !item.external && isCurrent(item.href, path);
       return (
         <a

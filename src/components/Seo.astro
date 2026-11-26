@@ -4,22 +4,43 @@
  *
  * `summary` in products.json is the only description source on a product page,
  * so the <meta description> and the JSON-LD description cannot drift from the
- * visible text (see 99-design-spec.md G2).
+ * visible text (see 99-design-spec.md G2). In Chinese, `summary` therefore
+ * comes from products.zh.json — the Chinese page describes itself in Chinese,
+ * and the English page keeps describing itself in English.
+ *
+ * The hreflang pair is emitted from the two languages themselves rather than
+ * hand-written, so adding a third cannot leave a page pointing at one alternate
+ * and forgetting the other. `x-default` is the English page: it is the version
+ * a reader who matches none of the declared languages should land on.
  */
 import { site } from '../lib/catalog';
+import { voiceFor } from '../lib/voice';
+import { HREFLANG, LOCALES, OG_LOCALE, type Locale } from '../i18n/config';
+import { pathFor } from '../i18n/paths';
 
 export interface Props {
+  locale: Locale;
   title: string;
   description: string;
-  /** Canonical path, always with a trailing slash. e.g. '/products/' */
+  /** Canonical path, always with a trailing slash, always unprefixed. e.g. '/products/' */
   path: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | null;
   ogType?: 'website' | 'article';
 }
 
-const { title, description, path, noindex = false, jsonLd = null, ogType = 'website' } = Astro.props;
-const canonical = new URL(path, site.url).toString();
+const {
+  locale,
+  title,
+  description,
+  path,
+  noindex = false,
+  jsonLd = null,
+  ogType = 'website',
+} = Astro.props;
+
+const canonical = new URL(pathFor(locale, path), site.url).toString();
+const alternate = (code: Locale) => new URL(pathFor(code, path), site.url).toString();
 const ogImage = new URL('/assets/og.png', site.url).toString();
 ---
 
@@ -32,6 +53,19 @@ const ogImage = new URL('/assets/og.png', site.url).toString();
 */}
 {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
+{/* A language alternate is a promise that the other URL exists and says the
+    same thing. The 404 has no twin, so it declares none. */}
+{
+  !noindex && (
+    <>
+      {LOCALES.map((code) => (
+        <link rel="alternate" hreflang={HREFLANG[code]} href={alternate(code)} />
+      ))}
+      <link rel="alternate" hreflang="x-default" href={alternate('en')} />
+    </>
+  )
+}
+
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonical} />
 <meta property="og:title" content={title} />
@@ -39,9 +73,9 @@ const ogImage = new URL('/assets/og.png', site.url).toString();
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={`${site.name} — ${site.slogan}`} />
+<meta property="og:image:alt" content={`${site.name} — ${voiceFor(locale).slogan}`} />
 <meta property="og:site_name" content={site.name} />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={OG_LOCALE[locale]} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@rokcso" />

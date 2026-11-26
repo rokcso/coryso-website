@@ -10,22 +10,28 @@
  * 20 characters to 16px, which pushed the bright link colour below 4.5:1 —
  * 16px bold is not "large text", so the 3:1 allowance did not apply. A long
  * name now wraps to a second line instead, which is both legal and consistent.
+ *
+ * The tagline is Chinese or English depending on the page: this card renders
+ * whichever record it is handed, and the record is already in that language.
  */
 import ProductIcon from './ProductIcon.astro';
 import type { Product } from '../lib/catalog';
+import type { Locale } from '../i18n/config';
+import { pathFor } from '../i18n/paths';
 
 export interface Props {
   product: Product;
+  locale: Locale;
 }
 
-const { product } = Astro.props;
+const { product, locale } = Astro.props;
 ---
 
 <article class="card">
   <div class="card-top">
     <ProductIcon product={product} />
     <h3 class="card__name">
-      <a href={`/products/${product.slug}/`}>{product.name}</a>
+      <a href={pathFor(locale, `/products/${product.slug}/`)}>{product.name}</a>
     </h3>
   </div>
   <p class="desc">{product.tagline}</p>

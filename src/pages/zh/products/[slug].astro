@@ -1,0 +1,16 @@
+---
+/** /zh/products/<slug>/ — Chinese. Template: views/ProductDetailView.astro. */
+import ProductDetailView from '../../../views/ProductDetailView.astro';
+import { liveProductsFor } from '../../../lib/catalog';
+
+export function getStaticPaths() {
+  return liveProductsFor('zh').map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+---
+
+<ProductDetailView locale="zh" product={product} />

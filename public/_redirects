@@ -15,3 +15,7 @@
 /terms-of-service/           /terms/    301
 /graveyard                   /graveyard/        301
 /products                    /products/         301
+
+# The Chinese tree. Cloudflare would normalize the bare prefix anyway; stating
+# it keeps the rule visible next to the others.
+/zh                          /zh/               301

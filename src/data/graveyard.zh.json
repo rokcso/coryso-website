@@ -1,0 +1,25 @@
+{
+  "_note": "Chinese text for the records in graveyard.json, keyed by project name — a retired project has no slug, and its name is the only stable identifier it has. The build fails on a missing key and on an extra key.",
+  "graves": {
+    "Oregex": {
+      "what": "一套在线的正则表达式工具箱。",
+      "epitaph": "正则都试过，教训也记住了。"
+    },
+    "Oh My Nav": {
+      "what": "给导航站做的导航目录。",
+      "epitaph": "层数太多，是时候减一减了。"
+    },
+    "Z-lib One": {
+      "what": "跟踪最新可用网址的目录。",
+      "epitaph": "每一位来过的读者，都记着。"
+    },
+    "Skillix": {
+      "what": "通往小报童专栏的精选入口。",
+      "epitaph": "知识一栏一栏地筛出来。"
+    },
+    "URLxcode": {
+      "what": "一套 URL 工具：编码、解码、参数解析。",
+      "epitaph": "当初是练手项目。已经停了，不过私下还留着一版。"
+    }
+  }
+}

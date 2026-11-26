@@ -1,50 +1,70 @@
 ---
 /**
- * Base layout. Every page renders through this.
+ * Base layout. Every page renders through this, in either language.
  *
  * The only script on the site is the optional product filter, and it is
  * injected only on pages that ask for it.
+ *
+ * `locale` is the one prop every page must state. It is not inferred from the
+ * URL inside the layout: a page that forgot to pass it would silently render
+ * English chrome around Chinese prose, and an explicit prop that is missing is
+ * a type error instead.
  */
 import '../styles/aqua.css';
 import Seo from '../components/Seo.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Footer from '../components/Footer.astro';
+import { HTML_LANG, type Locale } from '../i18n/config';
+import { ui } from '../i18n/ui';
 
 export interface Props {
+  locale: Locale;
   title: string;
   description: string;
-  /** Canonical path, always with a trailing slash. */
+  /** Canonical path, always with a trailing slash, always unprefixed. */
   path: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | null;
   ogType?: 'website' | 'article';
+  /** See LanguageSwitch: only the 404 needs it. */
+  alternatePath?: string;
 }
 
 const {
+  locale,
   title,
   description,
   path,
   noindex = false,
   jsonLd = null,
   ogType = 'website',
+  alternatePath,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={HTML_LANG[locale]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo title={title} description={description} path={path} noindex={noindex} jsonLd={jsonLd} ogType={ogType} />
+    <Seo
+      locale={locale}
+      title={title}
+      description={description}
+      path={path}
+      noindex={noindex}
+      jsonLd={jsonLd}
+      ogType={ogType}
+    />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <SiteHeader />
+    <a class="skip" href="#main">{ui[locale].skip}</a>
+    <SiteHeader locale={locale} />
     <main id="main">
       <div class="wrap">
         <slot />
       </div>
     </main>
-    <Footer />
+    <Footer locale={locale} alternatePath={alternatePath} />
   </body>
 </html>

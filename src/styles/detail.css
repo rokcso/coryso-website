@@ -42,19 +42,13 @@
   clip:rect(0 0 0 0);clip-path:inset(50%);
 }
 
-/* --- spec table: the external-link marker ------------------------------- */
-/* The host may be long and must break, but the arrow is a marker on the link,
-   not a word: it stays glued to the host's last line and never ends up alone.
-   `overflow-wrap:anywhere` is not enough on its own: when the host fits the
-   cell but host + arrow does not (www.raycast.com in a 121px cell), the
-   browser breaks before the arrow instead of inside the host. Allowing a
-   break between any two characters keeps the arrow attached at every length. */
+/* --- spec table: the hostname ------------------------------------------ */
 /* A hostname breaks after its dots (see the <wbr> in the markup) and nowhere
-   else, so a long domain never splits mid-word and the arrow never ends up
-   stranded on a line of its own. */
+   else, so a long domain never splits mid-word. The last segment is held
+   together, because a TLD on a line of its own is the one break that reads as
+   a typo rather than as a wrap. */
 .spec__host{overflow-wrap:normal;word-break:normal}
 .spec__tail{white-space:nowrap}
-.spec__ext{white-space:nowrap}
 
 /* --- aside ------------------------------------------------------------- */
 /* The spec window is roughly half the height of the main column. Sticking it

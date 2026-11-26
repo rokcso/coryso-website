@@ -1,0 +1,96 @@
+---
+/**
+ * /studio/ — who we are, how we build, how to reach us.
+ *
+ * The three principles are the homepage's, word for word: this page is the
+ * full-text half of a summary/full pair, and paraphrasing them twice is how a
+ * site ends up with two versions of its own claim. Both pages read them from
+ * `voice.ts`, in the same language, so the pair holds in Chinese too.
+ */
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import GelButton from '../components/GelButton.astro';
+import { site, siteFor } from '../lib/catalog';
+import { voiceFor } from '../lib/voice';
+import { graph, organizationNode, websiteNode, breadcrumbNode } from '../lib/jsonld';
+import { pathFor } from '../i18n/paths';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/config';
+import '../styles/pages.css';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const local = siteFor(locale);
+const voice = voiceFor(locale);
+
+const title = t.studio.metaTitle(site.name);
+const description = t.studio.meta(local.city);
+
+const jsonLd = graph(
+  organizationNode(locale),
+  websiteNode(locale),
+  breadcrumbNode(
+    [
+      { name: t.homeCrumb, path: '/' },
+      { name: t.studio.title, path: '/studio/' },
+    ],
+    locale,
+  ),
+);
+---
+
+<Base locale={locale} title={title} description={description} path="/studio/" jsonLd={jsonLd}>
+  <nav class="breadcrumb" aria-label={t.breadcrumb}>
+    <a href={pathFor(locale, '/')}>{t.homeCrumb}</a>
+    <span class="sep" aria-hidden="true">&rsaquo;</span>
+    <span aria-current="page">{t.studio.title}</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>{site.name}</h1>
+    <p class="slogan">{voice.slogan}</p>
+  </div>
+
+  <Window title={t.studio.aboutTitle}>
+    <p class="studio-facts">{t.home.facts(site.founded, local.city)}</p>
+    {voice.about.map((paragraph) => <p class="note">{paragraph}</p>)}
+  </Window>
+
+  <Window title={t.studio.philosophyTitle} class="craft">
+    <div class="cols">
+      {
+        voice.principles.map((principle) => (
+          <div>
+            <h3>{principle.title}</h3>
+            <p>{principle.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Window>
+
+  <Window title={t.studio.contactTitle} id="contact" class="contact">
+    <p class="note">{voice.contact.body}</p>
+    <p class="mail">
+      <span class="invitation">{voice.contact.invitation}</span>
+      <span class="mail__row">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <GelButton href={`mailto:${site.email}`}>{t.studio.writeToUs}</GelButton>
+      </span>
+    </p>
+    {/* The postal address is not translated: it is the address the studio is
+        registered at, and an address is a name. */}
+    <p class="studio-address">
+      {site.legalName} &middot; {site.street}, Sheridan, {site.region} {site.postal}
+    </p>
+    <p class="studio-links">
+      <a href="https://rokcso.com" target="_blank" rel="noopener noreferrer">{t.studio.blog}</a>
+      <a href="https://github.com/rokcso" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://x.com/rokcso" target="_blank" rel="noopener noreferrer">X</a>
+    </p>
+  </Window>
+</Base>

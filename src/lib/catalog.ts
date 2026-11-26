@@ -1,39 +1,87 @@
 /**
- * Single source of truth for products and graves.
+ * Single source of truth for products and graves, in both languages.
  *
  * Every rule here is a build-time assertion, not a convention. If the data
  * drifts, `astro build` fails — which is the entire point (see 99 §4 G2).
+ *
+ * The language split is one-way: `products.json` owns every fact that is not
+ * language (slug, name, url, icon, month, kind, platform), and
+ * `products.zh.json` owns only the five fields a translator touches, keyed by
+ * slug. A product therefore cannot exist in one language and not the other,
+ * cannot disagree with itself about its URL, and cannot ship a stale Chinese
+ * page when the English is edited — the build stops instead.
+ *
+ * The length bounds differ per language on purpose. 120–155 characters is a
+ * search-result snippet in English; the same sentence in Chinese occupies
+ * roughly twice the width per character, so the honest bound is 45–90. Using
+ * one number for both would have forced either padding or truncation. The
+ * Chinese `metaTitle` and `cta` get more room for the opposite reason: they
+ * name a product in Latin ("Feishu Document Creator", "arcletcopier.com") and
+ * then say something around it in Chinese, so they carry two scripts' worth of
+ * characters without carrying two scripts' worth of width.
  */
 import { z } from 'zod';
 import productsRaw from '../data/products.json';
 import graveyardRaw from '../data/graveyard.json';
+import productsZhRaw from '../data/products.zh.json';
+import graveyardZhRaw from '../data/graveyard.zh.json';
+import { DEFAULT_LOCALE, type Locale } from '../i18n/config';
 
-const ProductSchema = z.object({
+interface TextBounds {
+  tagline: [number, number];
+  /** Feeds the visible summary, <meta description>, and JSON-LD description. */
+  summary: [number, number];
+  metaTitle: [number, number];
+  cta: [number, number];
+  featureMin: number;
+}
+
+const TEXT_BOUNDS: Record<Locale, TextBounds> = {
+  en: { tagline: [20, 60], summary: [120, 155], metaTitle: [20, 60], cta: [8, 28], featureMin: 30 },
+  zh: { tagline: [8, 26], summary: [45, 90], metaTitle: [8, 40], cta: [4, 20], featureMin: 14 },
+};
+
+/** The five translated fields, bounded for one language. */
+function textSchema(locale: Locale) {
+  const b = TEXT_BOUNDS[locale];
+  return z.object({
+    tagline: z.string().min(b.tagline[0]).max(b.tagline[1]),
+    summary: z.string().min(b.summary[0]).max(b.summary[1]),
+    features: z.array(z.string().min(b.featureMin)).min(3).max(5),
+    metaTitle: z.string().min(b.metaTitle[0]).max(b.metaTitle[1]),
+    cta: z.string().min(b.cta[0]).max(b.cta[1]),
+  });
+}
+
+/** Shared by every language: the facts a translator never rewrites. */
+const ProductBaseSchema = z.object({
   slug: z
     .string()
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug must be lowercase kebab-case'),
   name: z.string().min(1).max(80),
-  tagline: z.string().min(20).max(60),
-  /** Feeds the visible summary, <meta description>, and JSON-LD description. */
-  summary: z.string().min(120).max(155),
-  features: z.array(z.string().min(30)).min(3).max(5),
-  metaTitle: z.string().min(20).max(60),
   kind: z.enum(['extension', 'webapp', 'raycast', 'theme', 'selfhosted']),
   status: z.enum(['live', 'beta', 'retired']),
   applicationCategory: z.string().min(1),
   operatingSystem: z.string().min(1),
   url: z.string().url(),
-  cta: z.string().min(8).max(28),
   /** null means: no icon asset exists, render the monogram tile instead. */
   icon: z.string().nullable(),
   launched: z.string().regex(/^\d{4}-\d{2}$/),
 });
+
+const ProductSchema = ProductBaseSchema.extend(textSchema(DEFAULT_LOCALE).shape);
 
 const GraveSchema = z.object({
   name: z.string().min(1),
   what: z.string().min(10),
   epitaph: z.string().min(5),
   archive: z.string().url().optional(),
+});
+
+/** A grave's Chinese text. A retired project has no slug, so its name is the key. */
+const GraveTextSchema = z.object({
+  what: z.string().min(8),
+  epitaph: z.string().min(6),
 });
 
 const ProductsSchema = z
@@ -101,13 +149,112 @@ function parse<T extends z.ZodTypeAny>(schema: T, raw: unknown, label: string): 
   return result.data;
 }
 
+export type ProductText = z.infer<ReturnType<typeof textSchema>>;
 export type Product = z.infer<typeof ProductSchema>;
 export type Grave = z.infer<typeof GraveSchema>;
 
 export const products: Product[] = parse(ProductsSchema, productsRaw.products, 'products.json');
 export const graves: Grave[] = parse(GravesSchema, graveyardRaw.graves, 'graveyard.json');
 
+/* ---- translated text ----------------------------------------------------
+   Two rules that only matter once there is a second language, and both are
+   build-time: every English record must have a translation, and no translation
+   may survive a product that was removed.
+   ------------------------------------------------------------------------ */
+const ProductsZhSchema = z.record(z.string(), textSchema('zh'));
+const GravesZhSchema = z.record(z.string(), GraveTextSchema);
+
+const productsZhText = parse(ProductsZhSchema, productsZhRaw.products, 'products.zh.json');
+const gravesZhText = parse(GravesZhSchema, graveyardZhRaw.graves, 'graveyard.zh.json');
+
+/** Fails the build while listing everything missing, not just the first gap. */
+function assertSameRecordSet(
+  owners: string[],
+  translations: Record<string, unknown>,
+  label: string,
+): void {
+  const known = new Set(owners);
+  const missing = owners.filter((key) => !(key in translations));
+  const extra = Object.keys(translations).filter((key) => !known.has(key));
+  if (missing.length === 0 && extra.length === 0) return;
+
+  const lines = [
+    ...missing.map((key) => `  · missing: "${key}" has no ${label} text`),
+    ...extra.map((key) => `  · stale: "${key}" is not in the English data`),
+  ];
+  throw new Error(`${label} does not match the English records —— build stopped:\n${lines.join('\n')}`);
+}
+
+assertSameRecordSet(products.map((p) => p.slug), productsZhText, 'products.zh.json');
+assertSameRecordSet(graves.map((g) => g.name), gravesZhText, 'graveyard.zh.json');
+
+const productsZh: Product[] = products.map((product) => ({
+  ...product,
+  ...productsZhText[product.slug],
+}));
+
+const gravesZh: Grave[] = graves.map((grave) => ({ ...grave, ...gravesZhText[grave.name] }));
+
+/* The two checks the English data already gets, run again on the Chinese: a
+   translator working record by record is exactly how two products end up
+   sharing a sentence. */
+function assertDistinctText(items: Product[], label: string): void {
+  const summaries = new Map<string, string>();
+  const features = new Map<string, string>();
+  const lines: string[] = [];
+
+  for (const item of items) {
+    const summaryKey = item.summary.trim().toLowerCase();
+    const summaryOwner = summaries.get(summaryKey);
+    if (summaryOwner) lines.push(`  · ${item.slug}: summary repeats "${summaryOwner}"`);
+    summaries.set(summaryKey, item.slug);
+
+    for (const feature of item.features) {
+      const featureKey = feature.trim().toLowerCase();
+      const featureOwner = features.get(featureKey);
+      if (featureOwner) {
+        lines.push(`  · ${item.slug}: feature text repeats "${featureOwner}"`);
+      }
+      features.set(featureKey, item.slug);
+    }
+  }
+
+  if (lines.length) throw new Error(`${label} —— build stopped:\n${lines.join('\n')}`);
+}
+
+assertDistinctText(productsZh, 'products.zh.json shares text between records');
+
+/** A feature list is one fact per feature; the two languages must list the same facts. */
+products.forEach((product, index) => {
+  const translated = productsZh[index];
+  if (translated.features.length !== product.features.length) {
+    throw new Error(
+      'products.zh.json —— build stopped:\n' +
+        `  · ${product.slug}: ${translated.features.length} Chinese features against ` +
+        `${product.features.length} English ones`,
+    );
+  }
+});
+
 export const liveProducts = products.filter((p) => p.status === 'live');
+
+/** The records for one language. Everything downstream takes a locale. */
+export function productsFor(locale: Locale): Product[] {
+  return locale === DEFAULT_LOCALE ? products : productsZh;
+}
+
+export function liveProductsFor(locale: Locale): Product[] {
+  return productsFor(locale).filter((p) => p.status === 'live');
+}
+
+export function gravesFor(locale: Locale): Grave[] {
+  return locale === DEFAULT_LOCALE ? graves : gravesZh;
+}
+
+/** The most recently launched live product, in the caller's language. */
+export function newestProductFor(locale: Locale): Product {
+  return [...liveProductsFor(locale)].sort((a, b) => (a.launched < b.launched ? 1 : -1))[0];
+}
 
 /** Every icon is rasterised to 128px WebP by scripts/icons.mjs before the build. */
 export function iconSrc(product: Product): string | null {
@@ -235,14 +382,33 @@ export const site = {
   legalName: 'Coryso LLC',
   url: 'https://coryso.com',
   founded: '2024',
-  city: 'Sheridan, Wyoming',
   street: '30 N Gould St Ste N',
   region: 'WY',
   postal: '82801',
   country: 'US',
   email: 'hi@coryso.com',
-  /** Brand line. Visible copy only — never a meta description. */
-  slogan: 'Code with care, build with delight.',
-  /** Descriptive one-liner. Used in <title> and meta, never as brand voice. */
-  positioning: 'Small software that stays out of the way',
 } as const;
+
+/**
+ * The two site strings that are language rather than fact.
+ *
+ * The postal address is deliberately not here: a street address is a name, and
+ * translating "30 N Gould St Ste N" would print an address that does not exist.
+ * It renders identically in both languages, which is the correct outcome and
+ * not an omission.
+ */
+const siteText: Record<Locale, { city: string; positioning: string }> = {
+  en: {
+    city: 'Sheridan, Wyoming',
+    positioning: 'Small software that stays out of the way',
+  },
+  zh: {
+    city: '怀俄明州谢里登',
+    positioning: '不挡路的小软件',
+  },
+};
+
+/** `site`, with the two localized strings filled in for one language. */
+export function siteFor(locale: Locale) {
+  return { ...site, ...siteText[locale] };
+}

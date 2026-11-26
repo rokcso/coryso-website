@@ -54,7 +54,15 @@
 
   --aq-radius:6px;              /* window corner, measured ≈6px at 1× */
   --aq-radius-sm:4px;           /* wells, rows, list bodies           */
-  --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI",sans-serif;
+  --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI",
+    /* Chinese. Not webfonts — the system's own: PingFang on macOS and iOS,
+       Hiragino Sans on older macOS, Microsoft YaHei on Windows, Noto Sans CJK
+       on Android and Linux. They sit after the Latin stack so English text in
+       a Chinese page keeps its Lucida/Segoe drawing, and Chinese resolves to
+       the first installed CJK face instead of to whatever `sans-serif`
+       happens to mean on the reader's machine. Ordering Latin first is also
+       why the English site's metrics are unchanged. */
+    "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
 
   /* Spacing, on Apple's grid. HIG, Layout: "All spacing between dialog
      elements involves a multiple of 4 pixels — 4, 8, 12, 16, 20, or 24."
@@ -278,6 +286,49 @@ p:last-child{margin-bottom:0}
 }
 .head-row{display:flex;align-items:center;gap:var(--aq-gap-5)}
 
+/* Language switch. Deliberately *not* a second copy of the tab bar: that
+   control's selected state is near-black, which means "this section is where
+   you are" in the site's one navigation idiom. Two identical black segments
+   in one row would read as two navigations. This is a toggle, so its current
+   state is the Aqua pressed state — the segment is pushed in one pixel, tinted
+   silver, and bolded. Same material, different verb. */
+.langs{
+  display:flex;flex:0 0 auto;
+  /* In the footer's first column, under the studio's own line, aligned to the
+     same left edge as the text above it. */
+  margin-top:var(--aq-gap-3);
+  width:fit-content;
+  background:linear-gradient(to bottom,#dfe4ea,#c9d0d8);
+  border:1px solid var(--aq-border-strong);
+  border-radius:5px;padding:1px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+.langs a{
+  display:flex;align-items:center;justify-content:center;
+  /* 24px, the same target floor as every other control on the site. */
+  min-width:34px;min-height:24px;padding:0 6px;
+  font-size:var(--aq-t-meta);line-height:18px;color:#39414b;text-decoration:none;
+  border-left:1px solid #b6bfc9;
+}
+.langs a:first-child{border-left:0;border-radius:4px 0 0 4px}
+.langs a:last-child{border-radius:0 4px 4px 0}
+/* The 404 offers one segment, not two: a single way out still gets all four
+   rounded corners rather than two square ones. */
+.langs a:only-child{border-left:0;border-radius:4px}
+.langs a:hover{color:#1c2530;text-decoration:none;background:linear-gradient(to bottom,#f2f5f8,#dde3ea)}
+.langs a[aria-current="true"]{
+  /* The pressed segment keeps the track's own corners. A blanket 4px radius
+     here rounded the segment on the side that meets its neighbour, which cut a
+     notch the width of the corner out of the divider between the two. The
+     first/last rules above already round only the outside edges. */
+  color:#1c2530;
+  background:linear-gradient(to bottom,#c6ccd4,#e6eaf0);
+  box-shadow:inset 0 1px 2px rgba(24,36,54,.24);
+}
+/* Chinese needs a wider box than two Latin capitals: the glyphs are full-width
+   at every size. */
+.langs a[lang="zh-Hans"]{padding:0 8px}
+
 .brand{display:flex;align-items:center;gap:var(--aq-gap-2);text-decoration:none;flex:0 0 auto}
 .brand img{width:26px;height:26px;display:block}
 .brand span{
@@ -325,17 +376,21 @@ p:last-child{margin-bottom:0}
 }
 .head-cta{flex:0 0 auto;margin-left:auto}
 
-/* Status ribbon */
-.ribbon{
-  margin:var(--aq-gap-4) 0 0;
-  display:flex;align-items:center;gap:var(--aq-gap-2);
-  font-size:var(--aq-t-ui);line-height:18px;color:var(--aq-text-secondary);
+/* Announcement block (home page). A statement, not a page of prose: the line
+   sits on the window's own left edge with the coral status dot in front of it,
+   the way the header ribbon read before the ribbon became navigation. The dot
+   is the only coral on the page, and it is aria-hidden because "a new thing
+   happened" is already in the sentence. */
+.notice{
+  margin:0;
+  display:flex;align-items:baseline;gap:var(--aq-gap-2);
+  font-size:var(--aq-t-ui);line-height:20px;color:var(--aq-text-secondary);
 }
-.ribbon .dot{
-  width:6px;height:6px;border-radius:50%;background:var(--aq-brand);flex:0 0 auto;
+.notice .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--aq-brand);
+  flex:0 0 auto;align-self:center;
 }
-.ribbon p{margin:0}
-.ribbon a{color:var(--aq-accent-link);font-weight:400}
+.notice a{color:var(--aq-accent-link);font-weight:400}
 
 /* ============================================================
    SECTIONS
@@ -357,7 +412,7 @@ section{margin:0 0 var(--aq-gap-8)}
 }
 .identity .lede{
   font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
-  max-width:52ch;margin:0 0 var(--aq-gap-5);
+  margin:0 0 var(--aq-gap-5);
 }
 /* HIG, Layout Guidelines: "The default button for dismissing a dialog should
    go in the lower-right corner. If there's a Cancel button, it should be to
@@ -370,26 +425,6 @@ section{margin:0 0 var(--aq-gap-8)}
   font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
   margin:0 0 var(--aq-gap-4);
 }
-
-/* App-icon presentation of the mark: the one place coral is allowed, on the
-   one surface Aqua drew icons for. 128px is the measured 1× icon size; the
-   ~21% corner is the squircle's own proportion rather than a freehand radius. */
-.appicon{
-  width:128px;height:128px;border-radius:27px;justify-self:center;
-  background:linear-gradient(to bottom,#ffffff 0%,#eef1f5 48%,#dde2e9 100%);
-  border:1px solid #b5bdc7;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,1),
-    inset 0 -1px 0 rgba(120,135,155,.35),
-    0 6px 14px -4px rgba(24,36,54,.28);
-  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
-}
-.appicon::after{ /* glass sweep */
-  content:"";position:absolute;inset:2px 2px 52% 2px;border-radius:25px 25px 50px 50px;
-  background:linear-gradient(to bottom,rgba(255,255,255,.85),rgba(255,255,255,.05));
-  pointer-events:none;
-}
-.appicon img{width:88px;height:88px;display:block;position:relative;z-index:1}
 
 /* --- product grid --- */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--aq-gap-4)}
@@ -466,7 +501,6 @@ section{margin:0 0 var(--aq-gap-8)}
   font-size:var(--aq-t-meta);font-weight:400;
   color:var(--aq-accent-link);
 }
-.card .go::after{content:" ↗"}
 
 /* --- craft --- */
 .craft .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--aq-gap-6)}
@@ -491,8 +525,13 @@ section{margin:0 0 var(--aq-gap-8)}
   color:var(--aq-text-primary);margin:0 0 var(--aq-gap-2);
 }
 .grave .what{font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-tertiary);margin:0 0 var(--aq-gap-2)}
+/* The epitaph is set upright, not italic. Italic was doing the work of "this
+   is a different voice", but in a Chinese string it has no italic form at all:
+   the browser synthesises an oblique by shearing the glyphs, which distorts
+   CJK and looks like a rendering fault rather than emphasis. The epitaph is a
+   voice, not an emphasis, so it is carried by size and colour instead. */
 .grave .epi{
-  font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-secondary);font-style:italic;margin:0;
+  font-size:var(--aq-t-small);line-height:20px;color:var(--aq-text-secondary);margin:0;
 }
 .more{margin:var(--aq-gap-4) 0 0;font-size:var(--aq-t-ui);font-weight:400}
 
@@ -504,33 +543,33 @@ section{margin:0 0 var(--aq-gap-8)}
    Links inside a sentence (the status ribbon, prose) are deliberately absent:
    the guideline exempts a target whose size is constrained by the line-height
    of the text around it. */
-.card h3 a,.entry h2 a,.spec td a,.more a,.archive a,.more-link a,.mail a,.studio-links a{display:inline-block}
+/* Text links only. `.mail a` sits at (0,1,1) and outranked `.aq-btn` at
+   (0,1,0), so the one gel button that lives inside prose lost its white label
+   to the link colour and its flex centring to `display:inline-block`, which
+   left a dark-blue pill with a dark-blue label on it. The button is the one
+   exception, so it is excluded here rather than patched twice. */
+.card h3 a,.entry h2 a,.spec td a,.more a,.archive a,.more-link a,.mail a:not(.aq-btn),.studio-links a{display:inline-block}
 /* The spec table's line-height is 18px, so a link inside it lands at 18px. The
    one link there is real (it leaves the site for the product), so it takes the
    same 24px box as the rest. */
 .spec td a{line-height:24px}
 
 /* --- writing / contact --- */
-.narrow{max-width:60ch}
-/* A note is a small window, not a full-width frame with a hole in it. The
-   prose is a 60ch measure, so at 1040px this window carried an empty right
-   half with nothing to balance it. Sizing the window to its measure is what
-   Aqua did with a helper window, and it removes the hole rather than filling
-   it with something the page does not need. */
-#writing .aq-window{max-width:calc(60ch + 42px)}
 .note{
   font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
   margin:0 0 var(--aq-gap-4);
 }
 .mail{
   font-size:var(--aq-t-lede);line-height:27px;font-weight:400;letter-spacing:-.3px;
+  margin:0;
 }
-.mail a{color:var(--aq-accent-link)}
-/* The action sits with the text it belongs to instead of floating to the far
-   right edge: the HIG's centre-equalization is about visual weight being in
-   balance, and a button 650px from its own paragraph is not balanced. */
-.contact .aq-body{display:flex;align-items:flex-end;gap:var(--aq-gap-5);flex-wrap:wrap}
-.contact .narrow{flex:1 1 320px}
+.mail a:not(.aq-btn){color:var(--aq-accent-link)}
+/* The action sits on the address's own line, to its right: the address is what
+   the reader came for, and the button is the way to use it. */
+.mail__row{display:flex;align-items:center;gap:var(--aq-gap-4);flex-wrap:wrap}
+/* No column layout and no width limit: the block fills the window and wraps
+   wherever the text ends, like every other block on the site. */
+.contact .aq-body{display:block}
 
 /* --- footer --- */
 footer{
@@ -547,8 +586,14 @@ footer{
    WCAG 2.2 §2.5.8 asks for a 24px target, and this site already accepted that
    floor when it made its buttons 26px and said so. Text links were exempt from
    that decision by accident, not by argument. */
-.foot-grid a{display:block;font-size:var(--aq-t-ui);line-height:24px;color:var(--aq-accent-link);margin-bottom:var(--aq-gap-1)}
-.foot-grid p{font-size:var(--aq-t-ui);line-height:18px;margin:0;color:var(--aq-text-tertiary);max-width:34ch}
+/* The column's own links, not every link in the footer: the language switch is
+   a <nav> inside the first column and carries its own colours and metrics. A
+   blanket `.foot-grid a` had been reaching into it because the two selectors
+   have equal specificity and this one comes later in the file, which turned the
+   inactive language link blue and added 4px of link margin inside the track
+   (the control stood 32px tall around 24px segments). */
+.foot-grid > div > a{display:block;font-size:var(--aq-t-ui);line-height:24px;color:var(--aq-accent-link);margin-bottom:var(--aq-gap-1)}
+.foot-grid p{font-size:var(--aq-t-ui);line-height:18px;margin:0;color:var(--aq-text-tertiary)}
 .foot-legal{
   display:flex;justify-content:space-between;gap:var(--aq-gap-4);flex-wrap:wrap;
   padding-top:var(--aq-gap-4);border-top:1px solid var(--aq-hairline);
@@ -561,30 +606,24 @@ footer{
    ============================================================ */
 @media (max-width:1023px){
   .grid{grid-template-columns:repeat(2,1fr)}
-  /* The icon stays beside the text, smaller, rather than dropping below the
-     buttons and leaving the right half of the window empty. It only leaves the
-     layout at 767, where the column is too narrow to sit beside anything. */
-  .identity .aq-body{grid-template-columns:1fr;gap:var(--aq-gap-6)}
-  .appicon{justify-self:start;width:96px;height:96px;border-radius:22px}
-  .appicon::after{border-radius:20px 20px 40px 40px}
-  .appicon img{width:64px;height:64px}
 }
 @media (max-width:767px){
   .head-row{flex-wrap:wrap;gap:var(--aq-gap-3)}
+  /* Two things on row one: the wordmark, and the one action pushed to the far
+     edge by the auto margin. The tab bar keeps the full width of row two, where
+     four segments still fit. */
+  .brand{order:1}
+  .head-cta{order:2;margin-left:auto}
   .tabs{order:3;flex-basis:100%}
   .tabs a{flex:1 1 0;padding:6px var(--aq-gap-1);font-size:var(--aq-t-ui)}
-  .head-cta{margin-left:auto}
   .grid,.craft .cols,.graves{grid-template-columns:1fr}
   .identity .aq-body{padding:var(--aq-gap-5) var(--aq-gap-4)}
-  .appicon{display:none}  /* the header mark already carries the logo on a phone */
   .identity h1{font-size:24px;line-height:29px}
   .aq-body{padding:var(--aq-gap-4)}
   .aq-titlebar{padding:0 var(--aq-gap-4)}  /* keeps the bar's text on the body's edge */
   .foot-grid{grid-template-columns:1fr;gap:var(--aq-gap-4)}
   .identity .actions{flex-direction:column;align-items:stretch}
   .identity .actions .aq-btn{width:100%}
-  .contact .aq-body{align-items:stretch}
-  .contact .aq-btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
@@ -609,7 +648,7 @@ footer{
 .breadcrumb [aria-current]{color:var(--aq-text-secondary);font-weight:400}
 
 /* --- page head (h1 + lede, outside a window) ---------------------------- */
-.page-head{margin:0 0 var(--aq-gap-5);max-width:70ch}
+.page-head{margin:0 0 var(--aq-gap-5)}
 .page-head h1{
   margin:0 0 var(--aq-gap-2);font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.6px;
 }
@@ -618,7 +657,7 @@ footer{
 }
 
 /* --- prose (legal pages, long-form) ------------------------------------ */
-.prose{max-width:68ch}
+.prose{margin:0}
 .prose h2{
   margin:var(--aq-gap-6) 0 var(--aq-gap-2);font-size:var(--aq-t-h2);line-height:28px;font-weight:700;
   color:var(--aq-text-primary);letter-spacing:-.1px;
@@ -703,7 +742,8 @@ footer{
 .entry h2 a:hover{color:var(--aq-accent-link);text-decoration:underline;text-underline-offset:2px}
 /* The right-hand column would otherwise run to ~90 characters at 1040px. The
    rest of the site holds prose to 70ch; a list row is still prose. */
-.entry__body{max-width:70ch}
+/* The right-hand column fills the row; text wraps wherever it ends. */
+.entry__body{min-width:0}
 /* The entry prints the full summary, not a tagline, so it keeps the body
    rhythm: same size, same 26px leading as every other paragraph. */
 .entry p{margin:0 0 var(--aq-gap-2);font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
@@ -793,7 +833,7 @@ footer{
 .grave-row .dates{font-size:var(--aq-t-meta);color:var(--aq-text-tertiary)}
 .grave-row p{margin:0 0 6px;font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
 .grave-row .epitaph{
-  margin:0;font-style:italic;font-size:var(--aq-t-small);line-height:20px;
+  margin:0;font-size:var(--aq-t-small);line-height:20px;
   color:var(--aq-text-secondary);
 }
 .grave-row .archive{margin:var(--aq-gap-2) 0 0;font-size:var(--aq-t-meta);font-weight:400}
@@ -827,18 +867,45 @@ footer{
    ========================================================================== */
 
 .identity .aq-body{display:block}
-.identity__grid{display:grid;grid-template-columns:1fr 128px;gap:var(--aq-gap-8);align-items:center}
-.contact__row{display:flex;align-items:flex-end;gap:var(--aq-gap-5);flex-wrap:wrap}
-.contact__row .narrow{flex:1 1 320px}
 .detail__body{display:grid;grid-template-columns:1fr 280px;gap:var(--aq-gap-5);align-items:start}
 
 [hidden]{display:none !important}
 
 @media (max-width:1023px){
-  .identity__grid{grid-template-columns:1fr 96px;gap:var(--aq-gap-6)}
   .detail__body{grid-template-columns:1fr}
 }
-@media (max-width:767px){
-  .identity__grid{padding:0}
-  .appicon{display:none}
-}
+
+/* ==========================================================================
+   CHINESE TYPOGRAPHY
+   Two corrections, and only two. Chinese is set in the same scale, the same
+   leading and the same tokens as English — it is the same page in another
+   language, not a second design — but Latin type tuning does not survive the
+   translation, and these are the only two places where it visibly did not.
+   Measures were left alone on purpose: `60ch` is the same number of pixels in
+   both languages, and ~33 hanzi per line is inside the comfortable band, so
+   "fixing" it would have been churn.
+   ========================================================================== */
+
+/* 1 · Tracking. Every negative letter-spacing in this system was measured
+   against Lucida Grande's capitals at 30px and is there to close the air
+   *between Latin letters*. Applied to full-width glyphs it eats the side
+   bearing instead, so Chinese headings came out cramped. Zero is the correct
+   value, not a compromise. */
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3,
+:lang(zh) .brand span,
+:lang(zh) .slogan,
+:lang(zh) .mail{letter-spacing:0}
+
+/* 2 · All-caps labels. `text-transform: uppercase` is a no-op on Chinese, and
+   the .5–.7px tracking that goes with it (footer headings, the feature-list
+   label) opens a gap between hanzi that CJK typewriters never use. The size
+   and weight of the label keep doing the job the capitals were doing. */
+:lang(zh) .foot-grid h3,
+:lang(zh) .detail__sub{text-transform:none;letter-spacing:0}
+
+/* 3 · The line-height stays 26px at 16px. CJK wants *more* leading than Latin
+   at the same size, not less, and 1.625 was already inside the comfortable
+   band for both. Nothing to change here — recorded so the next pass does not
+   "fix" it into 1.5 and make Chinese feel like a spreadsheet. */

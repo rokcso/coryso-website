@@ -2,16 +2,25 @@
 /**
  * Site header: wordmark, tab bar, and the one primary action.
  *
- * The status ribbon is the only freshness signal on the site, and its <time>
- * element is the only machine-readable "this is still moving" evidence, so it
- * links the newest product rather than repeating the count a second time.
+ * Navigation only. The freshness signal that used to sit here as a ribbon —
+ * "Last ship: …" — moved to a block of its own on the home page: the header is
+ * the page's navigation, and a date that changes once a month does not belong
+ * in the one strip that is on screen for the whole visit. The language switch
+ * moved to the footer for the same reason: it is a utility, not a destination.
  */
 import TabBar from './TabBar.astro';
 import GelButton from './GelButton.astro';
-import { site, liveProducts, graves, newestProduct } from '../lib/catalog';
-import { formatMonth } from '../lib/format';
+import { site } from '../lib/catalog';
+import { pathFor } from '../i18n/paths';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/config';
 
-const latest = newestProduct;
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
 /*
  * The header action is secondary on purpose. In Aqua a filled blue button is
  * not "the important one" — it is the *default* button, the one Return triggers,
@@ -24,25 +33,16 @@ const latest = newestProduct;
 <header class="site-head">
   <div class="wrap">
     <div class="head-row">
-      <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <a class="brand" href={pathFor(locale, '/')} aria-label={t.header.brandHome(site.name)}>
         <img src="/assets/coryso-mark.png" alt="" width="26" height="26" />
         <span>{site.name}</span>
       </a>
 
-      <TabBar />
+      <TabBar locale={locale} />
 
       <div class="head-cta">
-        <GelButton href={`mailto:${site.email}`} variant="secondary">Say hi</GelButton>
+        <GelButton href={`mailto:${site.email}`} variant="secondary">{t.header.sayHi}</GelButton>
       </div>
     </div>
-
-    <aside class="ribbon" aria-label="Latest">
-      <p>
-        <span class="dot" aria-hidden="true"></span>
-        Last ship: <a href={`/products/${latest.slug}/`}>{latest.name}</a>,{' '}
-        <time datetime={latest.launched}>{formatMonth(latest.launched)}</time>.{' '}
-        {liveProducts.length} live, {graves.length} retired.
-      </p>
-    </aside>
   </div>
 </header>

@@ -50,11 +50,11 @@
 .studio-links a{margin-right:var(--aq-gap-4)}
 .studio-links a:last-child{margin-right:0}
 
-/* --- legal: the window hugs the reading column, and the whole block centres.
-   The body column inside stays at .prose's 68ch; the extra 42px is the
-   20px body padding on each side plus the 1px frame, so the window never
-   outruns the text it holds. ------------------------------------------------ */
-.legal{max-width:calc(68ch + 42px);margin:0 auto}
+/* --- legal ----------------------------------------------------------------
+   The document runs the full width of the page's content column, like every
+   other window on the site. It was previously narrowed to a reading measure,
+   which made the two legal pages the only pages with a different body width. */
+.legal{display:block}
 
 /* --- 404: the product rescue list -------------------------------------- */
 .ships{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--aq-gap-3)}
@@ -76,19 +76,16 @@
   .ships{grid-template-columns:1fr}
 }
 
-/* ==========================================================================
-   STUDIO VOICE
-   The brand line under the h1, and the invitation that introduces the address.
-   Both are visual only: the slogan is never a meta description.
-   ========================================================================== */
-
+/* The brand line under the h1. It is set at the same size and leading as the
+   paragraph below it: the two are one thought in two voices, so they read as
+   a pair rather than as a heading and its caption. Visual only: the slogan is
+   never a meta description. */
 .slogan{
   margin:0 0 var(--aq-gap-3);
-  font-size:var(--aq-t-lede);line-height:27px;
+  font-size:var(--aq-t-body);line-height:26px;
   color:var(--aq-text-secondary);
   letter-spacing:-.2px;
 }
-.identity .slogan{font-size:var(--aq-t-lede);line-height:27px}
 
 .mail .invitation{
   display:block;

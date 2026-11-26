@@ -1,0 +1,190 @@
+---
+/**
+ * Product detail template.
+ *
+ * One template, one page per live product, in either language. Every string on
+ * this page comes from the product record: the name, the tagline, the summary,
+ * the features, the CTA. Nothing here is per-product markup, and nothing is
+ * invented — no price, no rating, no version, no release date beyond the month
+ * we record.
+ *
+ * The window title bar names what the page is ("Product"); the <h1> in the
+ * body carries the product name. A page never says its title twice.
+ */
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import GelButton from '../components/GelButton.astro';
+import ProductIcon from '../components/ProductIcon.astro';
+import { liveProductsFor } from '../lib/catalog';
+import type { Product } from '../lib/catalog';
+import { graph, organizationNode, websiteNode, breadcrumbNode, productNode } from '../lib/jsonld';
+import { formatMonth } from '../lib/format';
+import { pathFor } from '../i18n/paths';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/config';
+import '../styles/detail.css';
+
+export interface Props {
+  locale: Locale;
+  product: Product;
+}
+
+const { locale, product } = Astro.props;
+const t = ui[locale];
+const live = liveProductsFor(locale);
+
+/**
+ * The breadcrumb is declared once and rendered twice: as markup, and as the
+ * BreadcrumbList node. The trail cannot drift from the links.
+ */
+const trail = [
+  { name: t.homeCrumb, path: '/' },
+  { name: t.products.title, path: '/products/' },
+  { name: product.name, path: `/products/${product.slug}/` },
+];
+
+const jsonLd = graph(
+  organizationNode(locale),
+  websiteNode(locale),
+  breadcrumbNode(trail, locale),
+  productNode(product, locale),
+);
+
+/** Internal link to the page itself, external to the product. Never merged. */
+const canonicalPath = `/products/${product.slug}/`;
+const liveHost = new URL(product.url).hostname;
+/** Split on the dots so a long hostname can break after them, never mid-word. */
+const hostParts = liveHost.split('.');
+const hostHead = hostParts.slice(0, -1);
+const hostTail = hostParts[hostParts.length - 1];
+
+/**
+ * Each feature in the data is "Head sentence. Detail sentence." — the design
+ * renders the head in bold, so the split is mechanical rather than editorial.
+ * A feature with no second sentence stays whole.
+ *
+ * The terminator differs by language: English features end their head with
+ * `.?!`, Chinese ones with `。？！`, and Chinese puts no space after it. One
+ * regex per language is the whole difference; the shape of the list is not a
+ * per-language decision and is not made twice.
+ */
+function splitFeature(text: string): { head: string; rest: string } {
+  const match =
+    locale === 'zh'
+      ? text.match(/^([^。？！]{2,40}[。？！])\s*(.+)$/)
+      : text.match(/^([^.?!]{3,60}[.?!])\s+(.+)$/);
+  return match ? { head: match[1], rest: match[2] } : { head: text, rest: '' };
+}
+---
+
+<Base
+  locale={locale}
+  title={product.metaTitle}
+  description={product.summary}
+  path={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumb" aria-label={t.breadcrumb}>
+    <a href={pathFor(locale, '/')}>{t.homeCrumb}</a>
+    <span class="sep" aria-hidden="true">&rsaquo;</span>
+    <a href={pathFor(locale, '/products/')}>{t.products.title}</a>
+    <span class="sep" aria-hidden="true">&rsaquo;</span>
+    <span aria-current="page">{product.name}</span>
+  </nav>
+
+  {/* .detail carries the heading and feature-list treatment, .detail__body the
+      two-column grid. One element holds both so the aside never leaves an
+      empty grid track beside it. */}
+  <div class="detail detail__body">
+    <Window title={t.detail.windowTitle} count={t.detail.status[product.status]}>
+      <div class="detail__head">
+        <ProductIcon product={product} loading="eager" />
+        <div class="detail__intro">
+          <h1>{product.name}</h1>
+          <p class="tagline">{product.tagline}</p>
+        </div>
+      </div>
+
+      <p class="detail__summary">{product.summary}</p>
+
+      <h2 class="detail__sub">{t.detail.whatItDoes}</h2>
+      <ul class="feature-list">
+        {
+          product.features.map((feature) => {
+            const { head, rest } = splitFeature(feature);
+            return (
+              <li>
+                <strong>{head}</strong>
+                {rest ? ` ${rest}` : ''}
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <div class="detail__actions">
+        <GelButton href={product.url} external>{product.cta}</GelButton>
+        <GelButton href={pathFor(locale, '/products/')} variant="secondary">{t.detail.allProducts}</GelButton>
+      </div>
+    </Window>
+
+    <aside class="detail__aside">
+      <Window title={t.detail.detailsTitle}>
+        <table class="spec">
+          <caption class="spec__caption">{t.detail.caption(product.name)}</caption>
+          <tbody>
+            <tr>
+              <th scope="row">{t.detail.platform}</th>
+              <td>{product.operatingSystem}</td>
+            </tr>
+            <tr>
+              <th scope="row">{t.detail.kind}</th>
+              <td>{t.detail.kinds[product.kind]}</td>
+            </tr>
+            <tr>
+              <th scope="row">{t.detail.launched}</th>
+              <td>{formatMonth(product.launched, locale)}</td>
+            </tr>
+            <tr>
+              <th scope="row">{t.detail.liveAt}</th>
+              <td>
+                <a href={product.url} target="_blank" rel="noopener noreferrer">
+                  {hostHead.map((part) => (
+                    <>
+                      <span class="spec__host">{part}.</span>
+                      <wbr />
+                    </>
+                  ))}
+                  <span class="spec__host spec__tail">{hostTail}</span>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </Window>
+    </aside>
+  </div>
+
+  {/* Switching, not browsing: an in-site link per live product, so the detail
+      pages are reachable from each other and not only from the index. The
+      caption names the row of unlabelled squares; the nav keeps its own
+      accessible name. */}
+  <p class="dock__caption">{t.detail.otherProducts}</p>
+  <nav class="dock" aria-label={t.detail.switcher}>
+    <ul class="dock__list">
+      {
+        live.map((item) => (
+          <li>
+            <a
+              href={pathFor(locale, `/products/${item.slug}/`)}
+              aria-label={item.name}
+              aria-current={item.slug === product.slug ? 'page' : undefined}
+            >
+              <ProductIcon product={item} variant="dock" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</Base>
