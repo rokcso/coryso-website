@@ -35,7 +35,10 @@ const jsonLd = graph(
     </p>
   </div>
 
-  <Window title="All products" count={`${liveProducts.length} items`}>
+  {/* No title-bar count: the filter’s own live count sits two lines below it
+      inside this same window, and two counters showing one number is the kind
+      of repetition a reader has to resolve rather than read. */}
+  <Window title="All products">
     <form class="filterbar" data-filter role="search">
       <label for="product-filter">Filter</label>
       <input
@@ -61,8 +64,10 @@ const jsonLd = graph(
               <ProductIcon product={product} />
               <h2><a href={`/products/${product.slug}/`}>{product.name}</a></h2>
             </div>
-            <p>{product.summary}</p>
-            <a class="go" href={product.url} target="_blank" rel="noopener noreferrer">{product.cta}</a>
+            <div class="entry__body">
+              <p>{product.summary}</p>
+              <a class="go" href={product.url} target="_blank" rel="noopener noreferrer">{product.cta}</a>
+            </div>
           </article>
         ))
       }

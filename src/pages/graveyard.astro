@@ -8,6 +8,7 @@
  */
 import Base from '../layouts/Base.astro';
 import Window from '../components/Window.astro';
+import Sunflower from '../components/Sunflower.astro';
 import { graves } from '../lib/catalog';
 import { graveyardLine } from '../lib/voice';
 import { spellNumber, capFirst } from '../lib/format';
@@ -70,7 +71,7 @@ const anchor = (name: string) =>
             </div>
             <div>
               <p>{grave.what}</p>
-              <p class="epitaph"><span class="epitaph-mark" aria-hidden="true">🌻</span> {grave.epitaph}</p>
+              <p class="epitaph"><span class="epitaph-mark"><Sunflower /></span> {grave.epitaph}</p>
               {grave.archive && (
                 <p class="archive">
                   <a href={grave.archive} target="_blank" rel="noopener noreferrer">
@@ -89,7 +90,7 @@ const anchor = (name: string) =>
       <ul>
         {lessons.map((lesson) => <li>{lesson}</li>)}
       </ul>
-      <p class="more"><a href="/products/">See what's alive &rarr;</a></p>
+      <p class="more"><a href="/products/">See what’s alive &rarr;</a></p>
     </div>
   </Window>
 </Base>

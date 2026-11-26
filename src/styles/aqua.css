@@ -206,31 +206,51 @@ p:last-child{margin-bottom:0}
    22% of 26px is 5.7px, the 13px label's box is 24px tall so its cap tops
    start around y=8, and the line-height is fixed — so no glyph pixel ever
    lands on the band, at any zoom. A short specular band keeps the material
-   and keeps the label on the dark body. */
+   and keeps the label on the dark body.
+
+   The band fades to zero at its bottom edge instead of stopping at 4% white,
+   which is what drew the visible chalk line across the middle of the pill.
+   The gradient also carries Aqua's waist — light at the top, darkest just
+   below the mid-line the label sits on, then lighter again at the bottom
+   edge — and the inner bottom glow that makes the material read as gel rather
+   than as paint. Neither addition touches the strip the cap heights occupy.
+
+   The label is regular weight, not bold. HIG, Controls, Push Button
+   Specifications: "Text: System font (13-point Lucida Grande Regular)".
+   Aqua's buttons are strong because of the gel, not because the type is
+   shouted; bolding the label fights the material and is the main reason a
+   web button wearing this skin still read as a web button. */
 .aq-btn{
   position:relative;display:inline-flex;align-items:center;justify-content:center;
   height:26px;padding:0 var(--aq-gap-4);
-  font-family:inherit;font-size:var(--aq-t-ui);line-height:24px;font-weight:700;
+  font-family:inherit;font-size:var(--aq-t-ui);line-height:24px;font-weight:400;
   color:#fff;
-  background:linear-gradient(to bottom,#1c60bd 0%,#17539f 52%,#10406f 100%);
+  background:linear-gradient(to bottom,#1c60bd 0%,#17539f 50%,#123f79 64%,#1a5296 100%);
   border:1px solid #0d3862;border-radius:13px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 1px 2px rgba(10,25,45,.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.30),
+    inset 0 -2px 6px rgba(255,255,255,.20),
+    0 1px 2px rgba(10,25,45,.28);
   cursor:pointer;text-decoration:none;overflow:hidden;
 }
 .aq-btn::before{
   content:"";position:absolute;left:1px;right:1px;top:1px;height:22%;
   border-radius:12px 12px 40px 40px;
-  background:linear-gradient(to bottom,rgba(255,255,255,.55),rgba(255,255,255,.04));
+  background:linear-gradient(to bottom,rgba(255,255,255,.55),rgba(255,255,255,.30) 58%,rgba(255,255,255,0));
   pointer-events:none;
 }
-.aq-btn:hover{background:linear-gradient(to bottom,#2269c8 0%,#1c5aa9 52%,#124a7c 100%);color:#fff;text-decoration:none}
+.aq-btn:hover{background:linear-gradient(to bottom,#2269c8 0%,#1c5aa9 50%,#15497f 64%,#1d5aa0 100%);color:#fff;text-decoration:none}
 .aq-btn:active{background:linear-gradient(to bottom,#0f3f70 0%,#154d92 100%);box-shadow:inset 0 1px 3px rgba(0,0,0,.28)}
 .aq-btn--secondary{
-  background:linear-gradient(to bottom,#ffffff 0%,#f2f4f7 52%,#e2e6eb 100%);
+  background:linear-gradient(to bottom,#ffffff 0%,#f4f6f9 50%,#dfe4ea 64%,#eef1f5 100%);
   border-color:#9aa2ac;color:var(--aq-text-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.90),
+    inset 0 -2px 5px rgba(255,255,255,.85),
+    0 1px 2px rgba(24,36,54,.18);
 }
-.aq-btn--secondary::before{background:linear-gradient(to bottom,rgba(255,255,255,.95),rgba(255,255,255,.15))}
-.aq-btn--secondary:hover{background:linear-gradient(to bottom,#fff 0%,#f7f9fb 52%,#e8ecf0 100%);color:var(--aq-text-primary)}
+.aq-btn--secondary::before{background:linear-gradient(to bottom,rgba(255,255,255,.95),rgba(255,255,255,.45) 58%,rgba(255,255,255,0))}
+.aq-btn--secondary:hover{background:linear-gradient(to bottom,#fff 0%,#f7f9fb 50%,#e4e9ef 64%,#f1f4f7 100%);color:var(--aq-text-primary)}
 .aq-btn--secondary:active{background:linear-gradient(to bottom,#dde2e8,#eef1f5);color:var(--aq-text-primary);box-shadow:inset 0 1px 3px rgba(24,36,54,.14)}
 
 /* ============================================================
@@ -273,17 +293,23 @@ p:last-child{margin-bottom:0}
    (62-web-translation §1.3). The selected segment is therefore black, not
    blue: in Aqua blue means "this is the default action, Return fires it", and
    a selected nav tab is not an action. Blue here made the site's one semantic
-   colour mean two things at once. */
+   colour mean two things at once.
+
+   The bar is sized by its segments, not by the header's leftover width.
+   Stretching it across the row made every cell 185px on a desktop and 86px on
+   a phone — one control at two densities, neither of them the measured one.
+   The segments are near-equal now because their labels are near-equal in
+   length, which is what "near-equal" meant in the sprite in the first place. */
 .tabs{
-  display:flex;flex:1 1 auto;
+  display:flex;flex:0 1 auto;
   background:linear-gradient(to bottom,#dfe4ea,#c9d0d8);
   border:1px solid var(--aq-border-strong);
   border-radius:5px;padding:1px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
 }
 .tabs a{
-  flex:1 1 0;text-align:center;padding:5px var(--aq-gap-2);
-  font-size:var(--aq-t-ui);font-weight:700;color:#39414b;
+  flex:0 1 auto;text-align:center;padding:5px var(--aq-gap-3);
+  font-size:var(--aq-t-ui);font-weight:400;color:#39414b;
   border-left:1px solid #b6bfc9;text-decoration:none;
 }
 .tabs a:first-child{border-left:0}
@@ -297,7 +323,7 @@ p:last-child{margin-bottom:0}
   border-left-color:#0d0d0d;border-radius:4px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
 }
-.head-cta{flex:0 0 auto}
+.head-cta{flex:0 0 auto;margin-left:auto}
 
 /* Status ribbon */
 .ribbon{
@@ -309,7 +335,7 @@ p:last-child{margin-bottom:0}
   width:6px;height:6px;border-radius:50%;background:var(--aq-brand);flex:0 0 auto;
 }
 .ribbon p{margin:0}
-.ribbon a{color:var(--aq-accent-link);font-weight:700}
+.ribbon a{color:var(--aq-accent-link);font-weight:400}
 
 /* ============================================================
    SECTIONS
@@ -333,7 +359,13 @@ section{margin:0 0 var(--aq-gap-8)}
   font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
   max-width:52ch;margin:0 0 var(--aq-gap-5);
 }
-.identity .actions{display:flex;gap:var(--aq-gap-3);flex-wrap:wrap}
+/* HIG, Layout Guidelines: "The default button for dismissing a dialog should
+   go in the lower-right corner. If there's a Cancel button, it should be to
+   the left of the default button." Every action pair on this site had the
+   default button first, i.e. on the left. row-reverse fixes the order on
+   screen while leaving the primary action first in the DOM, so the tab order
+   still reaches the thing you came to do before the way out. */
+.identity .actions{display:flex;gap:var(--aq-gap-3);flex-wrap:wrap;flex-direction:row-reverse;justify-content:flex-end}
 .identity .facts{
   font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);
   margin:0 0 var(--aq-gap-4);
@@ -480,12 +512,18 @@ section{margin:0 0 var(--aq-gap-8)}
 
 /* --- writing / contact --- */
 .narrow{max-width:60ch}
+/* A note is a small window, not a full-width frame with a hole in it. The
+   prose is a 60ch measure, so at 1040px this window carried an empty right
+   half with nothing to balance it. Sizing the window to its measure is what
+   Aqua did with a helper window, and it removes the hole rather than filling
+   it with something the page does not need. */
+#writing .aq-window{max-width:calc(60ch + 42px)}
 .note{
   font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary);
   margin:0 0 var(--aq-gap-4);
 }
 .mail{
-  font-size:var(--aq-t-lede);line-height:27px;font-weight:700;letter-spacing:-.3px;
+  font-size:var(--aq-t-lede);line-height:27px;font-weight:400;letter-spacing:-.3px;
 }
 .mail a{color:var(--aq-accent-link)}
 /* The action sits with the text it belongs to instead of floating to the far
@@ -515,6 +553,8 @@ footer{
   display:flex;justify-content:space-between;gap:var(--aq-gap-4);flex-wrap:wrap;
   padding-top:var(--aq-gap-4);border-top:1px solid var(--aq-hairline);
 }
+/* Same 24px floor, at the 11px caption size the legal strip is set in. */
+.foot-legal a{display:inline-block;padding:6px 0}
 
 /* ============================================================
    RESPONSIVE
@@ -532,7 +572,7 @@ footer{
 @media (max-width:767px){
   .head-row{flex-wrap:wrap;gap:var(--aq-gap-3)}
   .tabs{order:3;flex-basis:100%}
-  .tabs a{padding:6px var(--aq-gap-1);font-size:var(--aq-t-ui)}
+  .tabs a{flex:1 1 0;padding:6px var(--aq-gap-1);font-size:var(--aq-t-ui)}
   .head-cta{margin-left:auto}
   .grid,.craft .cols,.graves{grid-template-columns:1fr}
   .identity .aq-body{padding:var(--aq-gap-5) var(--aq-gap-4)}
@@ -549,8 +589,6 @@ footer{
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
 }
-/* Same 24px floor, at the 11px caption size the legal strip is set in. */
-.foot-legal a{display:inline-block;padding:6px 0}
 
 /* ==========================================================================
    PAGE FURNITURE
@@ -601,7 +639,7 @@ footer{
 }
 
 /* --- two-column detail ------------------------------------------------- */
-.detail{display:grid;grid-template-columns:1fr 240px;gap:var(--aq-gap-5);align-items:start}
+.detail{display:grid;grid-template-columns:1fr 280px;gap:var(--aq-gap-5);align-items:start}
 .detail__aside{display:flex;flex-direction:column;gap:var(--aq-gap-4)}
 .detail h1{margin:0 0 6px;font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.5px}
 .detail .tagline{
@@ -623,46 +661,83 @@ footer{
    so every declaration that used it was invalid at computed-value time. */
 .spec{width:100%;border-collapse:collapse;font-size:var(--aq-t-ui);line-height:18px}
 .spec th,.spec td{padding:6px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--aq-hairline)}
-.spec th{color:var(--aq-text-tertiary);font-weight:400;width:44%}
-.spec td{color:var(--aq-text-primary);font-weight:700}
+.spec th{
+  color:var(--aq-text-tertiary);font-weight:400;
+  /* The label column takes only what its longest label needs, and the value
+     column takes the rest. A percentage split gave "Chrome, Firefox, Edge"
+     135px in a 240px table and broke it into three lines, which made the one
+     short table on the page look like the longest. The gap the percentage used
+     to supply by accident is now stated: 16px, one step of the spacing grid. */
+  width:1%;white-space:nowrap;padding-right:var(--aq-gap-4);
+}
+.spec td{color:var(--aq-text-primary);font-weight:400}
 .spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
 
 /* --- product index ----------------------------------------------------- */
-.index-list{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--aq-gap-4)}
-.entry{
+/* One inset list, not nine boxes. HIG, Layout Guidelines: "As much as
+   possible, use additional space between controls to create groups of
+   controls, rather than group boxes. Excessive use of group boxes creates
+   visual clutter; too many lines and edges can distract users."
+
+   Nine bordered cards inside a bordered window inside a bordered page is
+   three frames deep and says "nine unrelated objects". This is a list of like
+   things, so it gets the shape /graveyard/ already gives its list: one shared
+   frame, hairline separators, and rows that end where their content ends. The
+   home page keeps its grid because that grid is a preview to scan by icon;
+   this page's job is to enumerate. */
+.index-list{
   display:flex;flex-direction:column;
   background:var(--aq-surface-1);
   border:1px solid var(--aq-border);border-radius:var(--aq-radius-sm);
-  padding:var(--aq-gap-4);
+  overflow:hidden;
 }
-.entry__top{display:flex;align-items:center;gap:var(--aq-gap-3);margin-bottom:var(--aq-gap-2)}
-.entry h2{margin:0;font-size:var(--aq-t-h3);line-height:23px;font-weight:700;letter-spacing:-.2px}
+.entry{
+  display:grid;grid-template-columns:220px 1fr;gap:var(--aq-gap-5);align-items:start;
+  padding:var(--aq-gap-4);
+  border-top:1px solid var(--aq-hairline);
+}
+.entry:first-child{border-top:0}
+.entry__top{display:flex;align-items:center;gap:var(--aq-gap-3)}
+.entry h2{margin:0;font-size:var(--aq-t-h3);line-height:24px;font-weight:700;letter-spacing:-.2px}
 .entry h2 a{color:var(--aq-text-primary)}
 .entry h2 a:hover{color:var(--aq-accent-link);text-decoration:underline;text-underline-offset:2px}
+/* The right-hand column would otherwise run to ~90 characters at 1040px. The
+   rest of the site holds prose to 70ch; a list row is still prose. */
+.entry__body{max-width:70ch}
 /* The entry prints the full summary, not a tagline, so it keeps the body
    rhythm: same size, same 26px leading as every other paragraph. */
-.entry p{margin:0 0 var(--aq-gap-4);font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
-.entry .go{margin-top:auto}
+.entry p{margin:0 0 var(--aq-gap-2);font-size:var(--aq-t-body);line-height:26px;color:var(--aq-text-secondary)}
+.entry .go{margin:0;min-height:24px;display:flex;align-items:center}
 
 /* --- filter bar (the only JS on the site) ------------------------------ */
+/* HIG, Layout Guidelines: "Within a group box, no control or label should be
+   positioned within 16 pixels of the box's top, bottom, left, or right
+   borders." This strip is a group box around a control, so it takes 16px and
+   not the 12px it carried. */
 .filterbar{
   display:flex;align-items:center;gap:var(--aq-gap-3);flex-wrap:wrap;
-  margin:0 0 var(--aq-gap-5);padding:var(--aq-gap-3);
+  margin:0 0 var(--aq-gap-5);padding:var(--aq-gap-4);
   background:var(--aq-surface-2);border:1px solid var(--aq-border);
   border-radius:var(--aq-radius-sm);box-shadow:inset 0 1px 2px rgba(24,36,54,.06);
 }
-.filterbar label{font-size:var(--aq-t-ui);font-weight:700;color:var(--aq-text-secondary)}
+.filterbar label{font-size:var(--aq-t-ui);font-weight:400;color:var(--aq-text-secondary)}
 /* Aqua's search field is a capsule, 22px at regular size, with the same
-   radius top and bottom. Ours is 26px tall to clear the target floor. */
+   radius top and bottom. Ours is 26px tall to clear the target floor.
+   It is 320px wide, not however much room the row has left: stretched to
+   816px it read as a progress bar, and a search field is a control, not a
+   track. `.count` takes the free space instead. */
 .filterbar input[type="search"]{
-  flex:1 1 200px;min-width:0;height:26px;padding:0 var(--aq-gap-3);
+  flex:0 1 320px;min-width:0;height:26px;padding:0 var(--aq-gap-3);
   font-family:inherit;font-size:var(--aq-t-ui);
   color:var(--aq-text-primary);background:var(--aq-white);
   border:1px solid var(--aq-border-control);border-radius:13px;
-  box-shadow:inset 0 1px 2px rgba(24,36,54,.10);
+  /* HIG, Text Input Field Specifications: a 3-pixel shadow inside the box.
+     1px of shadow reads as a printed rule; 3px reads as a well you can type
+     into. */
+  box-shadow:inset 0 2px 3px rgba(24,36,54,.14);
 }
 .filterbar input[type="search"]::placeholder{color:var(--aq-text-tertiary)}
-.filterbar .count{font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);white-space:nowrap}
+.filterbar .count{font-size:var(--aq-t-meta);color:var(--aq-text-tertiary);white-space:nowrap;margin-left:auto}
 
 /* --- dock (product switcher, detail pages only) ------------------------ */
 .dock{
@@ -721,7 +796,7 @@ footer{
   margin:0;font-style:italic;font-size:var(--aq-t-small);line-height:20px;
   color:var(--aq-text-secondary);
 }
-.grave-row .archive{margin:var(--aq-gap-2) 0 0;font-size:var(--aq-t-meta);font-weight:700}
+.grave-row .archive{margin:var(--aq-gap-2) 0 0;font-size:var(--aq-t-meta);font-weight:400}
 
 /* --- empty + not-found ------------------------------------------------- */
 .empty{
@@ -732,15 +807,15 @@ footer{
 .notfound{padding:var(--aq-gap-8) var(--aq-gap-5);text-align:center}
 .notfound h1{margin:0 0 var(--aq-gap-2);font-size:var(--aq-t-h1);line-height:36px;font-weight:700;letter-spacing:-.6px}
 .notfound p{margin:0 0 var(--aq-gap-4);color:var(--aq-text-secondary)}
-.notfound .links{display:flex;gap:var(--aq-gap-4);justify-content:center;flex-wrap:wrap;font-size:var(--aq-t-ui);font-weight:700}
+.notfound .links{display:flex;gap:var(--aq-gap-4);justify-content:center;flex-wrap:wrap;flex-direction:row-reverse;font-size:var(--aq-t-ui)}
 
 /* --- responsive ------------------------------------------------------- */
 @media (max-width:1023px){
   .detail{grid-template-columns:1fr}
-  .index-list{grid-template-columns:1fr}
 }
 @media (max-width:767px){
   .grave-row{grid-template-columns:1fr;gap:var(--aq-gap-2)}
+  .entry{grid-template-columns:1fr;gap:var(--aq-gap-2)}
   .page-head h1{font-size:24px;line-height:29px}
   .dock a{width:40px;height:40px}
 }
@@ -755,7 +830,7 @@ footer{
 .identity__grid{display:grid;grid-template-columns:1fr 128px;gap:var(--aq-gap-8);align-items:center}
 .contact__row{display:flex;align-items:flex-end;gap:var(--aq-gap-5);flex-wrap:wrap}
 .contact__row .narrow{flex:1 1 320px}
-.detail__body{display:grid;grid-template-columns:1fr 240px;gap:var(--aq-gap-5);align-items:start}
+.detail__body{display:grid;grid-template-columns:1fr 280px;gap:var(--aq-gap-5);align-items:start}
 
 [hidden]{display:none !important}
 

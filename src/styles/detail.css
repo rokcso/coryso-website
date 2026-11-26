@@ -28,7 +28,10 @@
 }
 
 /* --- actions ----------------------------------------------------------- */
-.detail__actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--aq-gap-3);margin-top:var(--aq-gap-1)}
+/* HIG, Layout Guidelines: the default button sits in the lower-right with the
+   other buttons to its left. row-reverse keeps the primary action first in the
+   DOM (so it stays the first tab stop) and puts it last visually. */
+.detail__actions{display:flex;align-items:center;flex-wrap:wrap;flex-direction:row-reverse;gap:var(--aq-gap-3);margin-top:var(--aq-gap-1)}
 
 /* --- spec table caption ------------------------------------------------ */
 /* Sighted readers get the window title; assistive tech gets the same word on

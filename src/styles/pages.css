@@ -19,9 +19,15 @@
 .learned li:last-child{margin-bottom:0}
 
 /* --- epitaph mark ------------------------------------------------------- */
-/* The sunflower the author put in front of every epitaph, restored as text
-   decoration. It is aria-hidden at the markup, so it is never read aloud. */
-.epitaph-mark{margin-right:4px;filter:saturate(.9)}
+/* The sunflower the author put in front of every epitaph, drawn as an inline
+   SVG (Sunflower.astro) instead of the 🌻 character: that glyph is the
+   operating system's drawing, changes shape per platform, and ignores this
+   palette. The wrapper keeps it on the text's optical line and owns the gap;
+   the SVG carries aria-hidden, so it is never read aloud. */
+.epitaph-mark{
+  display:inline-flex;align-items:center;
+  margin-right:5px;vertical-align:-2px;
+}
 
 /* --- home: the philosophy intro ----------------------------------------- */
 /* The intro paragraph and the three principle columns are two different

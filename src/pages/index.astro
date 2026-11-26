@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Window from '../components/Window.astro';
 import GelButton from '../components/GelButton.astro';
 import ProductCard from '../components/ProductCard.astro';
+import Sunflower from '../components/Sunflower.astro';
 import '../styles/pages.css';
 import { site, liveProducts, graves, newestProduct } from '../lib/catalog';
 import { about, principles, contact, blogLine, archiveLine, slogan } from '../lib/voice';
@@ -51,7 +52,7 @@ const teaser = graves.slice(0, 3);
     </Window>
   </div>
 
-  <!-- 3 · philosophy, in the studio's own words -->
+  <!-- 3 · philosophy, in the studio’s own words -->
   <div class="craft" id="philosophy">
     <Window title="Our Philosophy">
       <p class="note craft__intro">{about[1]}</p>
@@ -77,7 +78,7 @@ const teaser = graves.slice(0, 3);
           <div class="grave">
             <p class="name">{grave.name}</p>
             <p class="what">{grave.what}</p>
-            <p class="epi"><span class="epitaph-mark" aria-hidden="true">🌻</span> {grave.epitaph}</p>
+            <p class="epi"><span class="epitaph-mark"><Sunflower /></span> {grave.epitaph}</p>
           </div>
         ))}
       </div>
@@ -89,7 +90,7 @@ const teaser = graves.slice(0, 3);
   <div id="writing">
     <Window title="Notes from the workshop">
       <p class="note narrow">{blogLine}</p>
-      <p><a href="https://rokcso.com" target="_blank" rel="noopener noreferrer">Read the blog &nearr;</a></p>
+      <p class="more"><a href="https://rokcso.com" target="_blank" rel="noopener noreferrer">Read the blog &nearr;</a></p>
     </Window>
   </div>
 

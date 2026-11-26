@@ -1,0 +1,46 @@
+---
+/**
+ * The sunflower that marks an epitaph.
+ *
+ * It used to be the 🌻 character. An emoji is drawn by whatever font the
+ * operating system ships, so it was a different drawing on every platform, it
+ * ignored this system's colours, and at 14px it rendered as a saturated
+ * full-colour glyph — the only multi-colour element on a page built from one
+ * blue-gray palette and one coral. This is the same idea drawn in the site's
+ * own two colours: the mark's coral for the petals, the text ink for the seed
+ * head.
+ *
+ * It stays decoration: the caller renders it inside an `aria-hidden` wrapper,
+ * so a screen reader reads the epitaph and never the flower.
+ */
+export interface Props {
+  size?: number;
+}
+
+const { size = 14 } = Astro.props;
+
+/** Eight petals at 45° around a seed head, in a 14×14 box. The petals are
+    deliberately smaller than the gaps they sit in: at r=2.4 on a 4.3 ring
+    they overlapped into one coral blob and the flower read as a dot. */
+const petals = Array.from({ length: 8 }, (_, index) => {
+  const angle = (index * Math.PI) / 4;
+  return {
+    cx: (7 + Math.cos(angle) * 4.4).toFixed(2),
+    cy: (7 + Math.sin(angle) * 4.4).toFixed(2),
+  };
+});
+---
+
+<svg
+  viewBox="0 0 14 14"
+  width={size}
+  height={size}
+  focusable="false"
+  aria-hidden="true"
+  class="sunflower"
+>
+  <g fill="var(--aq-brand)">
+    {petals.map((petal) => <circle cx={petal.cx} cy={petal.cy} r="1.85" />)}
+  </g>
+  <circle cx="7" cy="7" r="2.35" fill="var(--aq-text-primary)" />
+</svg>
