@@ -1,0 +1,25 @@
+{
+  "_note": "Korean text for the records in graveyard.json, keyed by project name — a retired project has no slug, and its name is the only stable identifier it has. The build fails on a missing key and on an extra key.",
+  "graves": {
+    "Oregex": {
+      "what": "정규표현식 온라인 도구 상자.",
+      "epitaph": "패턴을 시험하고, 교훈을 남겼습니다."
+    },
+    "Oh My Nav": {
+      "what": "링크 모음 사이트를 모은 링크 모음.",
+      "epitaph": "층이 너무 많았다. 이제 덜어낼 때."
+    },
+    "Z-lib One": {
+      "what": "최신 접속 가능 주소를 따라가는 목록.",
+      "epitaph": "찾아온 독자 한 사람 한 사람에게 감사합니다."
+    },
+    "Skillix": {
+      "what": "Xiaobot 칼럼으로 가는, 골라 둔 입구.",
+      "epitaph": "지식을 한 칼럼씩 골라 왔습니다."
+    },
+    "URLxcode": {
+      "what": "URL 도구 모음. 인코딩, 디코딩, 파라미터 분석.",
+      "epitaph": "공부 삼아 만든 것. 공개는 끝났지만, 개인용 버전은 아직 남아 있습니다."
+    }
+  }
+}

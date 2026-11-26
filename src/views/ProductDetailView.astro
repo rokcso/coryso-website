@@ -21,7 +21,7 @@ import { graph, organizationNode, websiteNode, breadcrumbNode, productNode } fro
 import { formatMonth } from '../lib/format';
 import { pathFor } from '../i18n/paths';
 import { ui } from '../i18n/ui';
-import type { Locale } from '../i18n/config';
+import { SENTENCE_END, type Locale } from '../i18n/config';
 import '../styles/detail.css';
 
 export interface Props {
@@ -63,16 +63,17 @@ const hostTail = hostParts[hostParts.length - 1];
  * renders the head in bold, so the split is mechanical rather than editorial.
  * A feature with no second sentence stays whole.
  *
- * The terminator differs by language: English features end their head with
- * `.?!`, Chinese ones with `。？！`, and Chinese puts no space after it. One
- * regex per language is the whole difference; the shape of the list is not a
- * per-language decision and is not made twice.
+ * The terminator differs by writing system, not by language: Chinese and
+ * Japanese end a sentence with `。？！` and put no space after it, English and
+ * Korean use `.?!` followed by a space. `SENTENCE_END` says which family a
+ * language belongs to, so this function has two rules instead of a growing
+ * chain of comparisons, and the locale list stays in one place.
  */
+const FULLWIDTH_HEAD = /^([^。？！]{2,40}[。？！])\s*(.+)$/;
+const LATIN_HEAD = /^([^.?!]{3,60}[.?!])\s+(.+)$/;
+
 function splitFeature(text: string): { head: string; rest: string } {
-  const match =
-    locale === 'zh'
-      ? text.match(/^([^。？！]{2,40}[。？！])\s*(.+)$/)
-      : text.match(/^([^.?!]{3,60}[.?!])\s+(.+)$/);
+  const match = text.match(SENTENCE_END[locale] === 'fullwidth' ? FULLWIDTH_HEAD : LATIN_HEAD);
   return match ? { head: match[1], rest: match[2] } : { head: text, rest: '' };
 }
 ---

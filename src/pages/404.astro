@@ -9,12 +9,12 @@
  *
  * noindex, and deliberately no JSON-LD: an error page is not an entity.
  *
- * This is the only page that is not bilingual. Hosts serve one 404 document for
- * every missing path — the platform picks the file before any route exists, so
- * there is no request path left to read a language from — so the page is
- * English, and its language switch points at the Chinese home rather than at a
- * /zh/404.html that is not built. Pretending otherwise would mean shipping a
- * second document nothing can ever serve.
+ * This is the only page that exists in one language. Hosts serve one 404
+ * document for every missing path — the platform picks the file before any
+ * route exists, so there is no request path left to read a language from — so
+ * the page is English, and its language switch offers the other three home
+ * pages rather than pointing at a /zh/404.html, a /ja/404.html and a
+ * /ko/404.html that nothing can ever serve.
  *
  * The tombstone is the graveyard's own `.grave` card, reused rather than
  * re-drawn, so the sixth entry cannot drift from the other five. Its name is
@@ -40,7 +40,7 @@ const description = 'No page was ever written at this address. The plot is marke
   description={description}
   path="/404.html"
   noindex
-  alternatePath="/zh/"
+  alternatePath="/"
 >
   {/* Raw markup, because the build strips ordinary comments: this one ships. */}
   <Fragment set:html="<!-- Plot 404. Reserved, never filled. -->" />

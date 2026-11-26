@@ -48,10 +48,9 @@ export function organizationNode(locale: Locale) {
       width: 192,
       height: 192,
     },
-    description:
-      locale === 'zh'
-        ? `一家位于${local.city}的独立软件工作室，做小而用心的产品。`
-        : `An independent software studio in ${local.city}, building small, careful products.`,
+    /* The organization blurb is language, so it lives with the other localized
+       site strings rather than as a branch on the locale here. */
+    description: local.orgDescription,
     email: site.email,
     foundingDate: site.founded,
     address: {

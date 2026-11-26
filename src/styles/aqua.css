@@ -54,15 +54,20 @@
 
   --aq-radius:6px;              /* window corner, measured ≈6px at 1× */
   --aq-radius-sm:4px;           /* wells, rows, list bodies           */
-  --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI",
-    /* Chinese. Not webfonts — the system's own: PingFang on macOS and iOS,
-       Hiragino Sans on older macOS, Microsoft YaHei on Windows, Noto Sans CJK
-       on Android and Linux. They sit after the Latin stack so English text in
-       a Chinese page keeps its Lucida/Segoe drawing, and Chinese resolves to
-       the first installed CJK face instead of to whatever `sans-serif`
-       happens to mean on the reader's machine. Ordering Latin first is also
-       why the English site's metrics are unchanged. */
-    "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  /* Latin first, then Chinese. Not webfonts — the system's own faces: PingFang
+     on macOS and iOS, Hiragino Sans GB on older macOS, Microsoft YaHei on
+     Windows, Noto Sans CJK on Android and Linux. They sit after the Latin stack
+     so Latin text inside a Chinese page keeps its Lucida/Segoe drawing, and
+     Chinese resolves to the first installed CJK face instead of to whatever
+     `sans-serif` happens to mean on the reader's machine. Ordering Latin first
+     is also why the English site's metrics are unchanged.
+
+     Japanese and Korean override this token below rather than being appended
+     here: a font stack cannot serve three writing systems at once. Hiragino
+     Sans (JP) and Apple SD Gothic Neo (KO) are different faces from the
+     Chinese ones, and mixing them puts Japanese glyph shapes under Korean
+     text, which is the first thing a native reader notices. */
+  --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
 
   /* Spacing, on Apple's grid. HIG, Layout: "All spacing between dialog
      elements involves a multiple of 4 pixels — 4, 8, 12, 16, 20, or 24."
@@ -320,14 +325,21 @@ p:last-child{margin-bottom:0}
   /* The pressed segment keeps the track's own corners. A blanket 4px radius
      here rounded the segment on the side that meets its neighbour, which cut a
      notch the width of the corner out of the divider between the two. The
-     first/last rules above already round only the outside edges. */
+     first/last rules above already round only the outside edges.
+
+     The state is carried by the material, not by bold: HIG, Fonts, allows the
+     emphasized face in two places in an interface and a control label is
+     neither. The pressed segment therefore sits two steps darker than the
+     track with the shadow under it, and reads as pushed in at a glance. */
   color:#1c2530;
-  background:linear-gradient(to bottom,#c6ccd4,#e6eaf0);
-  box-shadow:inset 0 1px 2px rgba(24,36,54,.24);
+  background:linear-gradient(to bottom,#aeb6c1,#dde2e9);
+  box-shadow:inset 0 1px 3px rgba(24,36,54,.32);
 }
-/* Chinese needs a wider box than two Latin capitals: the glyphs are full-width
-   at every size. */
-.langs a[lang="zh-Hans"]{padding:0 8px}
+/* The CJK labels need a wider box than two Latin capitals: those glyphs are
+   full-width at every size. */
+.langs a[lang="zh-Hans"],
+.langs a[lang="ja"],
+.langs a[lang="ko"]{padding:0 8px}
 
 .brand{display:flex;align-items:center;gap:var(--aq-gap-2);text-decoration:none;flex:0 0 auto}
 .brand img{width:26px;height:26px;display:block}
@@ -378,17 +390,19 @@ p:last-child{margin-bottom:0}
 
 /* Announcement block (home page). A statement, not a page of prose: the line
    sits on the window's own left edge with the coral status dot in front of it,
-   the way the header ribbon read before the ribbon became navigation. The dot
-   is the only coral on the page, and it is aria-hidden because "a new thing
-   happened" is already in the sentence. */
+   the way the header ribbon read before the ribbon became navigation.
+
+   It is a plain paragraph with an inline dot, not a flex row. As a flex
+   container every text run between the elements became a flex item, so the
+   row's gap landed on both sides of the comma and the full stop — "Shipstry ,
+   August 2026 ." — and the sentence stopped reading as a sentence. */
 .notice{
   margin:0;
-  display:flex;align-items:baseline;gap:var(--aq-gap-2);
   font-size:var(--aq-t-ui);line-height:20px;color:var(--aq-text-secondary);
 }
 .notice .dot{
-  width:7px;height:7px;border-radius:50%;background:var(--aq-brand);
-  flex:0 0 auto;align-self:center;
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--aq-brand);margin-right:var(--aq-gap-2);vertical-align:2px;
 }
 .notice a{color:var(--aq-accent-link);font-weight:400}
 
@@ -876,36 +890,60 @@ footer{
 }
 
 /* ==========================================================================
-   CHINESE TYPOGRAPHY
-   Two corrections, and only two. Chinese is set in the same scale, the same
-   leading and the same tokens as English — it is the same page in another
-   language, not a second design — but Latin type tuning does not survive the
-   translation, and these are the only two places where it visibly did not.
-   Measures were left alone on purpose: `60ch` is the same number of pixels in
-   both languages, and ~33 hanzi per line is inside the comfortable band, so
-   "fixing" it would have been churn.
+   CJK AND HANGUL TYPOGRAPHY
+   Three writing systems, one page design. Chinese, Japanese and Korean are set
+   in the same scale, the same leading and the same tokens as English — this is
+   the same page in another language, not a second design — but Latin type
+   tuning does not survive the translation. These are the places where it
+   visibly did not, and nothing else is changed.
    ========================================================================== */
+
+/* 0 · The face itself. `body` reads --aq-font, and these rules sit on <html>
+   where the lang attribute is, so the whole page — chrome, prose and the
+   wordmark alike — resolves through the right stack. Latin stays first in each
+   one, which is why a Japanese page with an English product name still draws
+   that name in Lucida/Segoe. */
+html:lang(ja){
+  --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI",
+    "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
+}
+html:lang(ko){
+  --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI",
+    "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
 
 /* 1 · Tracking. Every negative letter-spacing in this system was measured
    against Lucida Grande's capitals at 30px and is there to close the air
-   *between Latin letters*. Applied to full-width glyphs it eats the side
-   bearing instead, so Chinese headings came out cramped. Zero is the correct
-   value, not a compromise. */
-:lang(zh) h1,
-:lang(zh) h2,
-:lang(zh) h3,
-:lang(zh) .brand span,
-:lang(zh) .slogan,
-:lang(zh) .mail{letter-spacing:0}
+   *between Latin letters*. Applied to full-width glyphs — hanzi, kana, hangul
+   syllables — it eats the side bearing instead, so the headings came out
+   cramped. Zero is the correct value, not a compromise. */
+:lang(zh) h1, :lang(ja) h1, :lang(ko) h1,
+:lang(zh) h2, :lang(ja) h2, :lang(ko) h2,
+:lang(zh) h3, :lang(ja) h3, :lang(ko) h3,
+:lang(zh) .brand span, :lang(ja) .brand span, :lang(ko) .brand span,
+:lang(zh) .slogan, :lang(ja) .slogan, :lang(ko) .slogan,
+:lang(zh) .mail, :lang(ja) .mail, :lang(ko) .mail{letter-spacing:0}
 
-/* 2 · All-caps labels. `text-transform: uppercase` is a no-op on Chinese, and
+/* 2 · All-caps labels. `text-transform: uppercase` is a no-op on all three, and
    the .5–.7px tracking that goes with it (footer headings, the feature-list
-   label) opens a gap between hanzi that CJK typewriters never use. The size
-   and weight of the label keep doing the job the capitals were doing. */
-:lang(zh) .foot-grid h3,
-:lang(zh) .detail__sub{text-transform:none;letter-spacing:0}
+   label) opens a gap between glyphs that CJK and Hangul typesetting never use.
+   The size and weight of the label keep doing the job the capitals were doing. */
+:lang(zh) .foot-grid h3, :lang(ja) .foot-grid h3, :lang(ko) .foot-grid h3,
+:lang(zh) .detail__sub, :lang(ja) .detail__sub, :lang(ko) .detail__sub{
+  text-transform:none;letter-spacing:0;
+}
 
-/* 3 · The line-height stays 26px at 16px. CJK wants *more* leading than Latin
-   at the same size, not less, and 1.625 was already inside the comfortable
-   band for both. Nothing to change here — recorded so the next pass does not
-   "fix" it into 1.5 and make Chinese feel like a spreadsheet. */
+/* 3 · Line breaking. Chinese and Japanese may break between any two characters,
+   but not in front of a closing bracket or a small kana — `strict` enforces the
+   forbidding rules that `normal` leaves to the browser.
+   Korean is the opposite: it is written with spaces, and breaking *inside* a
+   word is a spelling error to a Korean reader, so `keep-all` holds words
+   together and lets the line break at the spaces. Latin runs (a hostname, a
+   product name) keep their own breaking — `.spec__host` restates `normal` for
+   exactly that reason. */
+:lang(zh), :lang(ja){line-break:strict}
+:lang(ko){word-break:keep-all}
+
+/* 4 · The line-height stays 26px at 16px. All three want *more* leading than
+   Latin at the same size, not less, and 1.625 is inside the comfortable band
+   for every one of them. Recorded so the next pass does not "fix" it into 1.5. */

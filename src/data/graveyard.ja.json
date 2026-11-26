@@ -1,0 +1,25 @@
+{
+  "_note": "Japanese text for the records in graveyard.json, keyed by project name — a retired project has no slug, and its name is the only stable identifier it has. The build fails on a missing key and on an extra key.",
+  "graves": {
+    "Oregex": {
+      "what": "正規表現のオンライン道具箱。",
+      "epitaph": "パターンを試し、教訓が残った。"
+    },
+    "Oh My Nav": {
+      "what": "ナビゲーションサイトのための、ナビ集。",
+      "epitaph": "階層が多すぎた。そろそろ削る番だ。"
+    },
+    "Z-lib One": {
+      "what": "最新の使える URL を追いかけるディレクトリ。",
+      "epitaph": "訪れてくれた読者のひとりひとりに、感謝を。"
+    },
+    "Skillix": {
+      "what": "Xiaobot のコラムへとつながる、選んだ入口。",
+      "epitaph": "知識を、一本ずつ選んできた。"
+    },
+    "URLxcode": {
+      "what": "URL まわりの道具まとめ。エンコード、デコード、パラメータの解析。",
+      "epitaph": "勉強がてら作ったもの。公開は終えたが、手元にはまだ動く版がある。"
+    }
+  }
+}

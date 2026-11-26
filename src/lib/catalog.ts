@@ -24,8 +24,12 @@ import { z } from 'zod';
 import productsRaw from '../data/products.json';
 import graveyardRaw from '../data/graveyard.json';
 import productsZhRaw from '../data/products.zh.json';
+import productsJaRaw from '../data/products.ja.json';
+import productsKoRaw from '../data/products.ko.json';
 import graveyardZhRaw from '../data/graveyard.zh.json';
-import { DEFAULT_LOCALE, type Locale } from '../i18n/config';
+import graveyardJaRaw from '../data/graveyard.ja.json';
+import graveyardKoRaw from '../data/graveyard.ko.json';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '../i18n/config';
 
 interface TextBounds {
   tagline: [number, number];
@@ -38,7 +42,9 @@ interface TextBounds {
 
 const TEXT_BOUNDS: Record<Locale, TextBounds> = {
   en: { tagline: [20, 60], summary: [120, 155], metaTitle: [20, 60], cta: [8, 28], featureMin: 30 },
-  zh: { tagline: [8, 26], summary: [45, 90], metaTitle: [8, 40], cta: [4, 20], featureMin: 14 },
+  zh: { tagline: [8, 30], summary: [45, 95], metaTitle: [8, 40], cta: [4, 22], featureMin: 14 },
+  ja: { tagline: [12, 36], summary: [50, 100], metaTitle: [16, 44], cta: [6, 22], featureMin: 18 },
+  ko: { tagline: [12, 36], summary: [60, 115], metaTitle: [16, 46], cta: [6, 24], featureMin: 20 },
 };
 
 /** The five translated fields, bounded for one language. */
@@ -161,11 +167,23 @@ export const graves: Grave[] = parse(GravesSchema, graveyardRaw.graves, 'graveya
    build-time: every English record must have a translation, and no translation
    may survive a product that was removed.
    ------------------------------------------------------------------------ */
-const ProductsZhSchema = z.record(z.string(), textSchema('zh'));
-const GravesZhSchema = z.record(z.string(), GraveTextSchema);
+const TRANSLATED_LOCALES = LOCALES.filter((locale) => locale !== DEFAULT_LOCALE);
 
-const productsZhText = parse(ProductsZhSchema, productsZhRaw.products, 'products.zh.json');
-const gravesZhText = parse(GravesZhSchema, graveyardZhRaw.graves, 'graveyard.zh.json');
+/**
+ * The raw data for each translated language, one row apiece. Adding a language
+ * is a row here, a table in `ui.ts` and a folder of routes — the pipeline below
+ * is not told how many there are.
+ */
+const PRODUCTS_RAW: Record<string, unknown> = {
+  zh: productsZhRaw.products,
+  ja: productsJaRaw.products,
+  ko: productsKoRaw.products,
+};
+const GRAVES_RAW: Record<string, unknown> = {
+  zh: graveyardZhRaw.graves,
+  ja: graveyardJaRaw.graves,
+  ko: graveyardKoRaw.graves,
+};
 
 /** Fails the build while listing everything missing, not just the first gap. */
 function assertSameRecordSet(
@@ -185,19 +203,9 @@ function assertSameRecordSet(
   throw new Error(`${label} does not match the English records —— build stopped:\n${lines.join('\n')}`);
 }
 
-assertSameRecordSet(products.map((p) => p.slug), productsZhText, 'products.zh.json');
-assertSameRecordSet(graves.map((g) => g.name), gravesZhText, 'graveyard.zh.json');
-
-const productsZh: Product[] = products.map((product) => ({
-  ...product,
-  ...productsZhText[product.slug],
-}));
-
-const gravesZh: Grave[] = graves.map((grave) => ({ ...grave, ...gravesZhText[grave.name] }));
-
-/* The two checks the English data already gets, run again on the Chinese: a
-   translator working record by record is exactly how two products end up
-   sharing a sentence. */
+/* The two checks the English data already gets, run again on every
+   translation: a translator working record by record is exactly how two
+   products end up sharing a sentence. */
 function assertDistinctText(items: Product[], label: string): void {
   const summaries = new Map<string, string>();
   const features = new Map<string, string>();
@@ -222,33 +230,57 @@ function assertDistinctText(items: Product[], label: string): void {
   if (lines.length) throw new Error(`${label} —— build stopped:\n${lines.join('\n')}`);
 }
 
-assertDistinctText(productsZh, 'products.zh.json shares text between records');
+/** A feature list is one fact per feature; every language must list the same facts. */
+function assertSameFeatureCount(english: Product[], translated: Product[], label: string): void {
+  english.forEach((product, index) => {
+    const other = translated[index];
+    if (other.features.length !== product.features.length) {
+      throw new Error(
+        `${label} —— build stopped:\n` +
+          `  · ${product.slug}: ${other.features.length} features against ` +
+          `${product.features.length} in products.json`,
+      );
+    }
+  });
+}
 
-/** A feature list is one fact per feature; the two languages must list the same facts. */
-products.forEach((product, index) => {
-  const translated = productsZh[index];
-  if (translated.features.length !== product.features.length) {
-    throw new Error(
-      'products.zh.json —— build stopped:\n' +
-        `  · ${product.slug}: ${translated.features.length} Chinese features against ` +
-        `${product.features.length} English ones`,
-    );
-  }
-});
+const productsByLocale = { en: products } as Record<Locale, Product[]>;
+const gravesByLocale = { en: graves } as Record<Locale, Grave[]>;
+
+for (const locale of TRANSLATED_LOCALES) {
+  const productLabel = `products.${locale}.json`;
+  const productText = parse(
+    z.record(z.string(), textSchema(locale)),
+    PRODUCTS_RAW[locale],
+    productLabel,
+  );
+  assertSameRecordSet(products.map((p) => p.slug), productText, productLabel);
+
+  const translated = products.map((product) => ({ ...product, ...productText[product.slug] }));
+
+  assertDistinctText(translated, `${productLabel} shares text between records`);
+  assertSameFeatureCount(products, translated, productLabel);
+  productsByLocale[locale] = translated;
+
+  const graveLabel = `graveyard.${locale}.json`;
+  const graveText = parse(z.record(z.string(), GraveTextSchema), GRAVES_RAW[locale], graveLabel);
+  assertSameRecordSet(graves.map((g) => g.name), graveText, graveLabel);
+  gravesByLocale[locale] = graves.map((grave) => ({ ...grave, ...graveText[grave.name] }));
+}
 
 export const liveProducts = products.filter((p) => p.status === 'live');
 
 /** The records for one language. Everything downstream takes a locale. */
 export function productsFor(locale: Locale): Product[] {
-  return locale === DEFAULT_LOCALE ? products : productsZh;
+  return productsByLocale[locale];
 }
 
 export function liveProductsFor(locale: Locale): Product[] {
-  return productsFor(locale).filter((p) => p.status === 'live');
+  return productsByLocale[locale].filter((p) => p.status === 'live');
 }
 
 export function gravesFor(locale: Locale): Grave[] {
-  return locale === DEFAULT_LOCALE ? graves : gravesZh;
+  return gravesByLocale[locale];
 }
 
 /** The most recently launched live product, in the caller's language. */
@@ -397,14 +429,32 @@ export const site = {
  * It renders identically in both languages, which is the correct outcome and
  * not an omission.
  */
-const siteText: Record<Locale, { city: string; positioning: string }> = {
+const siteText: Record<
+  Locale,
+  { city: string; positioning: string; orgDescription: string }
+> = {
   en: {
     city: 'Sheridan, Wyoming',
     positioning: 'Small software that stays out of the way',
+    orgDescription:
+      'An independent software studio in Sheridan, Wyoming, building small, careful products.',
   },
   zh: {
     city: '怀俄明州谢里登',
     positioning: '不挡路的小软件',
+    orgDescription: '一家位于怀俄明州谢里登的独立软件工作室，做小而用心的产品。',
+  },
+  ja: {
+    city: 'ワイオミング州シェリダン',
+    positioning: '邪魔をしない、小さなソフトウェア',
+    orgDescription:
+      'ワイオミング州シェリダンにある独立系ソフトウェアスタジオ。小さく、丁寧な製品をつくっています。',
+  },
+  ko: {
+    city: '와이오밍주 셰리든',
+    positioning: '거슬리지 않는 작은 소프트웨어',
+    orgDescription:
+      '와이오밍주 셰리든에 있는 독립 소프트웨어 스튜디오. 작고 꼼꼼한 제품을 만듭니다.',
   },
 };
 

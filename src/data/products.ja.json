@@ -1,0 +1,104 @@
+{
+  "_note": "Japanese text for the records in products.json, keyed by slug. Facts that are not language — slug, name, url, icon, launch month, kind, platform — live only in products.json and are never repeated here. The build fails on a missing key, on an extra key, and on a feature count that does not match the English record.",
+  "products": {
+    "outlast-ing": {
+      "tagline": "時計に消されるランキングゲーム。",
+      "summary": "実際にお金が動くランキングゲーム。時間を買って上の席に居続ける。最後まで残るのは誰かは、時計が決めます。ルールはシンプルで、順位は誰にでも見えます。",
+      "features": [
+        "資源は時間。買った時間のぶんだけ、ランキングに残れます。",
+        "ランキングは公開です。全員の残り時間が同じボードに並ぶので、順位を内緒にはできません。",
+        "決めるのは時計。判断で勝つ人はいません。時間が尽きたとき、結果はもう出ています。"
+      ],
+      "metaTitle": "outlast.ing — お金が動くランキングゲーム",
+      "cta": "outlast.ing へ"
+    },
+    "bluenoise": {
+      "tagline": "X のノイズフィルター。動くのは、手元のマシンで。",
+      "summary": "X のためのブラウザ拡張。うるさいリプライ、投稿、広告をふるい落とします。照合は端末の中で完結し、タイムラインは静かに、外へ出るものは何もありません。",
+      "features": [
+        "ローカルで動きます。フィルタリングはブラウザの中で起き、サーバーは通りません。",
+        "リプライ、投稿、広告を別々に。スイッチは三つに分かれていて、残したいタイムラインを自分で決められます。",
+        "何も送り返しません。アカウントも、計測も、漏れるサーバーもありません。"
+      ],
+      "metaTitle": "BlueNoise — X のノイズフィルター",
+      "cta": "GitHub で見る"
+    },
+    "foldlink": {
+      "tagline": "きれいなリンクを、正しくコピー。タブが何本あっても。",
+      "summary": "Chromium の拡張。リンクから追跡パラメータを外し、素の URL、Markdown リンク、短縮リンク、QR コードのどれかでコピーします。タブ一本でも、まとめてでも。",
+      "features": [
+        "出力は四種類。素の URL、Markdown リンク、短縮リンク、QR コード。",
+        "タブをまたげます。ウィンドウ一杯のタブを選んで、一度にコピーできます。",
+        "追跡は落とします。UTM パラメータやクリック ID がクリップボードに紛れ込むことはありません。"
+      ],
+      "metaTitle": "FoldLink — どのタブからでも、きれいなリンク",
+      "cta": "foldlink.app へ"
+    },
+    "shipstry": {
+      "tagline": "つくる人と、早く見つける人のための出荷台帳。",
+      "summary": "出荷台帳です。つくった人が登録し、早く見つけたい人が人より先に出会う。順番を決めるのは編集部ではなく、コミュニティです。",
+      "features": [
+        "つくった人が登録します。製品ひとつに記録ひとつ、公開した日付つきで。",
+        "早い人は、人より先に見られます。並び順はコミュニティが決めます。",
+        "誰でも使えます。製品の登録に招待は要りません。"
+      ],
+      "metaTitle": "Shipstry — つくる人のための出荷台帳",
+      "cta": "shipstry.com へ"
+    },
+    "arclet-copier": {
+      "tagline": "いま開いている URL を、追跡だけ外してコピー。",
+      "summary": "Chrome の拡張。いま見ているページのアドレスを、要らないパラメータだけ外してコピーします。素のリンクでも、Markdown でも。",
+      "features": [
+        "キーひとつ。いまのページのアドレスがクリップボードへ入ります。",
+        "ルールは自分で決めます。残るのは、自分が残すと決めたパラメータだけ。",
+        "素のリンクか Markdown か。形式は設定であって、二つ目のコマンドではありません。"
+      ],
+      "metaTitle": "Arclet Copier — 追跡なしで URL をコピー",
+      "cta": "arcletcopier.com へ"
+    },
+    "nookmark": {
+      "tagline": "ブックマークは端末の中に。整理は AI が。",
+      "summary": "Chrome のブックマーク拡張。ブックマークはブラウザに残り、説明文は AI が書きます。自分で書き出すとき以外、何もマシンの外へ出ません。",
+      "features": [
+        "ブックマークはブラウザの中。アカウントも、同期サーバーもありません。",
+        "説明文はおまかせ。AI がページを読み、一行の要約を書きます。",
+        "書き出しは手動。自分で頼まないかぎり、何もマシンの外へ出ません。"
+      ],
+      "metaTitle": "Nookmark — 手元に残る、Chrome の AI ブックマーク",
+      "cta": "Chrome に追加"
+    },
+    "feishu-document-creator": {
+      "tagline": "Feishu の URL から、タブを開かずにドキュメントへ。",
+      "summary": "Feishu と Lark のための Raycast 拡張。ドキュメントの URL を貼れば、キーボードから離れずにそのドキュメントが開きます。Raycast で無料。",
+      "features": [
+        "Feishu か Lark の URL を貼る。ドキュメントはキーボードから開きます。",
+        "ブラウザのタブは要りません。大事なのは、やっていたことを見失わないこと。",
+        "Raycast で無料。Raycast ストアから入れられます。"
+      ],
+      "metaTitle": "Feishu Document Creator — Raycast 拡張",
+      "cta": "Raycast で開く"
+    },
+    "hugo-bear-neo": {
+      "tagline": "Bear Blog のテーマを、Hugo へ。",
+      "summary": "Hugo のテーマ。Hugo Bear Blog から移植し、その元は Bear Blog です。いいねボタン、自動生成の目次、そして主張しない組版。",
+      "features": [
+        "Bear Blog から、Hugo Bear Blog を経て移植。読書の体験は元のままです。",
+        "いいねボタンつき。テーマ側の機能なので、第三者製のウィジェットは要りません。",
+        "目次は自動生成。見出しから組み立てられ、手で管理する必要はありません。"
+      ],
+      "metaTitle": "Hugo Bear Neo — 書く人のための Hugo テーマ",
+      "cta": "GitHub で見る"
+    },
+    "attrikit": {
+      "tagline": "広告のアトリビューションを、自分のサーバーで。",
+      "summary": "自分のサーバーで動くファーストパーティの広告アトリビューション。クリックのデータは置いた場所に残り、導入は一時間ほど。ベンダーの請求書も消えます。",
+      "features": [
+        "ファーストパーティだけ。アトリビューションは、自分が握るインフラの上で動きます。",
+        "クリックのデータは動きません。自分のデータベースにあり、誰かのダッシュボードにはありません。",
+        "導入は一時間ほど。セルフホストなので、サブスクリプションはありません。"
+      ],
+      "metaTitle": "AttriKit — セルフホストの広告アトリビューション",
+      "cta": "attrikit.com へ"
+    }
+  }
+}

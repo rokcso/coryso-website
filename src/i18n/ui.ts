@@ -317,6 +317,302 @@ const zh: typeof en = {
   },
 };
 
-export const ui: Record<Locale, typeof en> = { en, zh };
+const ja: typeof en = {
+  localeName: '日本語',
+  localeLabel: '日本語',
+
+  skip: '本文へスキップ',
+  homeCrumb: 'ホーム',
+  breadcrumb: 'パンくずリスト',
+  language: '言語',
+
+  nav: {
+    primary: 'メインメニュー',
+    products: 'プロダクト',
+    graveyard: '墓地',
+    studio: 'スタジオ',
+    writing: '書きもの',
+  },
+
+  header: {
+    brandHome: (name: string) => `${name}、ホームへ`,
+    sayHi: 'ひとこと送る',
+  },
+
+  notice: {
+    title: 'お知らせ',
+    label: '最新',
+    lastShipPrefix: '最新のリリース：',
+    lastShipSeparator: '、',
+    lastShipSuffix: '。',
+  },
+
+  footer: {
+    /* No space after the city: it is Japanese text, so the particle attaches
+       to it. The spaces around Latin numerals ("2024 年") are the opposite
+       convention and stay. */
+    strip: (city: string) => `${city}で小さなソフトウェアをつくる、独立したスタジオです。`,
+    products: 'プロダクト',
+    elsewhere: 'ほかの場所',
+    allProducts: (n: number) => `全 ${n} 件のプロダクト`,
+    graveyard: (n: number) => `墓地（${n}）`,
+    studio: 'スタジオ',
+    blog: 'ブログ',
+    copyright: (from: string, to: number, legal: string) =>
+      `© ${from}–${to} ${legal}. 無断転載を禁じます。`,
+    privacy: 'プライバシーポリシー',
+    terms: '利用規約',
+  },
+
+  home: {
+    meta: (city: string, live: number, retired: number, positioning: string) =>
+      `${city}の独立スタジオ。${live} 件が稼働中、${retired} 件が引退。${positioning}。`,
+    aboutTitle: 'このスタジオについて',
+    est: (year: string) => `${year} 年創業`,
+    facts: (year: string, city: string) => `${year} 年から · ${city}`,
+    browseAll: 'すべてのプロダクトを見る',
+    philosophy: 'ものづくりの考え方',
+    productsTitle: 'プロダクト',
+    countItems: (n: number) => `${n} 件`,
+    allProducts: (n: number) => `全 ${n} 件のプロダクト`,
+    philosophyTitle: '私たちの考え方',
+    graveyardTitle: '墓地',
+    countRetired: (n: number) => `${n} 件が引退`,
+    visitGraveyard: '墓地を見に行く',
+    writingTitle: '工房のノート',
+    readBlog: 'ブログを読む',
+    contactTitle: 'お問い合わせ',
+    writeToUs: 'メールを書く',
+  },
+
+  products: {
+    metaTitle: (n: number, name: string) => `プロダクト ${n} 件 — ${name}`,
+    meta:
+      'Coryso Studio が公開しているプロダクトの一覧。Chrome 拡張、ウェブアプリ、' +
+      'Raycast 拡張、Hugo テーマ。どれも一つの仕事だけを引き受けます。',
+    title: 'プロダクト',
+    lede: (n: number) => `つくった ${n} 個は、どれも現役です。それぞれが一つの仕事だけをします。`,
+    windowTitle: 'すべてのプロダクト',
+    filter: '絞り込み',
+    filterPlaceholder: '名前、環境、できること',
+    count: (n: number) => `${n} 件のプロダクト`,
+    countSome: '{total} 件中 {shown} 件を表示',
+    empty: '該当するものがありません。短い言葉で試してください。',
+  },
+
+  detail: {
+    windowTitle: 'プロダクト',
+    status: { live: '公開中', beta: 'ベータ', retired: '終了' },
+    whatItDoes: 'できること',
+    allProducts: 'すべてのプロダクト',
+    detailsTitle: '詳細',
+    caption: (name: string) => `${name} の詳細`,
+    /* 「対応環境」, not 「プラットフォーム」: it is the word Japanese software
+       pages actually use for this row, and at seven characters the loanword
+       was wide enough to push "Chrome, Firefox, Edge" onto a second line in a
+       240px table. */
+    platform: '対応環境',
+    kind: '種類',
+    launched: '公開時期',
+    liveAt: '公開先',
+    kinds: {
+      extension: 'ブラウザ拡張',
+      webapp: 'ウェブアプリ',
+      raycast: 'Raycast 拡張',
+      theme: 'テーマ',
+      selfhosted: 'セルフホスト',
+    },
+    otherProducts: 'ほかのプロダクト',
+    switcher: 'プロダクトの切り替え',
+  },
+
+  graveyard: {
+    metaTitle: (name: string) => `墓地 — ${name} が手放したプロダクト`,
+    meta:
+      'Coryso Studio がつくり、公開し、手放した五つのプロダクト。Oregex、Oh My Nav、' +
+      'Z-lib One、Skillix、URLxcode。何をしていたのか、なぜ止めたのか。',
+    title: '墓地',
+    windowTitle: '去っていったものたち',
+    count: (n: number) => `全 ${n} 件`,
+    intro:
+      'このページのものは、どれも壊れてはいません。どれも一度は仕上がり、使われ、そして別の何かに' +
+      '追い越されました。代わりになるもの、もっとよい考え、あるいはその問題そのものの終わり。' +
+      '動いているものだけを見せるスタジオは、記録の半分しか見せていません。だから残しています。',
+    learnedTitle: '学んだこと',
+    lessons: [
+      '誰も戻ってこない道具は、道具ではなかった。それはデモです。',
+      '検索窓がすでにやれることは、検索窓には勝てません。',
+      'ディレクトリの値打ちは、それが指しているものの値打ちまで。',
+    ],
+    seeAlive: '生きているものを見る',
+    archive: 'アーカイブ',
+  },
+
+  studio: {
+    metaTitle: (name: string) => `スタジオ — ${name}`,
+    meta: (city: string) =>
+      `${city}にある、小さな独立系ソフトウェアスタジオ。何をつくると決め、どう仕上げ、` +
+      '返事を書く本人にはどう届くのか。',
+    title: 'スタジオ',
+    aboutTitle: '私たちについて',
+    philosophyTitle: '私たちの考え方',
+    contactTitle: 'お問い合わせ',
+    writeToUs: 'メールを書く',
+    blog: 'ブログ',
+  },
+
+  legal: {
+    document: '文書',
+    updated: '最終更新：',
+    privacy: 'プライバシーポリシー',
+    terms: '利用規約',
+  },
+};
+const ko: typeof en = {
+  localeName: '한국어',
+  localeLabel: '한국어',
+
+  skip: '본문으로 건너뛰기',
+  homeCrumb: '홈',
+  breadcrumb: '현재 위치',
+  language: '언어',
+
+  nav: {
+    primary: '주요 메뉴',
+    products: '제품',
+    graveyard: '묘지',
+    studio: '스튜디오',
+    writing: '글',
+  },
+
+  header: {
+    brandHome: (name: string) => `${name}, 홈으로`,
+    sayHi: '한마디 보내기',
+  },
+
+  notice: {
+    title: '공지',
+    label: '최신',
+    lastShipPrefix: '최근 출시: ',
+    lastShipSeparator: ', ',
+    lastShipSuffix: '.',
+  },
+
+  footer: {
+    strip: (city: string) => `${city}에서 작은 소프트웨어를 만드는 독립 스튜디오입니다.`,
+    products: '제품',
+    elsewhere: '다른 곳',
+    allProducts: (n: number) => `제품 ${n}개 모두 보기`,
+    graveyard: (n: number) => `묘지 (${n})`,
+    studio: '스튜디오',
+    blog: '블로그',
+    copyright: (from: string, to: number, legal: string) =>
+      `© ${from}–${to} ${legal}. 무단 전재 및 재배포 금지.`,
+    privacy: '개인정보 처리방침',
+    terms: '이용약관',
+  },
+
+  home: {
+    meta: (city: string, live: number, retired: number, positioning: string) =>
+      `${city}의 독립 스튜디오. 제품 ${live}개 운영 중, ${retired}개 은퇴. ${positioning}.`,
+    aboutTitle: '이 스튜디오에 대해',
+    est: (year: string) => `${year}년 설립`,
+    facts: (year: string, city: string) => `${year}년부터 · ${city}`,
+    browseAll: '제품 전체 보기',
+    philosophy: '일하는 방식',
+    productsTitle: '제품',
+    countItems: (n: number) => `${n}개`,
+    allProducts: (n: number) => `제품 ${n}개 모두 보기`,
+    philosophyTitle: '우리가 일하는 방식',
+    graveyardTitle: '묘지',
+    countRetired: (n: number) => `${n}개 은퇴`,
+    visitGraveyard: '묘지 보러 가기',
+    writingTitle: '작업실 노트',
+    readBlog: '블로그 읽기',
+    contactTitle: '연락처',
+    writeToUs: '메일 보내기',
+  },
+
+  products: {
+    metaTitle: (n: number, name: string) => `제품 ${n}개 — ${name}`,
+    meta:
+      'Coryso Studio가 공개한 모든 제품. Chrome 확장 프로그램, 웹 앱, Raycast 확장 ' +
+      '프로그램, Hugo 테마. 저마다 한 가지 일만 합니다.',
+    title: '제품',
+    lede: (n: number) => `직접 만든 ${n}개, 모두 살아 있습니다. 저마다 한 가지 일만 합니다.`,
+    windowTitle: '모든 제품',
+    filter: '필터',
+    filterPlaceholder: '이름, 플랫폼, 하는 일',
+    count: (n: number) => `제품 ${n}개`,
+    countSome: '{total}개 중 {shown}개 표시',
+    empty: '해당하는 것이 없습니다. 더 짧은 단어로 해 보세요.',
+  },
+
+  detail: {
+    windowTitle: '제품',
+    status: { live: '운영 중', beta: '베타', retired: '은퇴' },
+    whatItDoes: '하는 일',
+    allProducts: '모든 제품',
+    detailsTitle: '세부 정보',
+    caption: (name: string) => `${name} 세부 정보`,
+    platform: '플랫폼',
+    kind: '종류',
+    launched: '공개 시기',
+    liveAt: '공개 위치',
+    kinds: {
+      extension: '브라우저 확장 프로그램',
+      webapp: '웹 앱',
+      raycast: 'Raycast 확장 프로그램',
+      theme: '테마',
+      selfhosted: '셀프 호스팅',
+    },
+    otherProducts: '다른 제품',
+    switcher: '제품 전환',
+  },
+
+  graveyard: {
+    metaTitle: (name: string) => `묘지 — ${name}가 놓아준 프로젝트`,
+    meta:
+      'Coryso Studio가 만들고, 공개하고, 놓아준 다섯 개의 프로젝트. Oregex, Oh My Nav, ' +
+      'Z-lib One, Skillix, URLxcode. 무엇을 했고, 왜 멈췄는지.',
+    title: '묘지',
+    windowTitle: '떠나간 것들',
+    count: (n: number) => `${n}개`,
+    intro:
+      '이 페이지에 있는 것들은 하나도 고장 나지 않았습니다. 모두 끝까지 만들어지고, 쓰였고, ' +
+      '그리고 무언가에 자리를 내줬습니다. 대체품, 더 나은 생각, 아니면 그 문제 자체의 끝. ' +
+      '아직 돌아가는 것만 보여주는 스튜디오는 기록의 절반만 보여주는 셈입니다. 그래서 남겨 둡니다.',
+    learnedTitle: '배운 것',
+    lessons: [
+      '아무도 다시 찾지 않는 도구는 도구가 아니었습니다. 데모였습니다.',
+      '검색창이 이미 하는 일은 검색창을 이기지 못합니다.',
+      '디렉터리의 값은 그것이 가리키는 것의 값과 같습니다.',
+    ],
+    seeAlive: '살아 있는 것 보기',
+    archive: '아카이브',
+  },
+
+  studio: {
+    metaTitle: (name: string) => `스튜디오 — ${name}`,
+    meta: (city: string) =>
+      `${city}에 있는 작은 독립 소프트웨어 스튜디오. 무엇을 만들지 정하고, 어떻게 끝내고, ` +
+      '답장을 쓰는 사람에게 어떻게 닿는지.',
+    title: '스튜디오',
+    aboutTitle: '우리 소개',
+    philosophyTitle: '우리가 일하는 방식',
+    contactTitle: '연락처',
+    writeToUs: '메일 보내기',
+    blog: '블로그',
+  },
+
+  legal: {
+    document: '문서',
+    updated: '마지막 업데이트: ',
+    privacy: '개인정보 처리방침',
+    terms: '이용약관',
+  },
+};
+
+export const ui: Record<Locale, typeof en> = { en, zh, ja, ko };
 
 export type Strings = typeof en;
