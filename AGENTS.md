@@ -1,0 +1,153 @@
+# AGENTS.md
+
+Guidance for working in this repository. `README.md` covers the human-facing
+overview; this file holds the conventions, the enforced rules and the gotchas.
+
+## What this is
+
+The marketing site for Coryso Studio, a small independent software studio:
+a home page, a product hub, one page per live product, a graveyard, a studio
+page, two legal pages and a 404 — sixteen pages today, but the count is derived
+from the data, never hard-coded.
+
+The visual language is a deliberate tribute to Apple's Aqua era: pinstripes, gel
+buttons, window chrome, navy panel headers. It is a 2007-era web page, **not** a
+simulated desktop. Read `docs/design/99-design-spec.md` before changing anything
+visual; its §1 ruling table beats every other document and every later instinct.
+
+**Everything in this repository is written in English** — comments, documentation
+and commit messages.
+
+## Commands
+
+```bash
+pnpm install
+pnpm dev      # asset pipeline, then dev server on :4321
+pnpm build    # asset pipeline, then static build into dist/
+pnpm preview  # serve the built output
+pnpm deploy   # build, then `cf deploy ./dist`
+```
+
+Always build through the package script: the icon pipeline only runs there, and
+it fails the build on a malformed asset. Never run `astro build` directly.
+
+`dist/` is gitignored and never committed.
+
+## Architecture
+
+```
+src/
+  data/products.json      9 product records — the only place product facts live
+  data/graveyard.json     5 retired projects
+  lib/catalog.ts          Zod schema + derived helpers (icons, monograms, site)
+  lib/jsonld.ts           structured data builders, one @graph per page
+  lib/nav.ts              primary navigation, single source
+  lib/voice.ts            the studio's own copy, rendered on two pages
+  lib/format.ts           date and number formatting
+  styles/aqua.css         the whole design system: tokens, materials, components
+  components/             Window, TabBar, GelButton, ProductIcon, ProductCard, ...
+  layouts/Base.astro      head, header, footer
+  pages/                  routes
+scripts/icons.mjs         asset pipeline (runs before every build)
+public/                   _redirects, _headers, robots.txt, favicons
+docs/design/              the design and decision record
+```
+
+### Content flows one way
+
+`products.json` → Zod validation at build time → every page, `<meta description>`
+and JSON-LD node. There is exactly one description field, `summary`: it feeds the
+visible text, the meta description and the structured data, so the three cannot
+drift apart. `src/lib/catalog.ts` fails the build when a record is invalid, when
+two products share a summary, or when two products share feature text (shared text
+is boilerplate, not a fact).
+
+## Rules that are enforced, not suggested
+
+- **No client JavaScript** except the product filter: ~600 bytes, inlined, only on
+  `/products/`, and progressive — every entry stays visible and the count stays
+  correct with JS disabled.
+- **No `client:*` directives**, no UI framework integrations, no view transitions.
+- **No webfonts.** The stack is `Lucida Grande, Lucida Sans Unicode, Tahoma,
+  Segoe UI`. Layout must not depend on font metrics: no `line-height: normal`,
+  controls carry absolute px line-height and a `min-height`.
+- **No emoji as icons.** A product without an icon asset gets a deterministic
+  monogram tile with a hue hashed from its name (two products currently rely on
+  this). The 🌻 in a graveyard epitaph is prose punctuation, not an icon.
+- **No fake controls.** Anything that looks clickable must be clickable. The
+  traffic lights on a window frame are rendered in the dimmed "inactive window"
+  style, and are `aria-hidden`, precisely so they never suggest an action.
+- **Contrast is a hard gate.** Body text ≥ 4.5:1, large text ≥ 3:1. Use the
+  `--aq-*` tokens; a raw hex value in a component is a bug.
+- **`voice.ts` copy is carried over verbatim** by the owner's instruction. It is
+  brand voice: keep it out of `<meta description>` and JSON-LD, which stay factual.
+
+### Asset pipeline
+
+`scripts/icons.mjs` runs before every build and writes into `public/icons/` and
+`public/assets/` — both gitignored, both fully regenerated, so edit the sources in
+`src/assets/` and nothing else:
+
+- product icons → 128×128 WebP (3.2× the 40px tile, still sharp at 200% zoom)
+- SVGs are **rasterised, not copied**: an SVG loaded through `<img>` resolves its
+  own `prefers-color-scheme` against the viewer's OS, which shipped an invisible
+  icon on a dark-mode machine. Rasterising settles the theme once, at build time.
+- brand mark → 192×192, Open Graph image → 1200×630, at the sizes the markup
+  advertises.
+
+The pipeline **fails the build** when a file is an ICO wearing a `.png` extension,
+or when a rasterised SVG draws nothing (a `var(--x)` fill librsvg could not
+resolve). Add a product icon to `src/assets/icons/` and reference the filename,
+without a path, in `products.json`.
+
+## Adding or changing a product
+
+1. Add the icon to `src/assets/icons/` (SVG preferred; PNG must be a real PNG).
+2. Add the record to `src/data/products.json`. Every field is validated; `summary`
+   must be 120–155 characters because it becomes the meta description.
+3. Write `features` as three distinct facts. Do not reuse a sentence from another
+   product — the build rejects it.
+4. Run `pnpm build`. The product page, the hub entry, the JSON-LD and the sitemap
+   entry are all generated; no other file needs editing.
+
+Retiring a product: set `status: "retired"`, or move it to `graveyard.json` and
+delete the entry. The nav counts, the home page, the header ribbon and the hub all
+read from the data.
+
+## Deployment
+
+A Cloudflare **Worker serving static assets only**, deployed with Cloudflare's
+`cf` CLI to `coryso.com` (`cloudflare.config.ts`; the account ID arrives as
+`CLOUDFLARE_ACCOUNT_ID`, never in the file). Astro emits static output with no
+adapter, so there is no entrypoint and no server logic anywhere.
+
+`public/_redirects` keeps the old hand-written URLs (`/pages/*.html`) pointing at
+their new homes with a single permanent hop. `public/_headers` sets security
+headers, and caching for Astro's fingerprinted `/_astro/*` assets only — `/icons/*`
+and `/assets/*` are not fingerprinted, so they get a day and revalidate rather than
+an immortal cache that would pin a stale icon in every returning browser.
+
+## Documentation
+
+`docs/design/` holds the decision record:
+
+| File | Contents |
+|---|---|
+| `00-brief.md` | charter: goals, constraints, design arguments, rulings R1–R7 |
+| `10-visual-language.md` | tokens, material recipes, type scale, component specs |
+| `20-ia-wireframes.md` | sitemap, URLs, navigation, wireframes, interactions |
+| `30-seo-a11y.md` | metadata, structured data, crawling, performance, WCAG checklist |
+| `40-stack.md` | stack decision and the reasoning behind it |
+| `50-copy.md` | voice rules and the final copy |
+| `60-aqua-visual-reference.md` | research: what Aqua looked like, measured from screenshots |
+| `61-hig-principles.md` | research: the interface rules Apple actually published |
+| `62-web-translation.md` | research: how Apple put Aqua on the web, 2001–2007 |
+| `63-ui-pass.md` | the layout/material doctrine pass, and what it superseded |
+| `99-design-spec.md` | **start here** — rulings, component placement, build order, gates |
+
+`60`–`63` are research records, not specifications: they change no token and no
+rule. When any document disagrees with `99-design-spec.md` §1, §1 wins.
+
+The static mockup the implementation was ported from has been removed: its
+stylesheet was a second copy of `src/styles/aqua.css` and would have drifted. The
+built site is now the reference.
