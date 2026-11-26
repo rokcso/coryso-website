@@ -1,7 +1,7 @@
 ---
 /**
  * /terms/ — one window, one document (C1). The clause text is the
- * old page's, word for word; only the markup and the heading level changed.
+ * old page’s, word for word; only the markup and the heading level changed.
  *
  * The only edits are mechanical: the section titles became <h2>, the address
  * placeholder became a real mailto, and the internal privacy link gained its
@@ -30,7 +30,7 @@ const jsonLd = graph(
 
 <Base title={title} description={description} path="/terms/" jsonLd={jsonLd}>
   {/* The breadcrumb sits outside .legal so it starts at the same left edge as
-      every other page's breadcrumb; only the document keeps the narrow measure. */}
+      every other page’s breadcrumb; only the document keeps the narrow measure. */}
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a>
     <span class="sep" aria-hidden="true">&rsaquo;</span>
@@ -49,12 +49,12 @@ const jsonLd = graph(
         <h2 id="our-approach">Our Approach</h2>
         <p>
           We believe legal terms should be clear, not confusing. These Terms of Service explain how
-          you can use our products and what we expect from each other. We've tried to keep the
+          you can use our products and what we expect from each other. We’ve tried to keep the
           legalese to a minimum.
         </p>
         <p>
-          By using any Coryso product or service, you're agreeing to these terms. If something
-          doesn't make sense, please reach out—we're happy to clarify.
+          By using any Coryso product or service, you’re agreeing to these terms. If something
+          doesn’t make sense, please reach out—we’re happy to clarify.
         </p>
 
         <h2 id="what-we-provide">What We Provide</h2>
@@ -69,17 +69,17 @@ const jsonLd = graph(
         </p>
 
         <h2 id="how-you-can-use-our-products">How You Can Use Our Products</h2>
-        <p>You're free to use our products for personal or commercial purposes, as long as you:</p>
+        <p>You’re free to use our products for personal or commercial purposes, as long as you:</p>
         <p>
-          <strong>Don't reverse engineer, copy, or redistribute our code</strong> unless it's
+          <strong>Don’t reverse engineer, copy, or redistribute our code</strong> unless it’s
           explicitly open source. We put care into building these tools—please respect that work.
         </p>
         <p>
-          <strong>Don't abuse our services.</strong> This includes attempts to harm our systems,
+          <strong>Don’t abuse our services.</strong> This includes attempts to harm our systems,
           exploit vulnerabilities, or use our products for illegal activities.
         </p>
         <p>
-          <strong>Comply with applicable laws.</strong> You're responsible for using our products in
+          <strong>Comply with applicable laws.</strong> You’re responsible for using our products in
           accordance with your local regulations.
         </p>
 
@@ -90,7 +90,7 @@ const jsonLd = graph(
         </p>
         <p>
           For products that store data locally (like Nookmark), you retain full ownership of your
-          data. We don't claim any rights to the content you create or store using our tools.
+          data. We don’t claim any rights to the content you create or store using our tools.
         </p>
 
         <h2 id="intellectual-property">Intellectual Property</h2>
@@ -105,15 +105,15 @@ const jsonLd = graph(
 
         <h2 id="disclaimers">Disclaimers</h2>
         <p>
-          We build software with care, but we can't guarantee perfection. Our products are provided
+          We build software with care, but we can’t guarantee perfection. Our products are provided
           without warranties of any kind, express or implied.
         </p>
         <p>
-          <strong>We don't guarantee uninterrupted service.</strong> Software breaks sometimes. We'll
-          do our best to fix issues quickly, but we can't promise zero downtime.
+          <strong>We don’t guarantee uninterrupted service.</strong> Software breaks sometimes. We’ll
+          do our best to fix issues quickly, but we can’t promise zero downtime.
         </p>
         <p>
-          <strong>Use at your own risk.</strong> While we strive to build reliable tools, you're
+          <strong>Use at your own risk.</strong> While we strive to build reliable tools, you’re
           responsible for how you use them and any consequences that result.
         </p>
 
@@ -131,10 +131,10 @@ const jsonLd = graph(
         <h2 id="changes-and-updates">Changes and Updates</h2>
         <p>
           We may update these terms from time to time to reflect changes in our products or legal
-          requirements. We'll post updates here with a new "Last updated" date.
+          requirements. We’ll post updates here with a new "Last updated" date.
         </p>
         <p>
-          For significant changes, we'll make reasonable efforts to notify users. Continued use of
+          For significant changes, we’ll make reasonable efforts to notify users. Continued use of
           our products after changes means you accept the updated terms.
         </p>
 
@@ -160,13 +160,13 @@ const jsonLd = graph(
 
         <h2 id="the-bottom-line">The Bottom Line</h2>
         <p>
-          Use our products responsibly, respect our work, and don't try to break things. We'll keep
+          Use our products responsibly, respect our work, and don’t try to break things. We’ll keep
           building tools that hopefully make your life a bit better.
         </p>
-        <p>That's really what this is all about.</p>
+        <p>That’s really what this is all about.</p>
 
         <h2 id="contact">Contact</h2>
-        <p>Questions about these terms? Something unclear? We're here to help.</p>
+        <p>Questions about these terms? Something unclear? We’re here to help.</p>
         <p>Email us: <a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
     </Window>

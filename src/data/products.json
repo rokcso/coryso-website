@@ -7,7 +7,7 @@
       "summary": "A real-money leaderboard game. Buy time, compete to stay on top, and watch the clock decide who outlasts everyone. Simple rules; a very public scoreboard.",
       "features": [
         "Time is the resource. You buy it, and the purchase is what keeps you listed.",
-        "The board is public. Everyone's remaining time is on the same leaderboard, so position is never private.",
+        "The board is public. Everyone’s remaining time is on the same leaderboard, so position is never private.",
         "The clock decides. Nobody wins on a decision. When your time runs out, the outcome was already settled."
       ],
       "metaTitle": "outlast.ing \u2014 real-money leaderboard game",
@@ -47,7 +47,7 @@
       "summary": "A Chromium extension that strips tracking parameters, then copies the result as a plain URL, Markdown link, short link, or QR code, from one tab or many.",
       "features": [
         "Four output formats. Plain URL, Markdown link, short link, or a QR code.",
-        "Works across tabs. Select a window's worth of tabs and copy them in one pass.",
+        "Works across tabs. Select a window’s worth of tabs and copy them in one pass.",
         "Strips the tracking. UTM parameters and click IDs do not make it into the clipboard."
       ],
       "metaTitle": "FoldLink \u2014 clean links from any tab",
@@ -167,7 +167,7 @@
       "summary": "First-party ad attribution on your own server. The click data stays where you put it, setup is meant to take an hour, and the vendor invoice goes away.",
       "features": [
         "First-party only. The attribution runs on infrastructure you control.",
-        "The click data stays put. It is in your database, not someone else's dashboard.",
+        "The click data stays put. It is in your database, not someone else’s dashboard.",
         "Setup is meant to take an hour. Self-hosted, so there is no subscription."
       ],
       "metaTitle": "AttriKit \u2014 self-hosted ad attribution",

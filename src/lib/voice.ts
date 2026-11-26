@@ -1,7 +1,7 @@
 /**
- * The studio's own words.
+ * The studio’s own words.
  *
- * This text is carried over from the previous site **verbatim**, on the owner's
+ * This text is carried over from the previous site **verbatim**, on the owner’s
  * instruction. It deliberately breaks the copy rules used for product text:
  * there are no searchable specifics here, because this copy is not selling a
  * feature — it is the studio describing how it thinks.
@@ -19,8 +19,8 @@ export const slogan = 'Code with care, build with delight.';
 /** Two paragraphs, in the original order. */
 export const about: string[] = [
   'Coryso Studio is where thoughtful engineering meets human intuition. ' +
-    "We build digital tools that work so seamlessly, you'll forget they're even there.",
-  "Great software doesn't shout—it quietly solves problems, making your workflow smoother " +
+    "We build digital tools that work so seamlessly, you’ll forget they’re even there.",
+  "Great software doesn’t shout—it quietly solves problems, making your workflow smoother " +
     'and your thinking clearer.',
 ];
 
@@ -47,9 +47,9 @@ export const principles: Principle[] = [
 
 export const contact = {
   body:
-    "We read and reply to every genuine email—questions, feedback, ideas, whatever's on your mind. " +
+    "We read and reply to every genuine email—questions, feedback, ideas, whatever’s on your mind. " +
     'Just please, no spam or unsolicited advertising.',
-  invitation: "Let's start a conversation:",
+  invitation: "Let’s start a conversation:",
   email: site.email,
 };
 
