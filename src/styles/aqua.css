@@ -466,6 +466,40 @@ section{margin:0 0 var(--aq-gap-8)}
 }
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
 
+/* --- the icon that brings its own panel ----------------------------------
+   Two of the nine assets carry an opaque background: BlueNoise's navy field and
+   the mint panel behind FoldLink's F. Both are legitimate artwork, so the
+   assets stay as they are and the shell adapts instead.
+
+   The tile stops being a frame for these. Its white ground, hairline and shadow
+   are removed, because the panel already draws a frame and two frames on one
+   38px icon is what made the corners look wrong: the panel's 90° corners stood
+   inside the tile's 9px radius with the white ground showing through the gap.
+
+   The image also grows past the 88% ink box the pipeline reserves for optical
+   sizing. That reservation exists so nine *marks* read at one weight; a panel
+   is meant to fill its tile, and leaving it inset would show the desk through a
+   2.4px collar. The scale is exact rather than tuned: the artwork occupies
+   88% of the canvas, and 1 / 0.88 puts its edge on the tile's edge. The tile's
+   own overflow:hidden does the rounding, so the panel picks up the 9px corners
+   the marks already have. */
+.tile--fullbleed{
+  /* No border at all, not a transparent one: a transparent 1px border still
+     occupies the ring, and `overflow:hidden` clips content to the padding box,
+     so the panel stopped 1px short of the radius and a white hairline showed
+     between the two curvatures. Removing the border hands that pixel to the
+     artwork; box-sizing keeps the tile 40px square. */
+  background:none;border:0;
+  box-shadow:0 1px 2px rgba(24,36,54,.18);
+}
+/* The artwork fills its own canvas for these (see layOut in scripts/icons.mjs),
+   so nothing is scaled here and no collar is left to show through. */
+.tile__img--fullbleed{transform:none}
+/* The dock anchor draws its own hairline, which would leave the same gap.
+   The selection ring is a box-shadow and sits outside the border, so dropping
+   the border does not weaken the current-item state. */
+.dock a:has(> .tile__img--fullbleed){border:0}
+
 /* Deterministic fallback when a product has no icon asset.
    A monogram tile — never an emoji (glyphs drift across OS fonts).
 

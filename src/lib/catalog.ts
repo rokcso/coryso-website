@@ -295,6 +295,45 @@ export function iconSrc(product: Product): string | null {
   return `/icons/${base}.webp`;
 }
 
+/* ---- icon genre ----------------------------------------------------------
+   The source art is two genres and both are honest: a mark on transparency, or
+   artwork that carries its own opaque panel. The shell has to draw them
+   differently — a mark wants the tile's white ground and hairline, while a
+   panel already *is* its frame, so painting the ground behind it puts two
+   frames on one icon and leaves the panel's square corners standing inside the
+   tile's radius with the ground showing through the gap.
+
+   The genre is measured by scripts/icons.mjs, which writes the map next to the
+   icons it generated. It is a generated file in a gitignored folder, so it is
+   read rather than imported: absent (a build that skipped the pipeline), every
+   icon falls back to `mark`, which is the pre-existing behaviour.
+   ------------------------------------------------------------------------- */
+export type IconGenre = 'mark' | 'fullbleed';
+
+let genreMap: Record<string, IconGenre> | null = null;
+
+function iconGenres(): Record<string, IconGenre> {
+  if (genreMap) return genreMap;
+  try {
+    genreMap = JSON.parse(
+      globalThis.process?.getBuiltinModule?.('node:fs').readFileSync(
+        new URL('../../public/icons/genres.json', import.meta.url),
+        'utf8',
+      ),
+    ) as Record<string, IconGenre>;
+  } catch {
+    genreMap = {};
+  }
+  return genreMap;
+}
+
+/** How an icon must be drawn: as a mark on the tile's ground, or edge to edge. */
+export function iconGenre(product: Product): IconGenre {
+  if (!product.icon) return 'mark';
+  const base = product.icon.replace(/\.[^.]+$/, '');
+  return iconGenres()[base] ?? 'mark';
+}
+
 /* ---- monogram -----------------------------------------------------------
    The fallback for a product with no icon asset: one letter on a hashed hue.
 

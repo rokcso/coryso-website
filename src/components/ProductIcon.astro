@@ -10,7 +10,7 @@
  * between Apple, Windows and Android, which breaks the "identical everywhere"
  * rule the rest of the design holds to.
  */
-import { monogramFill, monogramEdge, monogramLetter, iconSrc } from '../lib/catalog';
+import { monogramFill, monogramEdge, monogramLetter, iconSrc, iconGenre } from '../lib/catalog';
 import type { Product } from '../lib/catalog';
 
 export interface Props {
@@ -22,6 +22,10 @@ export interface Props {
 const { product, variant = 'tile', loading = 'lazy' } = Astro.props;
 const src = iconSrc(product);
 const letter = monogramLetter(product.name);
+/* Artwork that carries its own panel is drawn edge to edge; a mark is drawn on
+   the tile's own ground. See iconGenre in lib/catalog.ts. */
+const fullBleed = iconGenre(product) === 'fullbleed';
+const imgClass = fullBleed ? 'tile__img tile__img--fullbleed' : 'tile__img';
 
 /* The fill and its edge come from the module that also holds the contrast
    gate, so the colour a reader sees and the colour the build measured cannot
@@ -32,8 +36,8 @@ const monogramStyle = `--mono-fill:${monogramFill(product.name)};--mono-edge:${m
 {
   variant === 'tile' ? (
     src ? (
-      <span class="tile">
-        <img src={src} alt="" width="40" height="40" loading={loading} decoding="async" />
+      <span class:list={['tile', fullBleed && 'tile--fullbleed']}>
+        <img class={imgClass} src={src} alt="" width="40" height="40" loading={loading} decoding="async" />
       </span>
     ) : (
       <span class="tile tile--mono" style={monogramStyle} aria-hidden="true">
@@ -41,7 +45,7 @@ const monogramStyle = `--mono-fill:${monogramFill(product.name)};--mono-edge:${m
       </span>
     )
   ) : src ? (
-    <img src={src} alt="" width="44" height="44" loading="lazy" decoding="async" />
+    <img class={imgClass} src={src} alt="" width="44" height="44" loading="lazy" decoding="async" />
   ) : (
     <span class="monogram" style={monogramStyle} aria-hidden="true">
       {letter}

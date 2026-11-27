@@ -70,6 +70,29 @@
 }
 .dock{margin:0 auto var(--aq-gap-2)}
 
+/* --- the dock's vertical position -------------------------------------- */
+/* The dock sits below these windows, so its y depends on how tall they are,
+   and that changes from product to product: three features or five, two lines
+   or three, and each language wraps differently. Measured spread before this
+   reservation: 52px at 1440, 78px at 1024 — the one control you click
+   repeatedly was a moving target.
+
+   Reserving the tallest measured content height per band pins it. The costs are
+   honest and worth stating:
+   · the number is a measurement, not a law. A product with substantially more
+     text, or a language that wraps longer than these four, will exceed it and
+     the dock will move again. Re-measure if the content grows.
+   · short products carry empty desk below their window. That space is the gray
+     page ground, not a hole inside a frame, so it reads as breathing room.
+   · phones are left alone on purpose. There the dock is below the fold, so it
+     is not a target anyone clicks blind, and reserving 900px of nothing would
+     be worse than the movement. The 740px floor never binds there: the
+     narrowest content measured 750. */
+.detail__body{min-height:520px}
+@media (max-width:1023px){
+  .detail__body{min-height:740px}
+}
+
 .dock__list{
   display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;
   gap:6px;margin:0;padding:0;list-style:none;

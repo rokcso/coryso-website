@@ -158,10 +158,52 @@ async function toTile(pipeline) {
 async function trimmed(input, options) {
   try {
     const buffer = await sharp(input, options).trim({ threshold: 1 }).toBuffer();
-    return buffer.length ? sharp(buffer) : sharp(input, options);
+    return buffer.length ? buffer : await sharp(input, options).toBuffer();
   } catch {
-    return sharp(input, options);
+    return sharp(input, options).toBuffer();
   }
+}
+
+/** The colour just inside the artwork's opaque box — the panel's own fill. */
+async function edgeColour(buffer) {
+  const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  const at = (x, y) => data.slice((y * width + x) * channels, (y * width + x) * channels + 3);
+  let x0 = width, y0 = height;
+  for (let y = 0; y < height && y0 === height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (data[(y * width + x) * channels + 3] > 200) { if (x < x0) x0 = x; if (y < y0) y0 = y; break; }
+    }
+  }
+  /* Sample a few pixels inside the edge, not one. The first pixel column of a
+     panel is its antialiased rim: reading it gave FoldLink a fill of
+     (206,255,231) against a body of (225,243,232), which showed as a faint
+     vertical band down the side of the tile. Six pixels in clears the rim. */
+  const inset = 6;
+  const [r, g, b] = at(
+    Math.min(x0 + inset, width - 1),
+    Math.min(y0 + inset, height - 1),
+  );
+  return { r, g, b, alpha: 1 };
+}
+
+/**
+ * Lay the ink out for the canvas.
+ *
+ * A `mark` keeps the 88% contain + transparent collar that makes nine logos read
+ * at one optical weight. A `fullbleed` panel must cover the whole canvas
+ * instead: its artwork *is* the tile, and any transparent collar shows the desk
+ * between the panel and the rounded edge. Containing it at 88% also failed for
+ * a panel that is not square (FoldLink's is 96x113), because contain fills only
+ * one axis and leaves the other empty — hence the colour fill for the shortfall,
+ * sampled from the panel's own edge, so no artwork is cropped or stretched.
+ */
+async function layOut(ink, genre) {
+  if (genre !== 'fullbleed') return toTile(sharp(ink));
+  return sharp(ink).resize(ICON_SIZE, ICON_SIZE, {
+    fit: 'contain',
+    background: await edgeColour(ink),
+  });
 }
 
 async function icons() {
@@ -171,6 +213,8 @@ async function icons() {
   await mkdir(ICON_OUT, { recursive: true });
   const entries = (await readdir(ICON_SRC)).filter((name) => !name.startsWith('.'));
   const report = [];
+  /** name → 'mark' | 'fullbleed', measured from the file we just wrote. */
+  const genres = {};
 
   for (const file of entries) {
     const { name, ext } = parsePath(file);
@@ -187,9 +231,11 @@ async function icons() {
       await writeFile(temp, flat);
 
       const rendered = await sharp(temp, { density: 384 }).png().toBuffer();
-      const info = await (await toTile(await trimmed(rendered)))
-        .webp({ quality: 92 })
-        .toFile(join(ICON_OUT, `${name}.webp`));
+      const out = join(ICON_OUT, `${name}.webp`);
+      const ink = await trimmed(rendered);
+      const genre = await classify(ink);
+      genres[name] = genre;
+      const info = await (await layOut(ink, genre)).webp({ quality: 92 }).toFile(out);
       await rm(temp, { force: true });
 
       if (info.size < 400) {
@@ -219,15 +265,17 @@ async function icons() {
 
     const meta = await sharp(input).metadata();
     const out = join(ICON_OUT, `${name}.webp`);
-    const info = await (await toTile(await trimmed(input)))
-      .webp({ quality: 88 })
-      .toFile(out);
+    const ink = await trimmed(input);
+    const genre = await classify(ink);
+    genres[name] = genre;
+    const info = await (await layOut(ink, genre)).webp({ quality: 88 }).toFile(out);
 
     report.push(
       `${file.padEnd(26)} ${meta.width}×${meta.height} → ${name}.webp ${ICON_SIZE}×${ICON_SIZE} ${(info.size / 1024).toFixed(1)} KB`,
     );
   }
 
+  await writeGenres(genres);
   console.log('icons → public/icons');
   for (const line of report) console.log('  ' + line);
 }
@@ -253,6 +301,84 @@ async function brand() {
   console.log('brand → public/assets');
   console.log(`  coryso.png → coryso-mark.png 192×192 ${(mark.size / 1024).toFixed(1)} KB`);
   console.log(`  og.png     → og.png          1200×630 ${(og.size / 1024).toFixed(1)} KB`);
+}
+
+/**
+ * Which of the two icon genres an output file belongs to.
+ *
+ * The source art arrives in two shapes and both are legitimate:
+ *   · `mark`      a logo on transparency (the sailboat, the spiral, the A)
+ *   · `fullbleed` artwork that carries its own opaque background, usually a
+ *                 square or near-square panel (BlueNoise's navy field, the
+ *                 mint panel behind FoldLink's F)
+ *
+ * The shell has to draw them differently. A mark wants the tile's white ground
+ * and hairline; a full-bleed panel already is its own frame, so putting it on
+ * that ground paints two frames and leaves the four corners of the panel
+ * standing inside the tile's radius, showing the ground through the gap.
+ *
+ * Nothing here modifies the artwork — it is measured, and the measurement is
+ * handed to the template. Two signals, because either alone misses a case:
+ *   · all four corners of the ink box opaque → a square panel
+ *   · ≥90% of the ink box opaque → a rounded panel, whose corners are clear
+ *     but which still covers its whole box
+ */
+function classify(buffer) {
+  return sharp(buffer)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+    .then(({ data, info }) => {
+      const { width, height, channels } = info;
+      const alphaAt = (x, y) => data[(y * width + x) * channels + 3];
+
+      /* Measure inside the artwork's own opaque bounding box, not the ink box.
+         The ink box is a square, and an asset whose panel is tall and narrow
+         (FoldLink's is 96x113) has its corners in the transparent margin, so
+         sampling there called a panel a mark. */
+      let x0 = width, y0 = height, x1 = -1, y1 = -1;
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          if (alphaAt(x, y) > 200) {
+            if (x < x0) x0 = x;
+            if (x > x1) x1 = x;
+            if (y < y0) y0 = y;
+            if (y > y1) y1 = y;
+          }
+        }
+      }
+      if (x1 < 0) return 'mark';
+
+      const corners = [
+        alphaAt(x0 + 1, y0 + 1),
+        alphaAt(x1 - 1, y0 + 1),
+        alphaAt(x0 + 1, y1 - 1),
+        alphaAt(x1 - 1, y1 - 1),
+      ];
+
+      let opaque = 0;
+      let total = 0;
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          total++;
+          if (alphaAt(x, y) > 200) opaque++;
+        }
+      }
+
+      const squarePanel = corners.every((a) => a > 200) && opaque / total >= 0.9;
+      /* A rounded panel: clear corners, but it still covers its whole box.
+         A circle covers 78.5% of its box, so the two do not overlap. */
+      const roundedPanel = opaque / total >= 0.92;
+      return squarePanel || roundedPanel ? 'fullbleed' : 'mark';
+    });
+}
+
+/** `{ "bluenoise": "fullbleed", … }` — read by lib/catalog.ts, never by the browser. */
+async function writeGenres(genres) {
+  await writeFile(join(ICON_OUT, 'genres.json'), JSON.stringify(genres, null, 2) + '\n');
+  const full = Object.entries(genres).filter(([, g]) => g === 'fullbleed').map(([n]) => n);
+  console.log(`  genres.json → ${Object.keys(genres).length} icons, ${full.length} full-bleed` +
+    (full.length ? ` (${full.join(', ')})` : ''));
 }
 
 async function main() {
