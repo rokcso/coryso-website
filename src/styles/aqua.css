@@ -796,7 +796,12 @@ footer{
 /* --- dock (product switcher, detail pages only) ------------------------ */
 .dock{
   display:flex;align-items:flex-end;justify-content:center;gap:6px;flex-wrap:wrap;
-  margin:0 auto;padding:var(--aq-gap-2) var(--aq-gap-3) 6px;max-width:640px;
+  /* The panel is as wide as the row it holds, not a fixed 640px with dead space
+     on either side. `width:fit-content` makes it hug the icons at any count;
+     `max-width` stays as the ceiling that makes a long row wrap instead of
+     overflowing, and `margin:0 auto` keeps the whole thing centred. */
+  width:fit-content;max-width:640px;
+  margin:0 auto;padding:var(--aq-gap-2) var(--aq-gap-3) 6px;
   background:linear-gradient(to bottom,rgba(255,255,255,.92),rgba(238,241,245,.86));
   border:1px solid var(--aq-border);border-radius:12px;
   box-shadow:inset 0 1px 0 #fff, 0 6px 16px -6px rgba(24,36,54,.24);
