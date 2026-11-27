@@ -1,10 +1,10 @@
 // Cloudflare CLI (`cf`) project configuration — pinned to cf 1.0.0-rc.4.
 // https://developers.cloudflare.com/cf/projects/cloudflare-config/
 //
-// This site is a static-assets-only Worker: Astro builds 16 static pages into
-// dist/ and there is no server logic anywhere. So there is deliberately no
-// `entrypoint` here — cf treats a Worker with assets and no entrypoint as an
-// "assets-only Worker".
+// This site is a static-assets-only Worker: Astro builds 76 static pages (five
+// languages, one 404) into dist/ and there is no server logic anywhere. So there
+// is deliberately no `entrypoint` here — cf treats a Worker with assets and no
+// entrypoint as an "assets-only Worker".
 //
 // There is also no asset directory key. `cloudflare.config.ts` has no
 // `assets.directory` field; the directory is passed positionally at deploy time

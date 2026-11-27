@@ -20,5 +20,5 @@
   Cache-Control: public, max-age=86400
 
 # HTML is deliberately left to the platform default (revalidate). A /*.html
-# pattern would never match on Pages, because routes are / and /products/,
-# not /index.html — so that rule would be dead code.
+# pattern would never match, because routes are / and /products/, not
+# /index.html — so that rule would be dead code.

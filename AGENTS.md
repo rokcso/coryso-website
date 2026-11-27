@@ -184,6 +184,75 @@ headers, and caching for Astro's fingerprinted `/_astro/*` assets only — `/ico
 and `/assets/*` are not fingerprinted, so they get a day and revalidate rather than
 an immortal cache that would pin a stale icon in every returning browser.
 
+`cf deploy ./dist` takes the directory positionally, because
+`cloudflare.config.ts` deliberately has no `assets.directory`: the directory is
+build output, and the command is handed the build output.
+
+### The runbook
+
+```bash
+pnpm build                             # asset pipeline, then every page into dist/
+pnpm exec cf deploy ./dist --dry-run   # parses the config, uploads nothing
+pnpm deploy                            # build again, then upload
+```
+
+`--dry-run` is the preflight worth running every time: it catches a config that
+no longer parses and an asset directory that is not what the markup expects, and
+it writes the resolved Build Output to `.cloudflare/output/` (git ignored) so the
+`assets` settings can be read back before a real upload.
+
+Non-interactive runs supply `CLOUDFLARE_ACCOUNT_ID`; an interactive session
+resolves the account itself. If a deploy fails on authentication, the OAuth token
+has aged out — `cf auth login` refreshes it, and the deploy command is unchanged.
+
+### What the platform does with the two dotfiles
+
+`_headers` and `_redirects` are read natively by Workers static assets, provided
+they sit in the uploaded directory — which `public/` guarantees, because Astro
+copies it into `dist/`. Two of the platform's limits are worth knowing before
+reaching for either file:
+
+- **No domain-level redirects in `_redirects`.** A rule whose source is a hostname
+  is rejected, so `www` cannot be folded into the apex from this repository.
+- **2,100 rules, 2,000 of them static.** This file has 14.
+
+### Verifying a deploy
+
+```bash
+curl -sI https://coryso.com/products/ | head -5          # 200, text/html
+curl -sI https://coryso.com/_astro/<hashed-file>         # immutable, one year
+curl -s  https://coryso.com/zh-hant/ | head -3           # the fifth language is live
+curl -sI https://coryso.com/nope/ | head -3              # 404, and an HTML body
+curl -s  https://coryso.com/sitemap.xml | grep -c '<loc>' # one per page
+curl -sI https://coryso.com/pages/index.html | head -3   # 301 to /
+curl -sI https://www.coryso.com/products/ | head -3      # 301 to the apex, path kept
+```
+
+### Rollback
+
+`cf deploy` uploads a Worker *version* and creates a *deployment* pointing at it,
+so the previous deployment is the rollback target:
+
+```bash
+pnpm exec cf workers versions list
+pnpm exec cf workers deployments create \
+  --versions '[{"version_id":"<previous-version-id>","percentage":100}]'
+```
+
+### `www` redirects to the apex
+
+Every page declares `https://coryso.com` as its canonical URL and `workersDev` is
+off, so a second serving hostname would be duplicate content. `www.coryso.com`
+therefore **301s to the apex** — and it cannot be done in this repository, because
+`_redirects` rejects a rule whose source is a hostname (§ above). It is a
+zone-level Redirect Rule instead: `http.host eq "www.coryso.com"` →
+`concat("https://coryso.com", http.request.uri.path)`, 301, query string
+preserved. The zone keeps a proxied record for `www` so the hostname reaches
+the edge and the rule can fire; the previous one pointed at `coryso-landing.pages.dev`,
+a Pages project that no longer exists. Zone configuration is not versioned here —
+this section is the record of what to recreate, and why it cannot live in the
+repository.
+
 ## Documentation
 
 `docs/design/` holds the decision record:

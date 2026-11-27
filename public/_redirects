@@ -1,5 +1,8 @@
-# Cloudflare Pages redirects.
-# https://developers.cloudflare.com/pages/configuration/redirects/
+# Cloudflare redirects, read natively by Workers static assets.
+# https://developers.cloudflare.com/workers/static-assets/redirects/
+#
+# Rules whose source is a hostname are rejected by this file; folding www into
+# the apex is a zone-level Redirect Rule, not a line here.
 #
 # The site moved from hand-written /pages/*.html files to a built directory
 # structure. Every retired path keeps a single permanent hop.
