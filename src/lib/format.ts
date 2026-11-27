@@ -19,6 +19,9 @@ const MONTH_FORMAT: Record<Locale, (year: string, month: number) => string> = {
   zh: (year, month) => `${year} 年 ${month} 月`,
   ja: (year, month) => `${year}年${month}月`,
   ko: (year, month) => `${year}년 ${month}월`,
+  /* Taiwan writes the counters tight, where mainland Chinese puts a space
+     around them. Two Chinese variants, two conventions. */
+  'zh-hant': (year, month) => `${year}年${month}月`,
 };
 
 /** '2026-08' → 'August 2026' · '2026 年 8 月' · '2026年8月' · '2026년 8월'. */

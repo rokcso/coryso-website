@@ -338,6 +338,7 @@ p:last-child{margin-bottom:0}
 /* The CJK labels need a wider box than two Latin capitals: those glyphs are
    full-width at every size. */
 .langs a[lang="zh-Hans"],
+.langs a[lang="zh-Hant"],
 .langs a[lang="ja"],
 .langs a[lang="ko"]{padding:0 8px}
 
@@ -949,6 +950,13 @@ html:lang(ja){
 html:lang(ko){
   --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI",
     "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+/* Traditional Chinese needs the TC faces, not the SC ones: PingFang SC does
+   carry the characters, but draws the shared codepoints with mainland glyph
+   forms (骨, 直, 具 and dozens more), which a reader in Taipei sees instantly. */
+html:lang(zh-Hant){
+  --aq-font:"Lucida Grande","Lucida Sans Unicode",Tahoma,"Segoe UI",
+    "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
 }
 
 /* 1 · Tracking. Every negative letter-spacing in this system was measured

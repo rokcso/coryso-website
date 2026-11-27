@@ -1,0 +1,247 @@
+{
+  "_note": "Fingerprints of the English each translation was made from, and of the translation itself. Written by `pnpm i18n:stamps --apply <locale>:<key>`, never by hand; the build fails when either side drifts. `src` = the English text this record translates, `text` = the translation as stamped.",
+  "products": {
+    "ja": {
+      "arclet-copier": {
+        "src": "4d36035e",
+        "text": "87f1e1bb"
+      },
+      "attrikit": {
+        "src": "54fe3cc8",
+        "text": "1454ebc7"
+      },
+      "bluenoise": {
+        "src": "5932e4e1",
+        "text": "97b4eadd"
+      },
+      "feishu-document-creator": {
+        "src": "45d9467d",
+        "text": "955af6e8"
+      },
+      "foldlink": {
+        "src": "fc19eea0",
+        "text": "28549c50"
+      },
+      "hugo-bear-neo": {
+        "src": "68fe5962",
+        "text": "408a709b"
+      },
+      "nookmark": {
+        "src": "49427bfb",
+        "text": "60027cb5"
+      },
+      "outlast-ing": {
+        "src": "96dcaaa9",
+        "text": "85e920ac"
+      },
+      "shipstry": {
+        "src": "4259bfd8",
+        "text": "a920d089"
+      }
+    },
+    "ko": {
+      "arclet-copier": {
+        "src": "4d36035e",
+        "text": "239ed9cb"
+      },
+      "attrikit": {
+        "src": "54fe3cc8",
+        "text": "a4c340cf"
+      },
+      "bluenoise": {
+        "src": "5932e4e1",
+        "text": "6eb4276e"
+      },
+      "feishu-document-creator": {
+        "src": "45d9467d",
+        "text": "f22db912"
+      },
+      "foldlink": {
+        "src": "fc19eea0",
+        "text": "a097f76e"
+      },
+      "hugo-bear-neo": {
+        "src": "68fe5962",
+        "text": "34d6fef2"
+      },
+      "nookmark": {
+        "src": "49427bfb",
+        "text": "a20d55d7"
+      },
+      "outlast-ing": {
+        "src": "96dcaaa9",
+        "text": "9f240654"
+      },
+      "shipstry": {
+        "src": "4259bfd8",
+        "text": "39fa0e5b"
+      }
+    },
+    "zh": {
+      "arclet-copier": {
+        "src": "4d36035e",
+        "text": "4070be1a"
+      },
+      "attrikit": {
+        "src": "54fe3cc8",
+        "text": "1378db23"
+      },
+      "bluenoise": {
+        "src": "5932e4e1",
+        "text": "ede7afc6"
+      },
+      "feishu-document-creator": {
+        "src": "45d9467d",
+        "text": "8355c82c"
+      },
+      "foldlink": {
+        "src": "fc19eea0",
+        "text": "860da230"
+      },
+      "hugo-bear-neo": {
+        "src": "68fe5962",
+        "text": "cbafb1b6"
+      },
+      "nookmark": {
+        "src": "49427bfb",
+        "text": "b4fc2557"
+      },
+      "outlast-ing": {
+        "src": "96dcaaa9",
+        "text": "e963aaed"
+      },
+      "shipstry": {
+        "src": "4259bfd8",
+        "text": "4dc38bae"
+      }
+    },
+    "zh-hant": {
+      "arclet-copier": {
+        "src": "4d36035e",
+        "text": "d43e3b8b"
+      },
+      "attrikit": {
+        "src": "54fe3cc8",
+        "text": "3253eda6"
+      },
+      "bluenoise": {
+        "src": "5932e4e1",
+        "text": "96764e56"
+      },
+      "feishu-document-creator": {
+        "src": "45d9467d",
+        "text": "ece25e94"
+      },
+      "foldlink": {
+        "src": "fc19eea0",
+        "text": "10f31a98"
+      },
+      "hugo-bear-neo": {
+        "src": "68fe5962",
+        "text": "58af4829"
+      },
+      "nookmark": {
+        "src": "49427bfb",
+        "text": "b3551264"
+      },
+      "outlast-ing": {
+        "src": "96dcaaa9",
+        "text": "1a3076b3"
+      },
+      "shipstry": {
+        "src": "4259bfd8",
+        "text": "e03d3d03"
+      }
+    }
+  },
+  "graves": {
+    "ja": {
+      "Oh My Nav": {
+        "src": "7ef39dd3",
+        "text": "dc0b14ca"
+      },
+      "Oregex": {
+        "src": "a3001dfc",
+        "text": "a395c4ca"
+      },
+      "Skillix": {
+        "src": "d69caca9",
+        "text": "cd8b5ba3"
+      },
+      "URLxcode": {
+        "src": "e86b4bc6",
+        "text": "2b2dcc50"
+      },
+      "Z-lib One": {
+        "src": "d52263a7",
+        "text": "722957b0"
+      }
+    },
+    "ko": {
+      "Oh My Nav": {
+        "src": "7ef39dd3",
+        "text": "4a004d8f"
+      },
+      "Oregex": {
+        "src": "a3001dfc",
+        "text": "bc53656e"
+      },
+      "Skillix": {
+        "src": "d69caca9",
+        "text": "7889ae22"
+      },
+      "URLxcode": {
+        "src": "e86b4bc6",
+        "text": "cdcd02c5"
+      },
+      "Z-lib One": {
+        "src": "d52263a7",
+        "text": "cef1cbe1"
+      }
+    },
+    "zh": {
+      "Oh My Nav": {
+        "src": "7ef39dd3",
+        "text": "bdd47bab"
+      },
+      "Oregex": {
+        "src": "a3001dfc",
+        "text": "9b6f28f3"
+      },
+      "Skillix": {
+        "src": "d69caca9",
+        "text": "d3cc7b71"
+      },
+      "URLxcode": {
+        "src": "e86b4bc6",
+        "text": "d64aedee"
+      },
+      "Z-lib One": {
+        "src": "d52263a7",
+        "text": "89ab0321"
+      }
+    },
+    "zh-hant": {
+      "Oh My Nav": {
+        "src": "7ef39dd3",
+        "text": "c6b0d367"
+      },
+      "Oregex": {
+        "src": "a3001dfc",
+        "text": "34d384cb"
+      },
+      "Skillix": {
+        "src": "d69caca9",
+        "text": "972d4679"
+      },
+      "URLxcode": {
+        "src": "e86b4bc6",
+        "text": "4edccd0a"
+      },
+      "Z-lib One": {
+        "src": "d52263a7",
+        "text": "6ba3b1fd"
+      }
+    }
+  }
+}

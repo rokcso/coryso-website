@@ -1,5 +1,5 @@
 /**
- * URL shapes for the two languages.
+ * URL shapes for every language.
  *
  * One rule, and every internal link in the site goes through it: internal
  * paths are always written in their English form (`/products/`), and

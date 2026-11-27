@@ -1,0 +1,25 @@
+{
+  "_note": "Traditional Chinese (Taiwan/Hong Kong usage) for the records in graveyard.json, keyed by project name. Written, not converted — 正規表示式, 專案, 專欄.",
+  "graves": {
+    "Oregex": {
+      "what": "線上的正規表示式工具箱。",
+      "epitaph": "表示式試過一輪，教訓留下來了。"
+    },
+    "Oh My Nav": {
+      "what": "給導航站做的導航目錄。",
+      "epitaph": "層級太多，是時候減一減了。"
+    },
+    "Z-lib One": {
+      "what": "追蹤最新可用網址的目錄。",
+      "epitaph": "每一位來過的讀者，都記著。"
+    },
+    "Skillix": {
+      "what": "通往小報童專欄的精選入口。",
+      "epitaph": "知識一欄一欄地篩出來。"
+    },
+    "URLxcode": {
+      "what": "一套 URL 工具：編碼、解碼、參數解析。",
+      "epitaph": "當初是練手專案。已經停了，不過私下還留著一版。"
+    }
+  }
+}

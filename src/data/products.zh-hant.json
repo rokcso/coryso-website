@@ -1,0 +1,104 @@
+{
+  "_note": "Traditional Chinese (Taiwan/Hong Kong usage) for the records in products.json, keyed by slug. Written, not converted: 軟體 not 軟件, 程式 not 程序, 資料 not 數據, 伺服器 not 服务器, 擴充功能 is Chrome's own term on the zh-TW store, 專案 not 項目. Facts that are not language live only in products.json.",
+  "products": {
+    "outlast-ing": {
+      "tagline": "用倒數計時淘汰玩家的排行榜遊戲。",
+      "summary": "玩真錢的排行榜遊戲。你買的是時間，買多少就能在榜上待多久；最後誰留下來，由時鐘決定。規則很簡單，排行榜人人都看得見。",
+      "features": [
+        "時間就是籌碼。你買下它，買多少，就決定你還能待在榜上多久。",
+        "排行榜是公開的。每個人的剩餘時間都列在同一張榜上，名次從來不是秘密。",
+        "勝負交給時鐘。沒有人是靠某個決定贏的；時間一到，結果其實早就定了。"
+      ],
+      "metaTitle": "outlast.ing — 玩真錢的排行榜遊戲",
+      "cta": "前往 outlast.ing"
+    },
+    "bluenoise": {
+      "tagline": "X 的噪音過濾器，在你自己的裝置上運作。",
+      "summary": "X 的瀏覽器擴充功能，過濾吵雜的回覆、貼文和廣告。比對在你的裝置上完成，時間軸清靜了，也不會回傳任何資料。",
+      "features": [
+        "在自己的裝置上運作。過濾在瀏覽器裡完成，不會經過伺服器。",
+        "回覆、貼文、廣告分開過濾。三個開關各自獨立，時間軸要留成什麼樣子由你決定。",
+        "什麼都不會回傳。不用註冊帳號，不做統計，也沒有可能外洩的伺服器。"
+      ],
+      "metaTitle": "BlueNoise — X 的噪音過濾器",
+      "cta": "在 GitHub 上查看"
+    },
+    "foldlink": {
+      "tagline": "乾淨的連結，複製得妥當，一次處理多個分頁。",
+      "summary": "Chromium 擴充功能：先去掉連結裡的追蹤參數，再以純連結、Markdown 連結、短連結或 QR Code 複製出來，單一分頁或多個分頁都行。",
+      "features": [
+        "四種輸出。純連結、Markdown 連結、短連結，或是一張 QR Code。",
+        "跨分頁也能用。選取整個視窗的分頁，一次全部複製。",
+        "追蹤參數會被去掉。UTM 參數和點擊 ID 不會混進剪貼簿。"
+      ],
+      "metaTitle": "FoldLink — 從任何分頁取得乾淨連結",
+      "cta": "前往 foldlink.app"
+    },
+    "shipstry": {
+      "tagline": "給創作者與早期使用者的發布名冊。",
+      "summary": "一份發布名冊。創作者把做好的東西登錄上去，早期使用者比人群更早找到它，排序由社群決定，不是編輯部。",
+      "features": [
+        "創作者登錄成品。一個產品一筆紀錄，附上線日期。",
+        "早期使用者比人群先看到。順序由社群推出來，不是編輯排的。",
+        "誰都能用。提交產品不需要邀請。"
+      ],
+      "metaTitle": "Shipstry — 給創作者的發布名冊",
+      "cta": "前往 shipstry.com"
+    },
+    "arclet-copier": {
+      "tagline": "複製目前的網址，順手去掉追蹤參數。",
+      "summary": "Chrome 擴充功能：複製你正在看的頁面網址，依你訂的規則去掉不要的參數，輸出成純連結或 Markdown。",
+      "features": [
+        "按一次鍵。目前頁面的網址就進到剪貼簿。",
+        "參數規則由你決定。留下哪些，就是哪些。",
+        "純連結還是 Markdown，是一個設定，不是第二道指令。"
+      ],
+      "metaTitle": "Arclet Copier — 複製不含追蹤的網址",
+      "cta": "前往 arcletcopier.com"
+    },
+    "nookmark": {
+      "tagline": "書籤留在你自己的裝置上，由 AI 整理。",
+      "summary": "Chrome 書籤擴充功能。書籤留在瀏覽器裡，說明由 AI 代寫；除非你自己匯出，否則什麼都不會離開這台裝置。",
+      "features": [
+        "書籤留在瀏覽器裡。沒有帳號，也沒有同步伺服器。",
+        "說明替你寫好。AI 讀一遍頁面，給出那一行摘要。",
+        "匯出要你手動來。你不發話，資料就不出這台裝置。"
+      ],
+      "metaTitle": "Nookmark — Chrome 上的私密 AI 書籤",
+      "cta": "加到 Chrome"
+    },
+    "feishu-document-creator": {
+      "tagline": "貼上 Feishu 連結就開啟文件，不用開分頁。",
+      "summary": "Feishu 與 Lark 的 Raycast 擴充功能。貼上文件連結就取得文件，不必離開鍵盤去開瀏覽器分頁。Raycast 上免費。",
+      "features": [
+        "貼上 Feishu 或 Lark 的連結，文件就從鍵盤開啟。",
+        "不開瀏覽器分頁。重點是別把手上的事弄丟。",
+        "Raycast 上免費。在 Raycast 商店安裝即可。"
+      ],
+      "metaTitle": "Feishu Document Creator — Raycast 擴充功能",
+      "cta": "在 Raycast 中開啟"
+    },
+    "hugo-bear-neo": {
+      "tagline": "把 Bear Blog 的主題移植到 Hugo。",
+      "summary": "一個 Hugo 主題，從 Hugo Bear Blog 移植而來，再往上追是 Bear Blog。有按讚按鈕、自動產生的目錄，排版不搶戲。",
+      "features": [
+        "從 Bear Blog 經 Hugo Bear Blog 移植。閱讀體驗還是原來那一套。",
+        "附按讚按鈕。這是主題自帶的功能，不需要第三方外掛。",
+        "目錄自動產生。由標題產生，不用手寫維護。"
+      ],
+      "metaTitle": "Hugo Bear Neo — 寫作者的 Hugo 主題",
+      "cta": "在 GitHub 上查看"
+    },
+    "attrikit": {
+      "tagline": "廣告歸因，架在你自己的伺服器上。",
+      "summary": "跑在你自己伺服器上的第一方廣告歸因。點擊資料留在你放的地方，部署大約花一小時，廠商帳單也不再出現。",
+      "features": [
+        "只做第一方。歸因跑在你說了算的基礎設施上。",
+        "點擊資料留在原地。它在你的資料庫裡，不在別人的儀表板上。",
+        "部署大約一小時。自架，所以沒有訂閱費。"
+      ],
+      "metaTitle": "AttriKit — 自架的廣告歸因",
+      "cta": "前往 attrikit.com"
+    }
+  }
+}

@@ -10,7 +10,8 @@
     "build": "pnpm build:assets && astro build",
     "preview": "astro preview",
     "deploy": "pnpm build && cf deploy ./dist",
-    "deploy:dry": "pnpm build && cf deploy ./dist --dry-run"
+    "deploy:dry": "pnpm build && cf deploy ./dist --dry-run",
+    "i18n:stamps": "node scripts/i18n-stamps.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

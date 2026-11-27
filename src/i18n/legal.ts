@@ -1,11 +1,11 @@
 /**
- * The two legal documents, in both languages.
+ * The two legal documents, in every language.
  *
  * These are one object each: a window wraps the whole document and rules
  * separate the clauses (C1 in 20-ia-wireframes.md). The clause text is the old
- * page's, word for word, in English; the Chinese is a faithful translation, not
- * a paraphrase — legal text may be written more plainly than it usually is, but
- * it may not say something slightly different.
+ * page's, word for word, in English; every translation is a faithful rendering,
+ * not a paraphrase — legal text may be written more plainly than it usually is,
+ * but it may not say something slightly different.
  *
  * Structure: an ordered list of blocks, `h2` (with the anchor id the old page
  * used, so existing deep links keep working) and `p`. A paragraph carries HTML
@@ -1020,4 +1020,235 @@ const ko: Record<'privacy' | 'terms', LegalDoc> = {
   },
 };
 
-export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDoc>> = { en, zh, ja, ko };
+const zhHant: Record<'privacy' | 'terms', LegalDoc> = {
+  privacy: {
+    title: '隱私權政策',
+    description:
+      'Coryso Studio 蒐集什麼（什麼都不蒐集）、什麼留在你的裝置上，以及你把本機資料匯出之後，' +
+      '它去了哪裡。',
+    crumb: '隱私權政策',
+    updated: { iso: '2025-10-23', label: '2025 年 10 月 23 日' },
+    blocks: [
+      { kind: 'h2', id: 'our-approach', text: '我們的做法' },
+      {
+        kind: 'p',
+        html:
+          '在 Coryso Studio，我們認為隱私不是一項功能，而是用心做軟體的基礎。這份隱私權政策說明' +
+          '我們的立場：我們做工具，是把你當成一個人來尊重，而不是當成一個使用者。',
+      },
+      { kind: 'h2', id: 'what-we-dont-collect', text: '我們不蒐集什麼' },
+      {
+        kind: 'p',
+        html:
+          '我們看重隱私，因為我們也看重自己的隱私。我們不從網站訪客那裡蒐集任何個人資料。' +
+          '沒有 Cookie，沒有追蹤像素，沒有能把你認出來的流量分析。什麼都沒有。',
+      },
+      {
+        kind: 'p',
+        html:
+          '我們的網站和產品在運作時，不需要監控你的行為、不需要出售你的資料，也不需要為你建立' +
+          '個人輪廓。用心的工具不該這樣做事。',
+      },
+      { kind: 'h2', id: 'what-we-do-value', text: '我們真正在意什麼' },
+      {
+        kind: 'p',
+        html:
+          '我們不蒐集個人資料，但我們確實深深在意一件事：你的信任。我們做軟體，是因為它有用，' +
+          '不是因為它知道你的一切。',
+      },
+      {
+        kind: 'p',
+        html:
+          '你的注意力該放在工作、創作和想法上，而不是用來擔心誰在看著。我們做的一切，背後就是' +
+          '這麼一句簡單的話。',
+      },
+      { kind: 'h2', id: 'local-storage', text: '本機儲存' },
+      {
+        kind: 'p',
+        html:
+          '我們有些工具（例如 Nookmark）把資料存在你裝置的本機——就在瀏覽器裡，用的是 Chrome ' +
+          '內建的儲存空間。除非你明確匯出，這些資料不會離開你的裝置。這是你的資料，由你掌握。',
+      },
+      { kind: 'h2', id: 'no-third-parties', text: '沒有第三方' },
+      {
+        kind: 'p',
+        html:
+          '我們不蒐集你的資料，自然也不會把它分享給誰。沒有廣告聯播網，沒有資料仲介，沒有第三方' +
+          '流量分析。能碰到你資料的，只有你自己。',
+      },
+      { kind: 'h2', id: 'changes', text: '政策變更' },
+      {
+        kind: 'p',
+        html:
+          '對隱私的堅持是根本，我們不打算做任何會背離這一點的變更。如果這份政策真的更新，我們會把' +
+          '變更貼在這裡——不是要你擔心，而是因為透明本身重要。',
+      },
+      { kind: 'h2', id: 'questions', text: '還有疑問？' },
+      {
+        kind: 'p',
+        html:
+          '隱私不該複雜，但總有人會碰到問題。如果你想知道我們的工具怎麼運作，或者我們怎麼看隱私，' +
+          '我們很樂意聊聊。',
+      },
+      { kind: 'p', html: '寫信給我們：<a href="mailto:{{email}}">{{email}}</a>' },
+    ],
+  },
+
+  terms: {
+    title: '服務條款',
+    description:
+      '使用 Coryso Studio 產品的條款：你可以做什麼、什麼歸你、我們不承諾什麼，以及出了爭議' +
+      '怎麼處理。',
+    crumb: '服務條款',
+    updated: { iso: '2025-12-01', label: '2025 年 12 月 1 日' },
+    blocks: [
+      { kind: 'h2', id: 'our-approach', text: '我們的立場' },
+      {
+        kind: 'p',
+        html:
+          '我們認為法律條款應該寫得清楚，而不是繞人。這份服務條款說明你可以怎麼用我們的產品，' +
+          '以及我們彼此該有什麼期待。我們盡量少用法律術語。',
+      },
+      {
+        kind: 'p',
+        html:
+          '使用任何 Coryso 產品或服務，就等於同意這些條款。如果有哪一句看不明白，歡迎來問，' +
+          '我們很樂意講清楚。',
+      },
+      { kind: 'h2', id: 'what-we-provide', text: '我們提供什麼' },
+      {
+        kind: 'p',
+        html:
+          'Coryso Studio 開發並維護軟體產品，包括瀏覽器擴充功能、生產力工具、主題與相關服務。' +
+          '我們的產品以「現況」提供，目標是好用、可靠。',
+      },
+      {
+        kind: 'p',
+        html:
+          '目前多數產品免費使用。如果有付費產品或服務，價格和條款會在購買前寫清楚。',
+      },
+      { kind: 'h2', id: 'how-you-can-use-our-products', text: '你可以怎麼用我們的產品' },
+      {
+        kind: 'p',
+        html: '你可以基於個人或商業目的使用我們的產品，只要做到以下幾點：',
+      },
+      {
+        kind: 'p',
+        html:
+          '<strong>不要反向工程、複製或再散布我們的程式碼</strong>，除非它明確開源。這些工具是' +
+          '我們用心做出來的，請尊重這份工作。',
+      },
+      {
+        kind: 'p',
+        html:
+          '<strong>不要濫用我們的服務。</strong>這包括攻擊我們的系統、利用漏洞，或者用我們的' +
+          '產品做違法的事。',
+      },
+      {
+        kind: 'p',
+        html:
+          '<strong>遵守適用法律。</strong>你需要依當地法規使用我們的產品，這件事由你負責。',
+      },
+      { kind: 'h2', id: 'your-data-and-privacy', text: '你的資料與隱私' },
+      {
+        kind: 'p',
+        html:
+          '我們看重隱私。請讀一下我們的<a href="{{privacy}}">隱私權政策</a>，了解我們怎麼處理' +
+          '資料（劇透：能少蒐集就少蒐集）。',
+      },
+      {
+        kind: 'p',
+        html:
+          '對於把資料存在本機的產品（例如 Nookmark），資料完全歸你。你用我們的工具創作或保存的' +
+          '內容，我們不主張任何權利。',
+      },
+      { kind: 'h2', id: 'intellectual-property', text: '智慧財產權' },
+      {
+        kind: 'p',
+        html:
+          '我們的產品，包括程式碼、設計、文件和品牌，歸 Coryso LLC 所有。除另有明確說明，' +
+          '我們保留全部權利。',
+      },
+      {
+        kind: 'p',
+        html: '部分專案可能以寬鬆授權開源，詳情請看各專案的程式碼儲存庫。',
+      },
+      { kind: 'h2', id: 'disclaimers', text: '免責聲明' },
+      {
+        kind: 'p',
+        html:
+          '我們用心寫軟體，但沒辦法保證它完美。我們的產品不附帶任何明示或默示的擔保。',
+      },
+      {
+        kind: 'p',
+        html:
+          '<strong>我們不保證服務不中斷。</strong>軟體有時會壞。我們會盡快修，但沒辦法承諾零停機。',
+      },
+      {
+        kind: 'p',
+        html:
+          '<strong>使用風險自負。</strong>我們盡力把工具做可靠，但你怎麼用、用出什麼後果，' +
+          '由你負責。',
+      },
+      { kind: 'h2', id: 'limitation-of-liability', text: '責任限制' },
+      {
+        kind: 'p',
+        html:
+          '在法律允許的最大範圍內，對於因使用我們的產品而引起的任何間接、附帶、特殊或衍生性損害，' +
+          'Coryso LLC 及其開發者不負任何責任。',
+      },
+      {
+        kind: 'p',
+        html:
+          '對於付費產品或服務，我們的全部賠償責任以你過去 12 個月內支付的金額為限。',
+      },
+      { kind: 'h2', id: 'changes-and-updates', text: '變更與更新' },
+      {
+        kind: 'p',
+        html:
+          '我們可能不時更新這些條款，以反映產品或法律要求的變化。更新會貼在這裡，並寫上新的' +
+          '「最後更新」日期。',
+      },
+      {
+        kind: 'p',
+        html:
+          '如果變動較大，我們會盡力通知使用者。變更之後繼續使用我們的產品，即視為接受更新後的' +
+          '條款。',
+      },
+      { kind: 'h2', id: 'account-termination', text: '帳號終止' },
+      {
+        kind: 'p',
+        html:
+          '你隨時可以不再使用我們的產品，不需要理由。對於有帳號或資料的產品，你可以聯絡我們' +
+          '請求刪除。',
+      },
+      {
+        kind: 'p',
+        html: '如果你違反這些條款，或者有濫用行為，我們保留暫停或終止你使用服務的權利。',
+      },
+      { kind: 'h2', id: 'governing-law', text: '準據法' },
+      {
+        kind: 'p',
+        html: '這些條款依美國懷俄明州法律處理，不適用法律衝突的原則。',
+      },
+      {
+        kind: 'p',
+        html:
+          '任何爭議將在懷俄明州謝里登郡的法院解決，或透過善意協商解決——我們更願意選後者。',
+      },
+      { kind: 'h2', id: 'the-bottom-line', text: '說到底' },
+      {
+        kind: 'p',
+        html:
+          '負責任地使用我們的產品，尊重我們的工作，別試著搞破壞。我們會繼續做工具，希望它們' +
+          '讓你的日子好過一點。',
+      },
+      { kind: 'p', html: '說到底，就是這麼一回事。' },
+      { kind: 'h2', id: 'contact', text: '聯絡我們' },
+      { kind: 'p', html: '對這些條款有疑問？有哪裡不清楚？我們樂意幫忙。' },
+      { kind: 'p', html: '寫信給我們：<a href="mailto:{{email}}">{{email}}</a>' },
+    ],
+  },
+};
+
+export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDoc>> = { en, zh, ja, ko, 'zh-hant': zhHant };

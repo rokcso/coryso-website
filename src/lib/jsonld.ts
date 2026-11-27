@@ -3,7 +3,7 @@
  *
  * One @graph per page. Every description here is the same `summary` string the
  * page prints, in the same language, so the HTML, the <meta description> and
- * the JSON-LD cannot drift apart (99-design-spec.md G2) — across two languages
+ * the JSON-LD cannot drift apart (99-design-spec.md G2) — across every language
  * as well as across three files.
  *
  * Locale rules:

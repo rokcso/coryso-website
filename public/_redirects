@@ -16,6 +16,10 @@
 /graveyard                   /graveyard/        301
 /products                    /products/         301
 
-# The Chinese tree. Cloudflare would normalize the bare prefix anyway; stating
-# it keeps the rule visible next to the others.
+# The four prefixed trees. Cloudflare would normalize a bare prefix anyway;
+# stating it keeps the rule visible next to the others. These are exact paths,
+# not prefixes, so `/zh` and `/zh-hant` cannot shadow each other.
 /zh                          /zh/               301
+/zh-hant                     /zh-hant/          301
+/ja                          /ja/               301
+/ko                          /ko/               301

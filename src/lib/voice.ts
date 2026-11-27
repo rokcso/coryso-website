@@ -177,7 +177,39 @@ const ko: Voice = {
   archiveLine: '아직 남은 프로젝트도 있고, 할 일을 다한 프로젝트도 있습니다.',
 };
 
-export const voice: Record<Locale, Voice> = { en, zh, ja, ko };
+const zhHant: Voice = {
+  slogan: '寫程式，要用心；做產品，要有驚喜。',
+  about: [
+    'Coryso Studio 讓講究的工程與人的直覺相遇。我們做的數位工具，好用到你會忘了它的存在。',
+    '好軟體不喧嘩。它只是安靜地把問題解決掉，讓流程更順，讓思緒更清。',
+  ],
+  principles: [
+    {
+      title: '優雅的方案會勝出。',
+      body: '我們把複雜一層層削掉，只留下非留不可的部分——強大、順手、好看。',
+    },
+    {
+      title: '細節上不將就。',
+      body: '好和出色之間的差距，往往就藏在別人忽略的那些小選擇裡。',
+    },
+    {
+      title: '為人而做。',
+      body: '軟體該懂人到底怎麼想、怎麼做事，讓他們的日常實實在在地好一點。',
+    },
+  ],
+  contact: {
+    body:
+      '每一封真誠的來信我們都會讀、都會回。問題、回饋、想法，想到什麼都行。' +
+      '只請別寄垃圾郵件和未經邀約的廣告。',
+    invitation: '不如就從這裡聊起：',
+  },
+  blogLine:
+    '跟著我們看用心的軟體是怎麼做出來的。我們寫開發，寫設計上的取捨，也寫一路上學到的東西。',
+  graveyardLine: '這裡長眠著那些曾經活過的專案。',
+  archiveLine: '有些專案還在，有些已經服役期滿。',
+};
+
+export const voice: Record<Locale, Voice> = { en, zh, ja, ko, 'zh-hant': zhHant };
 
 export function voiceFor(locale: Locale): Voice {
   return voice[locale];

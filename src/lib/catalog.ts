@@ -1,5 +1,5 @@
 /**
- * Single source of truth for products and graves, in both languages.
+ * Single source of truth for products and graves, in every language.
  *
  * Every rule here is a build-time assertion, not a convention. If the data
  * drifts, `astro build` fails — which is the entire point (see 99 §4 G2).
@@ -26,10 +26,14 @@ import graveyardRaw from '../data/graveyard.json';
 import productsZhRaw from '../data/products.zh.json';
 import productsJaRaw from '../data/products.ja.json';
 import productsKoRaw from '../data/products.ko.json';
+import productsZhHantRaw from '../data/products.zh-hant.json';
+import stampsRaw from '../data/i18n-stamps.json';
 import graveyardZhRaw from '../data/graveyard.zh.json';
 import graveyardJaRaw from '../data/graveyard.ja.json';
 import graveyardKoRaw from '../data/graveyard.ko.json';
+import graveyardZhHantRaw from '../data/graveyard.zh-hant.json';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '../i18n/config';
+import { productFingerprint, graveFingerprint } from './fingerprint';
 
 interface TextBounds {
   tagline: [number, number];
@@ -45,6 +49,10 @@ const TEXT_BOUNDS: Record<Locale, TextBounds> = {
   zh: { tagline: [8, 30], summary: [45, 95], metaTitle: [8, 40], cta: [4, 22], featureMin: 14 },
   ja: { tagline: [12, 36], summary: [50, 100], metaTitle: [16, 44], cta: [6, 22], featureMin: 18 },
   ko: { tagline: [12, 36], summary: [60, 115], metaTitle: [16, 46], cta: [6, 24], featureMin: 20 },
+  /* Traditional Chinese shares Chinese's dense-width economics; the metaTitle
+     floor is one step wider because Taiwan product names run longer
+     ("Raycast 擴充功能"). */
+  'zh-hant': { tagline: [8, 30], summary: [45, 95], metaTitle: [8, 44], cta: [4, 22], featureMin: 14 },
 };
 
 /** The five translated fields, bounded for one language. */
@@ -178,11 +186,13 @@ const PRODUCTS_RAW: Record<string, unknown> = {
   zh: productsZhRaw.products,
   ja: productsJaRaw.products,
   ko: productsKoRaw.products,
+  'zh-hant': productsZhHantRaw.products,
 };
 const GRAVES_RAW: Record<string, unknown> = {
   zh: graveyardZhRaw.graves,
   ja: graveyardJaRaw.graves,
   ko: graveyardKoRaw.graves,
+  'zh-hant': graveyardZhHantRaw.graves,
 };
 
 /** Fails the build while listing everything missing, not just the first gap. */
@@ -282,6 +292,68 @@ export function liveProductsFor(locale: Locale): Product[] {
 export function gravesFor(locale: Locale): Grave[] {
   return gravesByLocale[locale];
 }
+
+/* ---- translation stamps -------------------------------------------------
+   The one thing no structural check can see: the English was rewritten and the
+   translations were not. A record's stamp holds the fingerprint of the English
+   it was made from, so the ordinary copy edit — three words in a summary —
+   stops the build instead of shipping translations that disagree.
+
+   It cuts both ways. A translation edited without being stamped fails too,
+   which is what keeps `pnpm i18n:stamps --apply` from being a rubber stamp:
+   the command refuses to stamp a record whose translation has not changed.
+   ------------------------------------------------------------------------ */
+const StampSchema = z.object({ src: z.string().length(8), text: z.string().length(8) });
+const StampsSchema = z.object({
+  products: z.record(z.string(), z.record(z.string(), StampSchema)),
+  graves: z.record(z.string(), z.record(z.string(), StampSchema)),
+});
+const stamps = parse(StampsSchema, stampsRaw, 'i18n-stamps.json');
+
+function assertTranslationsCurrent(): void {
+  const lines: string[] = [];
+
+  const check = (
+    kind: 'products' | 'graves',
+    locale: Locale,
+    key: string,
+    source: string,
+    text: string,
+  ) => {
+    const stamp = stamps[kind][locale]?.[key];
+    if (!stamp) {
+      lines.push(`  · ${locale}: ${key} — never stamped; run pnpm i18n:stamps --init if this text is current`);
+    } else if (stamp.src !== source) {
+      lines.push(`  · ${locale}: ${key} — the English changed after this was translated`);
+    } else if (stamp.text !== text) {
+      lines.push(`  · ${locale}: ${key} — the translation changed without being re-read`);
+    }
+  };
+
+  for (const locale of LOCALES) {
+    if (locale === DEFAULT_LOCALE) continue;
+    for (const product of products) {
+      const translated = productsByLocale[locale].find((p) => p.slug === product.slug);
+      if (!translated) continue;
+      check('products', locale, product.slug, productFingerprint(product), productFingerprint(translated));
+    }
+    for (const grave of graves) {
+      const translated = gravesByLocale[locale].find((g) => g.name === grave.name);
+      if (!translated) continue;
+      check('graves', locale, grave.name, graveFingerprint(grave), graveFingerprint(translated));
+    }
+  }
+
+  if (lines.length === 0) return;
+  throw new Error(
+    'translations are out of date —— build stopped:\n' +
+      `${lines.join('\n')}\n` +
+      '  Read the English, update the translation, then stamp what you re-read:\n' +
+      '    pnpm i18n:stamps --apply <locale>:<key>',
+  );
+}
+
+assertTranslationsCurrent();
 
 /** The most recently launched live product, in the caller's language. */
 export function newestProductFor(locale: Locale): Product {
@@ -465,7 +537,7 @@ export const site = {
  *
  * The postal address is deliberately not here: a street address is a name, and
  * translating "30 N Gould St Ste N" would print an address that does not exist.
- * It renders identically in both languages, which is the correct outcome and
+ * It renders identically in every language, which is the correct outcome and
  * not an omission.
  */
 const siteText: Record<
@@ -494,6 +566,11 @@ const siteText: Record<
     positioning: '거슬리지 않는 작은 소프트웨어',
     orgDescription:
       '와이오밍주 셰리든에 있는 독립 소프트웨어 스튜디오. 작고 꼼꼼한 제품을 만듭니다.',
+  },
+  'zh-hant': {
+    city: '懷俄明州謝里登',
+    positioning: '不擋路的小軟體',
+    orgDescription: '一間位於懷俄明州謝里登的獨立軟體工作室，做小而用心的產品。',
   },
 };
 

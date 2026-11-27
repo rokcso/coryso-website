@@ -5,13 +5,13 @@
  * One real link per language, no JavaScript, no cookie: each language is a
  * directory of built pages, and switching is navigation. The alternative —
  * rewriting the page in place from a language pack — would have needed a client
- * script for every string on the page, put four languages on one URL, and given
- * search engines one page to index instead of four.
+ * script for every string on the page, put every language on one URL, and given
+ * search engines one page to index instead of one per language.
  *
  * Each label is written in its own language and tagged `lang`, so a screen
  * reader under an English voice says 日本語 and 한국어 as Japanese and Korean
  * rather than spelling out English approximations. The current language keeps
- * `aria-current`, so the row announces as "you are here" rather than as four
+ * `aria-current`, so the row announces as "you are here" rather than as a row of
  * identical choices.
  *
  * The labels are not translated, and that is the point: a reader who cannot

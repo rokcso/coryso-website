@@ -1,21 +1,24 @@
 /**
- * Every word of interface chrome the site prints, in both languages.
+ * Every word of interface chrome the site prints, in every language.
  *
  * What lives here: anything that is the *frame* — labels, headings a template
  * owns, buttons, aria-labels, counts. What does not: product facts (they are
- * in `data/products.json` and `data/products.zh.json`, gated by Zod), the
+ * in `data/products.json` and `data/products.<locale>.json`, gated by Zod), the
  * studio's own copy (`lib/voice.ts`) and the two legal documents
  * (`i18n/legal.ts`).
  *
- * `zh` is typed as `typeof en`, so a missing key in either language fails the
- * type check instead of shipping as `undefined` on the page.
+ * Every table is typed as `typeof en`, so a missing key in any language fails
+ * the type check instead of shipping as `undefined` on the page.
  *
  * Translation note: the Chinese is written to be read as Chinese, not to be
  * checked against the English word by word. Where a literal rendering would
  * have produced translationese ("翻译腔"), the sentence was rebuilt the way a
  * Chinese writer would have written it — the facts and the tone are the same,
- * the syntax is not imported. Product names, platform names and the postal
- * address are not translated, because they are names.
+ * the syntax is not imported. Traditional Chinese is written the same way for a
+ * reader in Taipei, which is why it is not the Simplified table with the
+ * characters swapped: several of its words are simply different words, not
+ * different glyphs for the same one. Product names, platform names and the
+ * postal address are not translated, because they are names.
  */
 import type { Locale } from './config';
 
@@ -613,6 +616,151 @@ const ko: typeof en = {
   },
 };
 
-export const ui: Record<Locale, typeof en> = { en, zh, ja, ko };
+const zhHant: typeof en = {
+  localeName: '繁體中文',
+  localeLabel: '繁體中文',
+
+  skip: '跳至主要內容',
+  homeCrumb: '首頁',
+  breadcrumb: '您的位置',
+  language: '語言',
+
+  nav: {
+    primary: '主要導覽',
+    products: '產品',
+    graveyard: '墓園',
+    studio: '工作室',
+    writing: '文章',
+  },
+
+  header: {
+    brandHome: (name: string) => `${name}，回到首頁`,
+    sayHi: '打聲招呼',
+  },
+
+  notice: {
+    title: '公告',
+    label: '最新',
+    lastShipPrefix: '最近上線：',
+    lastShipSeparator: '，',
+    lastShipSuffix: '。',
+  },
+
+  footer: {
+    strip: (city: string) => `${city}的一間獨立工作室，做小軟體。`,
+    products: '產品',
+    elsewhere: '其他地方',
+    allProducts: (n: number) => `全部 ${n} 款產品`,
+    graveyard: (n: number) => `墓園（${n}）`,
+    studio: '工作室',
+    blog: '部落格',
+    copyright: (from: string, to: number, legal: string) =>
+      `© ${from}–${to} ${legal}，著作權所有。`,
+    privacy: '隱私權政策',
+    terms: '服務條款',
+  },
+
+  home: {
+    meta: (city: string, live: number, retired: number, positioning: string) =>
+      `${city}的獨立工作室。${live} 款產品上線中，${retired} 個已退休。${positioning}。`,
+    aboutTitle: '關於這間工作室',
+    est: (year: string) => `創立於 ${year}`,
+    facts: (year: string, city: string) => `${year} 年至今 · ${city}`,
+    browseAll: '瀏覽全部產品',
+    philosophy: '我們的理念',
+    productsTitle: '產品',
+    countItems: (n: number) => `${n} 款`,
+    allProducts: (n: number) => `全部 ${n} 款產品`,
+    philosophyTitle: '我們的理念',
+    graveyardTitle: '墓園',
+    countRetired: (n: number) => `已退休 ${n} 個`,
+    visitGraveyard: '去墓園看看',
+    writingTitle: '工坊手記',
+    readBlog: '去讀部落格',
+    contactTitle: '聯絡我們',
+    writeToUs: '寫信給我們',
+  },
+
+  products: {
+    metaTitle: (n: number, name: string) => `${n} 款產品 — ${name}`,
+    meta:
+      'Coryso Studio 全部上線中的產品：Chrome 擴充功能、網頁應用程式、Raycast ' +
+      '擴充功能、Hugo 主題。每個都只做一件事。',
+    title: '產品',
+    lede: (n: number) => `我們做了 ${n} 個東西，全都還在運作。每個只做一件事。`,
+    windowTitle: '全部產品',
+    filter: '篩選',
+    filterPlaceholder: '名稱、平台，或它做什麼',
+    count: (n: number) => `${n} 款產品`,
+    countSome: '{total} 款中顯示 {shown} 款',
+    empty: '沒有符合的結果。換個短一點的詞試試。',
+  },
+
+  detail: {
+    windowTitle: '產品',
+    status: { live: '已上線', beta: '封測中', retired: '已退休' },
+    whatItDoes: '它做什麼',
+    allProducts: '全部產品',
+    detailsTitle: '詳細資料',
+    caption: (name: string) => `${name} 的詳細資料`,
+    platform: '支援環境',
+    kind: '類型',
+    launched: '上線時間',
+    liveAt: '線上位置',
+    kinds: {
+      extension: '瀏覽器擴充功能',
+      webapp: '網頁應用程式',
+      raycast: 'Raycast 擴充功能',
+      theme: '主題',
+      selfhosted: '自架',
+    },
+    otherProducts: '其他產品',
+    switcher: '切換產品',
+  },
+
+  graveyard: {
+    metaTitle: (name: string) => `墓園 — ${name} 已退休的專案`,
+    meta:
+      'Coryso Studio 做過、上線過、又退休的五個專案：Oregex、Oh My Nav、Z-lib One、' +
+      'Skillix、URLxcode，各自做了什麼，又為什麼停下來。',
+    title: '墓園',
+    windowTitle: '離去的專案',
+    count: (n: number) => `共 ${n} 個`,
+    intro:
+      '這一頁上的東西都沒壞。它們每一個都做完過、被人用過，然後被別的東西活得更久——替代品、' +
+      '更好的主意，或者那個問題本身沒有了。我們留著這份名單，因為只展示還在運作的東西，' +
+      '等於只給你看半本帳。',
+    learnedTitle: '我們學到的事',
+    lessons: [
+      '沒人回頭再用的工具，本來就不是工具，是示範。',
+      '搜尋框已經能做的事，拚不過搜尋框。',
+      '目錄的好壞，取決於它指向的東西。',
+    ],
+    seeAlive: '看看還活著的',
+    archive: '封存',
+  },
+
+  studio: {
+    metaTitle: (name: string) => `工作室 — ${name}`,
+    meta: (city: string) =>
+      `${city}的一間小型獨立軟體工作室。我們怎麼決定做什麼、怎麼把它做完，以及怎麼找到` +
+      '那個會回信的人。',
+    title: '工作室',
+    aboutTitle: '關於我們',
+    philosophyTitle: '我們的理念',
+    contactTitle: '聯絡我們',
+    writeToUs: '寫信給我們',
+    blog: '部落格',
+  },
+
+  legal: {
+    document: '文件',
+    updated: '最後更新：',
+    privacy: '隱私權政策',
+    terms: '服務條款',
+  },
+};
+
+export const ui: Record<Locale, typeof en> = { en, zh, ja, ko, 'zh-hant': zhHant };
 
 export type Strings = typeof en;

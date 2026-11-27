@@ -8,9 +8,10 @@
  * comes from products.zh.json — the Chinese page describes itself in Chinese,
  * and the English page keeps describing itself in English.
  *
- * The hreflang pair is emitted from the two languages themselves rather than
- * hand-written, so adding a third cannot leave a page pointing at one alternate
- * and forgetting the other. `x-default` is the English page: it is the version
+ * The hreflang set is emitted from the locale list itself rather than
+ * hand-written, so adding a language cannot leave a page pointing at some
+ * alternates and forgetting the rest. `x-default` is the English page: it is the
+ * version
  * a reader who matches none of the declared languages should land on.
  */
 import { site } from '../lib/catalog';
