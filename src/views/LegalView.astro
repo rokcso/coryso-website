@@ -53,7 +53,8 @@ const jsonLd = graph(
 
 <Base locale={locale} title={title} description={doc.description} path={path} jsonLd={jsonLd}>
   {/* The breadcrumb sits outside .legal so it starts at the same left edge as
-      every other page’s breadcrumb; only the document keeps the narrow measure. */}
+      every other page’s breadcrumb. The document itself runs the full width of
+      the content column, like every other window on the site. */}
   <nav class="breadcrumb" aria-label={t.breadcrumb}>
     <a href={pathFor(locale, '/')}>{t.homeCrumb}</a>
     <span class="sep" aria-hidden="true">&rsaquo;</span>
