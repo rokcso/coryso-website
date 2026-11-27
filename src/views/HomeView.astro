@@ -63,19 +63,10 @@ const teaser = graves.slice(0, 3);
        announcement is news. -->
   <div id="notice">
     <Window title={t.notice.title} count={t.notice.label}>
-      <p class="notice">
-        <span class="dot" aria-hidden="true" />
-        {/* Punctuation hugs its word: the separator and suffix are rendered
-            inside the same text run as the link and the date, because a line
-            break between them in the source becomes a space in the output
-            ("Shipstry , August 2026 ."). */}
-        {t.notice.lastShipPrefix}<a
-          href={pathFor(locale, `/products/${newest.slug}/`)}
-          >{newest.name}</a>{t.notice.lastShipSeparator}<time datetime={newest.launched}>{formatMonth(
-            newest.launched,
-            locale,
-          )}</time>{t.notice.lastShipSuffix}
-      </p>
+      {/* One line on purpose: a line break between the link and the separator
+          becomes a space in the output, which put a space before the comma
+          and before the full stop. */}
+      <p class="notice"><span class="dot" aria-hidden="true" />{t.notice.lastShipPrefix}<a href={pathFor(locale, `/products/${newest.slug}/`)}>{newest.name}</a>{t.notice.lastShipSeparator}<time datetime={newest.launched}>{formatMonth(newest.launched, locale)}</time>{t.notice.lastShipSuffix}</p>
     </Window>
   </div>
 
