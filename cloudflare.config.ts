@@ -18,7 +18,13 @@ export default defineConfig({
   worker: {
     // Required. Becomes the Worker name; also the name Cloudflare uses to
     // identify the deployment in the dashboard. Independent of the domain.
-    name: "coryso-landing",
+    //
+    // `coryso-website` is what the first `cf deploy` actually created, and it is
+    // the name the `coryso.com` custom domain is attached to. The folder was
+    // renamed from `coryso-landing` after that deploy, so the config and the
+    // platform now agree; a different name here would upload a second Worker and
+    // leave the hostname on the first one.
+    name: "coryso-website",
 
     // Required. Selects the Workers runtime version. Set to the date this file
     // was authored, per Cloudflare's guidance to use today's date.

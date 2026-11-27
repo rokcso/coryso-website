@@ -14,7 +14,7 @@
 Every conclusion in this document is reproducible with the commands below. Implementers run the same set after changing code and get the new evidence.
 
 ```bash
-cd /Users/lin/Developer/GitHub-rokcso/coryso-landing
+cd /Users/lin/Developer/GitHub-rokcso/coryso-website
 
 # 0.1 Size
 wc -c index.html assets/css/main.css assets/js/main.js assets/data/products.json

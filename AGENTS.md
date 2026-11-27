@@ -247,11 +247,26 @@ therefore **301s to the apex** — and it cannot be done in this repository, bec
 `_redirects` rejects a rule whose source is a hostname (§ above). It is a
 zone-level Redirect Rule instead: `http.host eq "www.coryso.com"` →
 `concat("https://coryso.com", http.request.uri.path)`, 301, query string
-preserved. The zone keeps a proxied record for `www` so the hostname reaches
-the edge and the rule can fire; the previous one pointed at `coryso-landing.pages.dev`,
-a Pages project that no longer exists. Zone configuration is not versioned here —
-this section is the record of what to recreate, and why it cannot live in the
-repository.
+preserved. Measured after the first deploy: `www.coryso.com/products/` returns
+`301 · Location: https://coryso.com/products/`, and the bare `www` → apex root.
+
+The zone keeps a proxied record for `www`, which is what gets the request to the
+edge so the rule can fire. It currently points at `coryso-landing.pages.dev`, a
+Pages project that no longer exists in the account; that is harmless only because
+the redirect runs before the origin is ever contacted, and the record is worth
+repointing at the apex the next time the zone is edited. Zone configuration is
+not versioned here — this section is the record of what to recreate, and why it
+cannot live in the repository.
+
+### The Worker's name
+
+The Worker is `coryso-website`, and that is deliberate: the first `cf deploy`
+recorded it under the project directory's name rather than the `worker.name` the
+config carried at the time, and the `coryso.com` custom domain was attached to
+that record. `cloudflare.config.ts` now says the same thing, so a redeploy cannot
+create a second Worker and leave the hostname stranded on an untouched one. The
+name is how Cloudflare identifies the deployment in the dashboard; the domain is
+independent of it.
 
 ## Documentation
 
