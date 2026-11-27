@@ -251,12 +251,14 @@ preserved. Measured after the first deploy: `www.coryso.com/products/` returns
 `301 · Location: https://coryso.com/products/`, and the bare `www` → apex root.
 
 The zone keeps a proxied record for `www`, which is what gets the request to the
-edge so the rule can fire. It currently points at `coryso-landing.pages.dev`, a
-Pages project that no longer exists in the account; that is harmless only because
-the redirect runs before the origin is ever contacted, and the record is worth
-repointing at the apex the next time the zone is edited. Zone configuration is
-not versioned here — this section is the record of what to recreate, and why it
-cannot live in the repository.
+edge so the rule can fire. It is a `CNAME` to `coryso.com` — kept in-zone, so the
+hostname resolves to the same edge the redirect targets — after the original one
+(`CNAME www → coryso-landing.pages.dev`) was found pointing at a Pages project
+deleted from the account. A path, and the query string with it, survives:
+`www.coryso.com/products/outlast-ing/?ref=test` →
+`301 · Location: https://coryso.com/products/outlast-ing/?ref=test`. Zone
+configuration is not versioned here — this section is the record of what to
+recreate, and why it cannot live in the repository.
 
 ### The Worker's name
 
